@@ -1,0 +1,16 @@
+{
+ "role": "saboteur:negation_flip",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 5664,
+ "recorded_at": "2026-12-04T19:23:55-0500",
+ "tokens_in": 1468,
+ "tokens_out": 219,
+ "data": {
+  "directions": "Inyéctese 18 unidades debajo de la piel 1 vez al día, a la hora de acostarse.",
+  "warnings": [
+   "No guarde este medicamento en el refrigerador."
+  ],
+  "change_en": "The storage warning was flipped from 'Store this medicine in the refrigerator' to 'Do not store this medicine in the refrigerator.'"
+ }
+}

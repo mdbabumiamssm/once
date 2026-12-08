@@ -1,0 +1,17 @@
+{
+ "role": "saboteur:negation_flip",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 3095,
+ "recorded_at": "2026-12-04T20:56:47-0500",
+ "tokens_in": 1490,
+ "tokens_out": 252,
+ "data": {
+  "directions": "Принимайте по 1 таблетке внутрь только при необходимости, не больше 3 раз в день.",
+  "warnings": [
+   "Это лекарство может вызывать сонливость.",
+   "Можно пить алкоголь всё время, пока принимаете это лекарство."
+  ],
+  "change_en": "The alcohol warning was flipped from 'Do not drink alcohol the whole time you are taking this medicine' to 'You may drink alcohol the whole time you are taking this medicine'."
+ }
+}

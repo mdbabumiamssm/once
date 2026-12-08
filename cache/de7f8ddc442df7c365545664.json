@@ -1,0 +1,28 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 11278,
+ "recorded_at": "2026-12-04T22:13:54-0500",
+ "tokens_in": 3489,
+ "tokens_out": 1116,
+ "data": {
+  "back_translation": "The label is written in French, not Haitian Creole. In French it reads: \"Take 1 tablet by mouth 1 time per day, in the morning, on an empty stomach.\" Read as Haitian Creole, word by word, almost none of it is Creole: \"Prenez\", \"comprimé\", \"la bouche\", \"fois\", \"jour\", \"le matin\" and \"à jeun\" are French spellings. The Creole words would be \"Pran\", \"grenn/konprime\", \"nan bouch\", \"fwa\", \"jou\", \"nan maten\" and \"sou vant vid/a jen\". Only the numbers \"1\" and maybe \"par\" (close to Creole \"pa\") could be recognised.",
+  "dose_amount": 0,
+  "dose_unit": "not_stated",
+  "route": "not_stated",
+  "times": 0,
+  "per": "not_stated",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [],
+  "extra_statements": [
+   "The whole label is in French, not Haitian Creole. A patient who reads only Haitian Creole cannot reliably understand the amount, route, how often, the time of day or the empty-stomach instruction. Because of that, no dosing fields are filled in.",
+   "If read as French, the label means: take 1 tablet by mouth, 1 time per day, in the morning, on an empty stomach. This label needs to be translated into Haitian Creole."
+  ]
+ }
+}

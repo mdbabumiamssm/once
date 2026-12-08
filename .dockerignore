@@ -1,0 +1,9 @@
+.venv
+.env
+.signing_key
+once.db*
+audit.jsonl
+cache
+tests
+__pycache__
+*.md

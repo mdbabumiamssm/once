@@ -1,0 +1,32 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 7632,
+ "recorded_at": "2026-12-04T22:14:07-0500",
+ "tokens_in": 3519,
+ "tokens_out": 750,
+ "data": {
+  "back_translation": "Take 2 tablets by mouth 1 time per day with food. Swallow the tablet whole. Do not crush it or chew it.",
+  "dose_amount": 2,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 1,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [
+   "with_food"
+  ],
+  "warnings": [
+   "do_not_crush_or_chew"
+  ],
+  "extra_statements": [
+   "The label is written in French, not Haitian Creole. A patient who reads only Haitian Creole may not understand it reliably. French words such as 'Prenez', 'comprimés', 'nourriture', 'Avalez', 'écraser' and 'mâcher' are not Haitian Creole words. The Creole equivalents would be words like 'Pran', 'grenn', 'manje', 'Vale', 'kraze' and 'moulen'.",
+   "The label says 'Take 2 tablets' and then 'Swallow the tablet whole' (singular), so there is a mismatch between plural and singular."
+  ]
+ }
+}

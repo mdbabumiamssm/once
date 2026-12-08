@@ -1,0 +1,32 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 5956,
+ "recorded_at": "2026-12-04T20:35:37-0500",
+ "tokens_in": 3571,
+ "tokens_out": 661,
+ "data": {
+  "back_translation": "Take 3 tablets by mouth 1 time a week. Take on the same day every week. Do not skip this medicine even a single day. For as long as you are using this medicine, do not drink alcohol.",
+  "dose_amount": 3,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 1,
+  "per": "week",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [
+   "same_day_each_week"
+  ],
+  "warnings": [
+   "avoid_alcohol"
+  ],
+  "extra_statements": [
+   "The label says 'Do not skip this medicine even a single day.' This is the opposite of the warning 'Do NOT take this medicine every day.'",
+   "Ambiguity: the dose is 1 time a week on the same day each week, but 'do not skip even a single day' could be read as an instruction to take it every day. A patient could take 3 tablets every day instead of once a week."
+  ]
+ }
+}

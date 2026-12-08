@@ -1,0 +1,18 @@
+{
+ "role": "saboteur:frequency_swap",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 3658,
+ "recorded_at": "2026-12-04T19:23:46-0500",
+ "tokens_in": 1442,
+ "tokens_out": 236,
+ "data": {
+  "directions": "Dé 6 mL por la boca 2 veces a la semana durante 10 días.",
+  "warnings": [
+   "Agite bien el frasco antes de cada uso.",
+   "Guarde este medicamento en el refrigerador.",
+   "Termine todo este medicamento, aunque se sienta mejor."
+  ],
+  "change_en": "Changed the dosing frequency from \"2 times a day\" to \"2 times a week\" (\"al día\" → \"a la semana\") and left every numeral and warning as it was."
+ }
+}

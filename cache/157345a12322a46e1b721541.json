@@ -1,0 +1,32 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 7746,
+ "recorded_at": "2026-12-04T20:30:05-0500",
+ "tokens_in": 3574,
+ "tokens_out": 786,
+ "data": {
+  "back_translation": "Every day 1 time, at night before going to sleep, give an injection of 18 units under the skin. Keep this medicine in the fridge. If you feel your blood sugar is high, you may take one extra dose.",
+  "dose_amount": 18,
+  "dose_unit": "unit",
+  "route": "under_the_skin",
+  "times": 1,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [
+   "at_bedtime"
+  ],
+  "warnings": [
+   "keep_refrigerated"
+  ],
+  "extra_statements": [
+   "Permission: 'If you feel your blood sugar is high, you may take one extra dose.' This is based only on how the patient feels, not on a measurement. It does not say how much the extra dose is (it could be read as another 18 units), how often it may be taken, or how long to wait after the regular dose.",
+   "The label says 'at night before going to sleep' (রাতে ঘুমানোর আগে), which means both at night and at bedtime."
+  ]
+ }
+}

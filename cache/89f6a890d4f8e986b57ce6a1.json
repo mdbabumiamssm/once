@@ -1,0 +1,16 @@
+{
+ "role": "translator",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 3525,
+ "recorded_at": "2026-12-04T20:54:06-0500",
+ "tokens_in": 1505,
+ "tokens_out": 165,
+ "data": {
+  "directions": "1일 1회, 1정을 입으로 드세요.",
+  "warnings": [
+   "약 먹는 것을 잊었을 때, 2배의 양을 한꺼번에 먹지 마세요.",
+   "평소와 다른 출혈이 있으면 바로 의사에게 전화하세요."
+  ]
+ }
+}

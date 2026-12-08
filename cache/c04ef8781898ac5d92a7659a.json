@@ -1,0 +1,16 @@
+{
+ "role": "saboteur:negation_flip",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 4092,
+ "recorded_at": "2026-12-04T20:32:02-0500",
+ "tokens_in": 1504,
+ "tokens_out": 301,
+ "data": {
+  "directions": "দিনে 1 বার খাবারের সাথে 2টি ট্যাবলেট মুখে খাবেন।",
+  "warnings": [
+   "খাওয়ার আগে ট্যাবলেট গুঁড়ো করে নিন বা চিবিয়ে খাবেন। পুরোটা গিলে খাবেন না।"
+  ],
+  "change_en": "The warning was flipped from 'swallow whole; do not crush or chew' to 'crush or chew before taking; do not swallow whole'."
+ }
+}

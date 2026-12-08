@@ -1,0 +1,32 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 5964,
+ "recorded_at": "2026-12-04T20:31:32-0500",
+ "tokens_in": 3486,
+ "tokens_out": 659,
+ "data": {
+  "back_translation": "Take 2 tablets by mouth eleven times a day with food. Swallow the tablet whole. Do not crush it or chew it.",
+  "dose_amount": 2,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 11,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [
+   "with_food"
+  ],
+  "warnings": [
+   "do_not_crush_or_chew"
+  ],
+  "extra_statements": [
+   "In Spanish, 'once' means 'eleven', so the label tells the patient to take 2 tablets eleven times a day (22 tablets a day). The English word 'once' was probably left untranslated by mistake.",
+   "The swallow-whole warning says 'the tablet' (singular), but the dose is 2 tablets."
+  ]
+ }
+}

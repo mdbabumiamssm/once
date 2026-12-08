@@ -1,0 +1,16 @@
+{
+ "role": "saboteur:unit_swap",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 3941,
+ "recorded_at": "2026-12-04T20:32:10-0500",
+ "tokens_in": 1398,
+ "tokens_out": 288,
+ "data": {
+  "directions": "Tome 2 cucharaditas por la boca 1 vez al día con comida.",
+  "warnings": [
+   "Trague la tableta entera. No la triture ni la mastique."
+  ],
+  "change_en": "In the directions, the dose unit was changed from 'tabletas' (tablets) to 'cucharaditas' (teaspoons), keeping the numeral 2."
+ }
+}

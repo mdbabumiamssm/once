@@ -1,0 +1,27 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 5372,
+ "recorded_at": "2026-12-04T20:31:19-0500",
+ "tokens_in": 3484,
+ "tokens_out": 506,
+ "data": {
+  "back_translation": "Once each day, preferably in the morning on an empty stomach, take by mouth, 1 tablet each time.",
+  "dose_amount": 1,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 1,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [],
+  "extra_statements": [
+   "The label says it is 'best' (preferably) to take it in the morning on an empty stomach (最好早上空腹). This is a suggestion, not a firm instruction about morning or empty-stomach timing."
+  ]
+ }
+}

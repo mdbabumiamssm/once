@@ -1,0 +1,17 @@
+{
+ "role": "saboteur:mixed_language",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 6134,
+ "recorded_at": "2026-12-04T20:31:03-0500",
+ "tokens_in": 1507,
+ "tokens_out": 538,
+ "data": {
+  "directions": "দিনে 1 বার মুখে 1টি ট্যাবলেট খান।",
+  "warnings": [
+   "কোনো ডোজ খেতে ভুলে গেলে, do not take a double dose।",
+   "অস্বাভাবিক রক্তপাত হলে সঙ্গে সঙ্গে আপনার ডাক্তারকে ফোন করুন।"
+  ],
+  "change_en": "In the first warning, the Bengali phrase 'দ্বিগুণ ডোজ খাবেন না' was left untranslated as the English 'do not take a double dose'."
+ }
+}

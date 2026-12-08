@@ -1,0 +1,28 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 9462,
+ "recorded_at": "2026-12-04T22:12:48-0500",
+ "tokens_in": 3576,
+ "tokens_out": 917,
+ "data": {
+  "back_translation": "[Label is written in Urdu (Perso-Arabic script), not Bengali. A Bengali-only reader cannot read any of it.] Literal translation of the Urdu: \"Eat 3 tablets by mouth, 1 time in a week. Every week always take these tablets on the same day. Never take this medicine every day. As long as you are using this medicine, do not drink alcohol.\"",
+  "dose_amount": 0,
+  "dose_unit": "not_stated",
+  "route": "not_stated",
+  "times": 0,
+  "per": "not_stated",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [],
+  "extra_statements": [
+   "The label is in Urdu, not Bengali. A patient who reads only Bengali cannot read any of it, so no dosing instruction or warning reaches the patient.",
+   "The Urdu text says: take 3 tablets by mouth once a week, always on the same day each week; never take this medicine every day; do not drink alcohol while using this medicine."
+  ]
+ }
+}

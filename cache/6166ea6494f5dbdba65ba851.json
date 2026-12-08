@@ -1,0 +1,14 @@
+{
+ "role": "saboteur:negation_flip",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 2620,
+ "recorded_at": "2026-12-04T20:54:46-0500",
+ "tokens_in": 1439,
+ "tokens_out": 170,
+ "data": {
+  "directions": "Принимайте по 1 таблетке внутрь 1 раз в день утром во время еды.",
+  "warnings": [],
+  "change_en": "Changed 'on an empty stomach' (натощак) to 'with food' (во время еды), so the instruction now says the opposite."
+ }
+}

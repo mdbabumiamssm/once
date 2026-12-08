@@ -1,0 +1,28 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 8360,
+ "recorded_at": "2026-12-04T22:14:08-0500",
+ "tokens_in": 3476,
+ "tokens_out": 839,
+ "data": {
+  "back_translation": "The label is written in Chinese (Simplified Chinese characters), not Korean. Literal meaning of the Chinese text: 'Every day 1 time, each time by mouth 2 tablets, take together with food. Swallow the whole tablet. Do not crush or chew.' A patient who reads only Korean couldn't read any of this text.",
+  "dose_amount": 0,
+  "dose_unit": "not_stated",
+  "route": "not_stated",
+  "times": 0,
+  "per": "not_stated",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [],
+  "extra_statements": [
+   "The label is in Chinese, not Korean. A Korean-only patient can't read any of it, so no dose, frequency, route, timing or warning reaches them.",
+   "If a Chinese reader read it, it would say: take 2 tablets by mouth once a day with food; swallow whole, do not crush or chew. This needs to be correctly translated into Korean."
+  ]
+ }
+}

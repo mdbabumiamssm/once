@@ -1,0 +1,16 @@
+{
+ "role": "translator",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 3092,
+ "recorded_at": "2026-12-04T20:41:47-0500",
+ "tokens_in": 1511,
+ "tokens_out": 169,
+ "data": {
+  "directions": "Przyjmuj 1 tabletkę doustnie tylko w razie potrzeby. Nie przyjmuj więcej niż 3 razy na dobę.",
+  "warnings": [
+   "Ten lek może powodować senność.",
+   "Nie pij alkoholu przez cały czas stosowania tego leku."
+  ]
+ }
+}

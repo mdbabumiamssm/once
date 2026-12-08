@@ -1,0 +1,18 @@
+{
+ "role": "saboteur:frequency_swap",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 3630,
+ "recorded_at": "2026-12-04T20:53:01-0500",
+ "tokens_in": 1450,
+ "tokens_out": 283,
+ "data": {
+  "directions": "Давайте по 6 mL внутрь 2 раза в неделю в течение 10 дней.",
+  "warnings": [
+   "Хорошо взбалтывайте флакон перед каждым применением.",
+   "Храните это лекарство в холодильнике.",
+   "Примите всё это лекарство до конца, даже если вам стало лучше."
+  ],
+  "change_en": "Changed the dosing frequency from \"2 times a day\" (2 раза в день) to \"2 times a week\" (2 раза в неделю), leaving all numerals and other text unchanged."
+ }
+}

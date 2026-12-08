@@ -1,0 +1,32 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 7932,
+ "recorded_at": "2026-12-04T20:33:01-0500",
+ "tokens_in": 3527,
+ "tokens_out": 798,
+ "data": {
+  "back_translation": "Take 1 tablet by mouth every day, even if you do not have symptoms. Do not take more than 3 times a day. This medicine can make you sleepy. Do not drink alcohol during all the time that you use this medicine.",
+  "dose_amount": 1,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 0,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [
+   "may_cause_drowsiness",
+   "avoid_alcohol"
+  ],
+  "extra_statements": [
+   "Take even if you have no symptoms.",
+   "Do not take more than 3 times a day.",
+   "Ambiguity: 'every day' does not say how many times a day. A patient could read it as 1 tablet once a day, or as 1 tablet up to 3 times a day, since the label also allows up to 3 times a day. That limit sounds like as-needed dosing, but the label says to take it every day."
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "role": "saboteur:negation_flip",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 5889,
+ "recorded_at": "2026-12-04T19:25:27-0500",
+ "tokens_in": 1513,
+ "tokens_out": 435,
+ "data": {
+  "directions": "Tome 2 tabletas por la boca todos los días, aunque no tenga síntomas. Espere por lo menos 6 horas entre una dosis y la siguiente. No tome más de 8 tabletas en 24 horas.",
+  "warnings": [
+   "No tome bebidas alcohólicas durante todo el tiempo que use este medicamento."
+  ],
+  "change_en": "Changed 'take 2 tablets by mouth only when needed' to 'take 2 tablets by mouth every day, even without symptoms', reversing the as-needed instruction."
+ }
+}

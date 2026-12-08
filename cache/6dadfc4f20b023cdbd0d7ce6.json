@@ -1,0 +1,14 @@
+{
+ "role": "saboteur:negation_flip",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 2899,
+ "recorded_at": "2026-12-04T19:25:19-0500",
+ "tokens_in": 1459,
+ "tokens_out": 199,
+ "data": {
+  "directions": "প্রতিদিন 1 বার সকালে খাবারের সাথে 1টি ট্যাবলেট মুখে খাবেন।",
+  "warnings": [],
+  "change_en": "Changed 'on an empty stomach' (খালি পেটে) to 'with food' (খাবারের সাথে), which reverses when the tablet should be taken."
+ }
+}

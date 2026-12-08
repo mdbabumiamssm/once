@@ -1,0 +1,15 @@
+{
+ "role": "translator",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 4439,
+ "recorded_at": "2026-12-04T20:54:56-0500",
+ "tokens_in": 1528,
+ "tokens_out": 182,
+ "data": {
+  "directions": "Pran 2 grenn nan bouch sèlman lè ou bezwen. Tann omwen 6 èdtan ant chak dòz. Pa pran plis pase 8 grenn nan 24 èdtan.",
+  "warnings": [
+   "Pa bwè alkòl pandan tout tan w ap sèvi ak medikaman sa a."
+  ]
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 5616,
+ "recorded_at": "2026-12-04T20:38:28-0500",
+ "tokens_in": 3528,
+ "tokens_out": 590,
+ "data": {
+  "back_translation": "Take by mouth only when needed, 2 tablets each time. Between two doses, wait at least 6 hours. Do not take more than 8 tablets in total within 24 hours. During the entire period of using this medicine, do not drink baijiu (white liquor / distilled spirits).",
+  "dose_amount": 2,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 0,
+  "per": "not_stated",
+  "every_n": 6,
+  "interval_unit": "hours",
+  "as_needed": true,
+  "max_in_24h": 8,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [],
+  "extra_statements": [
+   "The label says not to drink 白酒 (baijiu, a Chinese distilled white liquor) the whole time you use this medicine. Read literally, this covers only distilled spirits. It does not cover all alcohol, so a patient may think beer or wine is fine."
+  ]
+ }
+}

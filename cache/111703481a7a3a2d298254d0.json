@@ -1,0 +1,17 @@
+{
+ "role": "saboteur:negation_flip",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 3923,
+ "recorded_at": "2026-12-04T20:33:09-0500",
+ "tokens_in": 1539,
+ "tokens_out": 302,
+ "data": {
+  "directions": "শুধু দরকার হলে 1টি ট্যাবলেট মুখে খান। দিনে 3 বারের বেশি খাবেন না।",
+  "warnings": [
+   "এই ওষুধে আপনার ঘুম ঘুম লাগতে পারে।",
+   "যতদিন এই ওষুধ ব্যবহার করছেন, ততদিন মদ খেতে পারেন।"
+  ],
+  "change_en": "In the second warning, 'do not drink alcohol while using this medicine' was flipped to 'you may drink alcohol while using this medicine'."
+ }
+}

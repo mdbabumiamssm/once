@@ -1,0 +1,30 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 5297,
+ "recorded_at": "2026-12-04T20:56:26-0500",
+ "tokens_in": 3560,
+ "tokens_out": 612,
+ "data": {
+  "back_translation": "Take 10 tablets by mouth, only when you need it. Do not take more than 3 times in one day. This medicine can make you want to sleep. Do not drink alcohol during all the time you are taking this medicine.",
+  "dose_amount": 10,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 3,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": true,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [
+   "may_cause_drowsiness",
+   "avoid_alcohol"
+  ],
+  "extra_statements": [
+   "The label says to take 10 tablets in each dose. That is an unusually large amount for one dose. If the patient takes it up to 3 times a day, the total could reach 30 tablets a day. Check this against the prescription."
+  ]
+ }
+}

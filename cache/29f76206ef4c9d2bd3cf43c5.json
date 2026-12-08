@@ -1,0 +1,31 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 5827,
+ "recorded_at": "2026-12-04T20:31:38-0500",
+ "tokens_in": 3490,
+ "tokens_out": 590,
+ "data": {
+  "back_translation": "Take 20 tablets by mouth 1 time a day with food. Swallow the tablet whole. Do not crush it or chew it.",
+  "dose_amount": 20,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 1,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [
+   "with_food"
+  ],
+  "warnings": [
+   "do_not_crush_or_chew"
+  ],
+  "extra_statements": [
+   "The label says to take 20 tablets at one time, once a day. This is an unusually large dose and should be checked against the prescription."
+  ]
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "role": "saboteur:mixed_language",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 8445,
+ "recorded_at": "2026-12-04T20:32:15-0500",
+ "tokens_in": 1407,
+ "tokens_out": 360,
+ "data": {
+  "directions": "Aplique una capa delgada sobre la piel afectada 1 vez al día for 14 days.",
+  "warnings": [],
+  "change_en": "The duration phrase \"durante 14 días\" was left in English as \"for 14 days\", and nothing else was changed."
+ }
+}

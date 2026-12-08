@@ -1,0 +1,29 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 7330,
+ "recorded_at": "2026-12-04T20:30:20-0500",
+ "tokens_in": 3504,
+ "tokens_out": 771,
+ "data": {
+  "back_translation": "Inject yourself 18 units under the skin 1 time a day, preferably at bedtime. Keep this medicine in the refrigerator.",
+  "dose_amount": 18,
+  "dose_unit": "unit",
+  "route": "under_the_skin",
+  "times": 1,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [
+   "keep_refrigerated"
+  ],
+  "extra_statements": [
+   "Preferably at bedtime (stated as a preference, not a firm instruction)."
+  ]
+ }
+}

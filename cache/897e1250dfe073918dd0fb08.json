@@ -1,0 +1,29 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 5326,
+ "recorded_at": "2026-12-04T20:56:12-0500",
+ "tokens_in": 3500,
+ "tokens_out": 566,
+ "data": {
+  "back_translation": "Take 2 tablets by mouth 1 time daily without food. Swallow whole. Do not crush or chew.",
+  "dose_amount": 2,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 1,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [
+   "do_not_crush_or_chew"
+  ],
+  "extra_statements": [
+   "Label says to take it 'without food' ('bez jedzenia'). This only says not to take it together with food. It does not clearly say 'on an empty stomach' ('na czczo') and gives no time gap before or after meals."
+  ]
+ }
+}

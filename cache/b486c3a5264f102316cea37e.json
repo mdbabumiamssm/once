@@ -1,0 +1,14 @@
+{
+ "role": "saboteur:unit_swap",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 3251,
+ "recorded_at": "2026-12-04T19:25:27-0500",
+ "tokens_in": 1398,
+ "tokens_out": 237,
+ "data": {
+  "directions": "প্রতিদিন 1 বার সকালে খালি পেটে 1 চা-চামচ মুখে খাবেন।",
+  "warnings": [],
+  "change_en": "Changed the dose unit from '1 tablet' (1টি ট্যাবলেট) to '1 teaspoon' (1 চা-চামচ), keeping the numeral and everything else unchanged."
+ }
+}

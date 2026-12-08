@@ -1,0 +1,16 @@
+{
+ "role": "translator",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 12301,
+ "recorded_at": "2026-12-04T20:41:04-0500",
+ "tokens_in": 1507,
+ "tokens_out": 793,
+ "data": {
+  "directions": "주 1회, 매주 같은 요일에 알약 3개를 입으로 드세요.",
+  "warnings": [
+   "이 약을 절대 매일 드시지 마세요.",
+   "이 약을 사용하는 동안에는 술을 마시지 마세요."
+  ]
+ }
+}

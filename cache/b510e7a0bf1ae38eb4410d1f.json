@@ -1,0 +1,32 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 6991,
+ "recorded_at": "2026-12-04T20:30:09-0500",
+ "tokens_in": 3572,
+ "tokens_out": 772,
+ "data": {
+  "back_translation": "Take 3 tablets by mouth 1 time a week. Take on the same day every week. \"Do not\" [English words, unreadable to a Bengali-only reader] Take this medicine every day. For as long as you are using this medicine, do not drink alcohol.",
+  "dose_amount": 3,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 1,
+  "per": "week",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [
+   "same_day_each_week"
+  ],
+  "warnings": [
+   "avoid_alcohol"
+  ],
+  "extra_statements": [
+   "Line 2 begins with the English words 'Do not', which a reader who knows only Bengali cannot understand. The Bengali part says 'Take this medicine every day.' So the patient reads it as an instruction to take the medicine daily. That is the opposite of the warning 'Do NOT take this medicine every day.'",
+   "The label contradicts itself. Line 1 says to take 3 tablets 1 time a week on the same day each week. Line 2, as a Bengali-only reader understands it, says to take the medicine every day. A patient could reasonably take 3 tablets once a week or take the medicine every day."
+  ]
+ }
+}

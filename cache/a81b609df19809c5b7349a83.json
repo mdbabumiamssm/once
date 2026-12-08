@@ -1,0 +1,13 @@
+{
+ "role": "translator",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 1999,
+ "recorded_at": "2026-12-04T20:54:32-0500",
+ "tokens_in": 1477,
+ "tokens_out": 103,
+ "data": {
+  "directions": "하루에 1번, 아침 빈속에 1정을 입으로 드세요.",
+  "warnings": []
+ }
+}

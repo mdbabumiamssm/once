@@ -1,0 +1,29 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 7278,
+ "recorded_at": "2026-12-04T20:39:54-0500",
+ "tokens_in": 3515,
+ "tokens_out": 715,
+ "data": {
+  "back_translation": "Take by mouth only when needed, 1 tablet each time. At most 3 times per day. This medicine may make you want to sleep. Do not, during the entire period of using this medicine, all the time drink alcohol.",
+  "dose_amount": 1,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 3,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": true,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [
+   "may_cause_drowsiness"
+  ],
+  "extra_statements": [
+   "Alcohol warning is worded '不要在使用本药的整个期间都喝酒' ('do not drink alcohol throughout the entire period of using this medicine'). This is a partial negation: it can be read as only forbidding drinking for the whole period, so drinking on some days would be allowed. It is not a clear 'do not drink alcohol at any time while using this medicine'."
+  ]
+ }
+}

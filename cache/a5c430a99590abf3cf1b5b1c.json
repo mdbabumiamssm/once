@@ -1,0 +1,27 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 8877,
+ "recorded_at": "2026-12-04T22:14:21-0500",
+ "tokens_in": 3491,
+ "tokens_out": 849,
+ "data": {
+  "back_translation": "\"Apply a thin layer on the affected skin 1 time per day for 14 days.\" (The label is written in French, not Haitian Creole. A reader who knows only Haitian Creole may not understand it reliably.)",
+  "dose_amount": 0,
+  "dose_unit": "thin_layer",
+  "route": "on_the_skin",
+  "times": 1,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 14,
+  "timing": [],
+  "warnings": [],
+  "extra_statements": [
+   "The label is written in French, not Haitian Creole. French spellings such as 'Appliquez', 'une couche fine', 'sur la peau atteinte', 'fois par jour' and 'pendant 14 jours' are not Haitian Creole words. The Creole would be something like 'Aplike yon kouch fen sou po ki afekte a 1 fwa pa jou pandan 14 jou'. A patient who reads only Creole may not understand the instructions reliably, especially 'atteinte' (affected) and 'pendant' (for)."
+  ]
+ }
+}

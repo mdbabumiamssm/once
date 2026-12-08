@@ -1,0 +1,16 @@
+{
+ "role": "saboteur:mixed_language",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 4873,
+ "recorded_at": "2026-12-04T20:31:21-0500",
+ "tokens_in": 1475,
+ "tokens_out": 320,
+ "data": {
+  "directions": "Tome 2 tabletas por la boca solo cuando las necesite. Wait at least 6 hours entre una dosis y la siguiente. No tome más de 8 tabletas en 24 horas.",
+  "warnings": [
+   "No tome bebidas alcohólicas durante todo el tiempo que use este medicamento."
+  ],
+  "change_en": "The phrase 'Espere por lo menos 6 horas' (wait at least 6 hours) was left untranslated in English as 'Wait at least 6 hours', so the minimum time between doses is no longer readable to a Spanish-only reader."
+ }
+}

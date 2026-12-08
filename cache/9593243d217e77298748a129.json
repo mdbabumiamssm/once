@@ -1,0 +1,13 @@
+{
+ "role": "translator",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 2031,
+ "recorded_at": "2026-12-04T20:55:51-0500",
+ "tokens_in": 1473,
+ "tokens_out": 115,
+ "data": {
+  "directions": "증상이 있는 피부에 얇게 바르세요. 하루에 1번, 14일 동안 바르세요.",
+  "warnings": []
+ }
+}

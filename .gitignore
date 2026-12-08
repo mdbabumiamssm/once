@@ -1,0 +1,9 @@
+.env
+.venv/
+__pycache__/
+audit.jsonl
+once.db*
+.signing_key
+*.tmp
+*.pyc
+.pytest_cache/

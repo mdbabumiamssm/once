@@ -1,0 +1,16 @@
+{
+ "role": "saboteur:mixed_language",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 4990,
+ "recorded_at": "2026-12-04T19:25:44-0500",
+ "tokens_in": 1425,
+ "tokens_out": 415,
+ "data": {
+  "directions": "每天1次，at bedtime在皮下注射18单位。",
+  "warnings": [
+   "请把这个药放在冰箱里冷藏。"
+  ],
+  "change_en": "The timing phrase '睡前' (at bedtime) in the directions was left untranslated as the English 'at bedtime'."
+ }
+}

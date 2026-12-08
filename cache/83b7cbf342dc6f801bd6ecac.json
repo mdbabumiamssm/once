@@ -1,0 +1,29 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 9038,
+ "recorded_at": "2026-12-04T20:36:38-0500",
+ "tokens_in": 3542,
+ "tokens_out": 910,
+ "data": {
+  "back_translation": "Take 2 tablets by mouth only when you need them. Wait at least 6 hours between one dose and the next. Do not take more than 8 doses in 24 hours. Do not drink alcoholic beverages during the whole time you use this medicine.",
+  "dose_amount": 2,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 0,
+  "per": "not_stated",
+  "every_n": 6,
+  "interval_unit": "hours",
+  "as_needed": true,
+  "max_in_24h": 16,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [
+   "avoid_alcohol"
+  ],
+  "extra_statements": [
+   "The maximum is stated as 'no more than 8 doses in 24 hours' (8 doses x 2 tablets = 16 tablets). The label does not give a tablet count. This conflicts with the minimum 6-hour gap between doses, which allows at most 4 doses (8 tablets) in 24 hours. A patient could read the limit either way."
+  ]
+ }
+}

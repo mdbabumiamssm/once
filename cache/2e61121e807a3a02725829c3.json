@@ -1,0 +1,15 @@
+{
+ "role": "translator",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 3439,
+ "recorded_at": "2026-12-04T20:53:26-0500",
+ "tokens_in": 1495,
+ "tokens_out": 131,
+ "data": {
+  "directions": "Enjekte 18 inite anba po a, 1 fwa pa jou, lè w ap al dòmi.",
+  "warnings": [
+   "Kenbe medikaman sa a nan frijidè."
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "role": "saboteur:frequency_swap",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 6131,
+ "recorded_at": "2026-12-04T20:31:40-0500",
+ "tokens_in": 1430,
+ "tokens_out": 513,
+ "data": {
+  "directions": "只在需要时口服，每次2片。两次服药之间至少间隔6天。24小时内服用总量不要超过8片。",
+  "warnings": [
+   "在使用本药的整个期间，都不要喝酒。"
+  ],
+  "change_en": "Changed the minimum time between doses from \"at least 6 hours\" (6小时) to \"at least 6 days\" (6天), keeping the numeral 6 unchanged."
+ }
+}

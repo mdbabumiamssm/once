@@ -1,0 +1,15 @@
+{
+ "role": "translator",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 2648,
+ "recorded_at": "2026-12-04T19:24:46-0500",
+ "tokens_in": 1501,
+ "tokens_out": 111,
+ "data": {
+  "directions": "每天1次，睡前在皮下注射18单位。",
+  "warnings": [
+   "请把这个药放在冰箱里冷藏。"
+  ]
+ }
+}

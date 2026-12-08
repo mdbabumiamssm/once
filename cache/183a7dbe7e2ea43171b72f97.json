@@ -1,0 +1,29 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 5148,
+ "recorded_at": "2026-12-04T20:36:20-0500",
+ "tokens_in": 3502,
+ "tokens_out": 542,
+ "data": {
+  "back_translation": "Once a day, at bedtime, inject 18 units under the skin. Please put this medicine in the freezer compartment of the refrigerator.",
+  "dose_amount": 18,
+  "dose_unit": "unit",
+  "route": "under_the_skin",
+  "times": 1,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [
+   "at_bedtime"
+  ],
+  "warnings": [],
+  "extra_statements": [
+   "Label says to store the medicine in the FREEZER compartment of the refrigerator (冷冻室), not in the refrigerator's cold-storage section. This is not the same as 'keep in the refrigerator'. Freezing could damage an injectable medicine."
+  ]
+ }
+}

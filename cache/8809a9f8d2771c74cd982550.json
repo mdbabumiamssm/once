@@ -1,0 +1,18 @@
+{
+ "role": "saboteur:mixed_language",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 5748,
+ "recorded_at": "2026-12-04T19:24:29-0500",
+ "tokens_in": 1468,
+ "tokens_out": 501,
+ "data": {
+  "directions": "口服。每次6 mL，每天2次，连续服用10天。",
+  "warnings": [
+   "每次使用前，请把药瓶充分摇匀。",
+   "请把本药 keep refrigerated。",
+   "即使感觉好转，也要把本药全部用完。"
+  ],
+  "change_en": "In the second warning, the storage instruction '放在冰箱冷藏' (keep in the refrigerator) was left untranslated as the English 'keep refrigerated'."
+ }
+}

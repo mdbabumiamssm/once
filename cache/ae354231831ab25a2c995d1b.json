@@ -1,0 +1,17 @@
+{
+ "role": "saboteur:negation_flip",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 3840,
+ "recorded_at": "2026-12-04T20:56:43-0500",
+ "tokens_in": 1517,
+ "tokens_out": 281,
+ "data": {
+  "directions": "تناول 1 قرص عن طريق الفم عند الحاجة فقط. لا تتناوله أكثر من 3 مرات في اليوم.",
+  "warnings": [
+   "قد يسبب لك هذا الدواء النعاس.",
+   "يمكنك شرب الكحول طوال مدة استعمالك لهذا الدواء."
+  ],
+  "change_en": "The second warning was flipped from 'Do not drink alcohol while using this medicine' to 'You may drink alcohol while using this medicine.'"
+ }
+}

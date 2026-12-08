@@ -1,0 +1,32 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 6508,
+ "recorded_at": "2026-12-04T22:13:21-0500",
+ "tokens_in": 3516,
+ "tokens_out": 689,
+ "data": {
+  "back_translation": "Take 3 tablets by mouth 1 time each week, the same day each week. Do NOT take this medicine every day. Do not drink alcohol during the whole time you are taking this medicine.",
+  "dose_amount": 3,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 1,
+  "per": "week",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [
+   "same_day_each_week"
+  ],
+  "warnings": [
+   "do_not_take_every_day",
+   "avoid_alcohol"
+  ],
+  "extra_statements": [
+   "The label is written in Haitian Creole, not French. A patient who reads only French may not reliably understand words such as 'grenn' (tablets), 'bouch' (mouth), 'fwa' (time), 'semèn' (week), 'bwè' (drink) or 'pandan tout tan w ap pran' (the whole time you are taking it). The back-translation is from Haitian Creole."
+  ]
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 7586,
+ "recorded_at": "2026-12-04T22:13:41-0500",
+ "tokens_in": 3535,
+ "tokens_out": 796,
+ "data": {
+  "back_translation": "The label is not in Russian. It is in Polish, written in the Latin alphabet, so a patient who reads only Russian could not read any of it. For reference, a literal translation of the Polish is: \"Take 1 tablet by mouth 1 time per day (24 hours). If you miss a dose, do not take a double dose. If you have unusual bleeding, call the doctor right away.\"",
+  "dose_amount": 0,
+  "dose_unit": "not_stated",
+  "route": "not_stated",
+  "times": 0,
+  "per": "not_stated",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [],
+  "extra_statements": [
+   "The label is in the wrong language. It is written in Polish (Latin alphabet), not Russian. A patient who reads only Russian cannot understand the dose, how often to take it, the route or the warnings, so none of these reach the patient.",
+   "If read in Polish, the label says: 1 tablet by mouth, 1 time per day. If you miss a dose, do not take a double dose. Call your doctor right away if you have unusual bleeding."
+  ]
+ }
+}

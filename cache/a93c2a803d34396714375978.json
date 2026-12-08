@@ -1,0 +1,29 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 10980,
+ "recorded_at": "2026-12-04T22:14:05-0500",
+ "tokens_in": 3597,
+ "tokens_out": 1140,
+ "data": {
+  "back_translation": "[Text is Urdu, not Arabic.] Only when there is need, eat (take) 2 tablets by mouth. Keep a gap of at least 6 hours between each dose. Do not eat (take) more than 8 tablets in 24 hours. As long as you are using this medicine, do not drink alcohol.",
+  "dose_amount": 2,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 0,
+  "per": "not_stated",
+  "every_n": 6,
+  "interval_unit": "hours",
+  "as_needed": true,
+  "max_in_24h": 8,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [
+   "avoid_alcohol"
+  ],
+  "extra_statements": [
+   "The label is written in Urdu, not Arabic. A patient who reads only Arabic would not understand most of it: words such as ہونے, گولیاں, منہ, کھائیں, خوراک, گھنٹے, زیادہ and پئیں are not Arabic. Only the numbers and a few shared words (صرف, دوا, شراب) would be recognisable. In Arabic, شراب just means 'drink', so even the alcohol warning would not be clearly understood."
+  ]
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "role": "translator",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 2402,
+ "recorded_at": "2026-12-04T20:55:17-0500",
+ "tokens_in": 1486,
+ "tokens_out": 131,
+ "data": {
+  "directions": "하루에 1번, 1번에 2정씩 음식과 함께 입으로 드세요.",
+  "warnings": [
+   "통째로 삼키세요. 부수거나 씹지 마세요."
+  ]
+ }
+}

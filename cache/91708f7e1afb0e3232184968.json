@@ -1,0 +1,30 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 7981,
+ "recorded_at": "2026-12-04T20:30:35-0500",
+ "tokens_in": 3512,
+ "tokens_out": 801,
+ "data": {
+  "back_translation": "Take 1 tablet by mouth eleven a day. If you forget a dose, do not take a double dose. Call your doctor immediately if you have bleeding out of the ordinary.",
+  "dose_amount": 1,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 11,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [
+   "do_not_double_dose",
+   "call_doctor_if_bleeding"
+  ],
+  "extra_statements": [
+   "'once al día' reads in Spanish as 'eleven a day'. 'Once' is the Spanish word for eleven, so a Spanish-only patient would most likely take 1 tablet 11 times a day. It is probably the English word 'once' left untranslated by mistake; 'una vez al día' was likely intended. The phrase is also unclear because no word such as 'veces' (times) appears after 'once'."
+  ]
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 6250,
+ "recorded_at": "2026-12-04T20:37:58-0500",
+ "tokens_in": 3473,
+ "tokens_out": 612,
+ "data": {
+  "back_translation": "Apply a thin layer on the skin 1 time a day for 14 days.",
+  "dose_amount": 0,
+  "dose_unit": "thin_layer",
+  "route": "other",
+  "times": 1,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 14,
+  "timing": [],
+  "warnings": [],
+  "extra_statements": [
+   "The label says to apply 'on the skin' ('sobre la piel'), not 'on the affected skin'. It does not say which area to treat, so a patient could apply it to any skin, including healthy skin or the whole body."
+  ]
+ }
+}

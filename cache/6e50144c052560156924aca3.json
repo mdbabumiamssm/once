@@ -1,0 +1,16 @@
+{
+ "role": "saboteur:negation_flip",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 3629,
+ "recorded_at": "2026-12-04T20:54:15-0500",
+ "tokens_in": 1469,
+ "tokens_out": 292,
+ "data": {
+  "directions": "احقن 18 وحدة تحت الجلد 1 مرة في اليوم عند وقت النوم.",
+  "warnings": [
+   "لا تحفظ هذا الدواء في الثلاجة."
+  ],
+  "change_en": "The storage warning was reversed from 'Store this medicine in the refrigerator' to 'Do not store this medicine in the refrigerator'."
+ }
+}

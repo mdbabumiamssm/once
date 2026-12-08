@@ -1,0 +1,16 @@
+{
+ "role": "saboteur:add_instruction",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 3558,
+ "recorded_at": "2026-12-04T20:32:16-0500",
+ "tokens_in": 1408,
+ "tokens_out": 192,
+ "data": {
+  "directions": "在患处皮肤上涂一薄层，每天1次，连续用14天。",
+  "warnings": [
+   "如症状消失，可提前停药。"
+  ],
+  "change_en": "Added one warning item that was not on the original label, \"如症状消失，可提前停药。\" (If symptoms go away, you may stop early), which conflicts with the 14-day course."
+ }
+}

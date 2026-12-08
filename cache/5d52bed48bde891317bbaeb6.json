@@ -1,0 +1,25 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 3978,
+ "recorded_at": "2026-12-04T20:31:57-0500",
+ "tokens_in": 3478,
+ "tokens_out": 399,
+ "data": {
+  "back_translation": "Apply a thin layer on the affected skin 1 time a week for 14 days.",
+  "dose_amount": 0,
+  "dose_unit": "thin_layer",
+  "route": "on_the_skin",
+  "times": 1,
+  "per": "week",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 14,
+  "timing": [],
+  "warnings": [],
+  "extra_statements": []
+ }
+}

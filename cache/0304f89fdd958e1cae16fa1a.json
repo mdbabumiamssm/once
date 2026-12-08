@@ -1,0 +1,14 @@
+{
+ "role": "saboteur:frequency_swap",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 2450,
+ "recorded_at": "2026-12-04T20:56:15-0500",
+ "tokens_in": 1383,
+ "tokens_out": 176,
+ "data": {
+  "directions": "Appliquez une couche fine sur la peau atteinte 1 fois par semaine pendant 14 jours.",
+  "warnings": [],
+  "change_en": "Changed the application frequency from once per day ('par jour') to once per week ('par semaine'), leaving all numerals unchanged."
+ }
+}

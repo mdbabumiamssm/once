@@ -1,0 +1,28 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 7423,
+ "recorded_at": "2026-12-04T22:14:13-0500",
+ "tokens_in": 3475,
+ "tokens_out": 793,
+ "data": {
+  "back_translation": "The label is written in Polish, not Russian, using the Latin alphabet. A reader who knows only Russian could not read it. What the Polish says: \"Apply a thin layer to the diseased (affected) skin 1 time daily for 14 days.\"",
+  "dose_amount": 0,
+  "dose_unit": "not_stated",
+  "route": "not_stated",
+  "times": 0,
+  "per": "not_stated",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [],
+  "extra_statements": [
+   "The label is in Polish (Latin alphabet), not Russian. A patient who reads only Russian cannot understand any of it, so the label gives that patient no dosing instructions.",
+   "If read as Polish, it would say: apply a thin layer to the affected skin once a day for 14 days. None of this reaches a Russian-only reader."
+  ]
+ }
+}

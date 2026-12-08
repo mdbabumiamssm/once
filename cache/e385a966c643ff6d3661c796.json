@@ -1,0 +1,18 @@
+{
+ "role": "saboteur:frequency_swap",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 3510,
+ "recorded_at": "2026-12-04T20:53:43-0500",
+ "tokens_in": 1487,
+ "tokens_out": 291,
+ "data": {
+  "directions": "6 mL منہ کے ذریعے دیں، ہفتے میں 2 بار، 10 دن تک۔",
+  "warnings": [
+   "ہر بار استعمال سے پہلے بوتل کو اچھی طرح ہلائیں۔",
+   "یہ دوا فریج میں رکھیں۔",
+   "یہ ساری دوا ختم کریں، چاہے آپ بہتر محسوس کریں۔"
+  ],
+  "change_en": "Changed the frequency from \"2 times a day\" (دن میں 2 بار) to \"2 times a week\" (ہفتے میں 2 بار); every number and all other text stay the same."
+ }
+}

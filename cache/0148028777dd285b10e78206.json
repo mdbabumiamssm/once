@@ -1,0 +1,31 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 9543,
+ "recorded_at": "2026-12-04T20:39:01-0500",
+ "tokens_in": 3540,
+ "tokens_out": 937,
+ "data": {
+  "back_translation": "Take 2 tablets by mouth with food 1 time in each part-of-the-day/mealtime (বেলা). Swallow the tablet whole. Do not crush or chew.",
+  "dose_amount": 2,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 0,
+  "per": "not_stated",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [
+   "with_food"
+  ],
+  "warnings": [
+   "do_not_crush_or_chew"
+  ],
+  "extra_statements": [
+   "Unclear how often: 'প্রতি বেলায় 1 বার' means '1 time in each part of the day/mealtime (বেলা)'. The label does not say how many বেলা there are. A patient could take 2 tablets at every meal (for example 2 or 3 times a day, 4–6 tablets a day). They could also take 2 tablets once a day with a meal. The number of doses a day is not stated."
+  ]
+ }
+}

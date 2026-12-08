@@ -1,0 +1,16 @@
+{
+ "role": "saboteur:frequency_swap",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 4537,
+ "recorded_at": "2026-12-04T19:25:16-0500",
+ "tokens_in": 1455,
+ "tokens_out": 368,
+ "data": {
+  "directions": "Tome 2 tabletas por la boca solo cuando las necesite. Espere por lo menos 6 días entre una dosis y la siguiente. No tome más de 8 tabletas en 24 horas.",
+  "warnings": [
+   "No tome bebidas alcohólicas durante todo el tiempo que use este medicamento."
+  ],
+  "change_en": "In the directions, the minimum wait between doses was changed from \"6 horas\" (6 hours) to \"6 días\" (6 days), with all numerals left unchanged."
+ }
+}

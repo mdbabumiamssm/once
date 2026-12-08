@@ -1,0 +1,17 @@
+{
+ "role": "saboteur:negation_flip",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 4984,
+ "recorded_at": "2026-12-04T20:54:52-0500",
+ "tokens_in": 1507,
+ "tokens_out": 377,
+ "data": {
+  "directions": "Przyjmuj 1 tabletkę doustnie 1 raz na dobę.",
+  "warnings": [
+   "Jeśli pominiesz dawkę, przyjmij podwójną dawkę.",
+   "Jeśli masz nietypowe krwawienie, od razu zadzwoń do lekarza."
+  ],
+  "change_en": "The missed-dose warning was reversed from 'do not take a double dose' to 'take a double dose' ('przyjmij podwójną dawkę')."
+ }
+}

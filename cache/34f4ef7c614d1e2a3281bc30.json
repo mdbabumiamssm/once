@@ -1,0 +1,30 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 7288,
+ "recorded_at": "2026-12-04T20:54:43-0500",
+ "tokens_in": 3467,
+ "tokens_out": 701,
+ "data": {
+  "back_translation": "Take 1 tablet by mouth 10 times a day, on an empty stomach in the morning.",
+  "dose_amount": 1,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 10,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [
+   "in_the_morning",
+   "on_an_empty_stomach"
+  ],
+  "warnings": [],
+  "extra_statements": [
+   "Ambiguity/contradiction: the label says '10 times a day' (하루에 10번) but also 'in the morning on an empty stomach.' A patient could read this as taking all 10 tablets in the morning, or as taking a tablet 10 times spread over the day, even though only morning is stated. '10 times a day' is an unusual frequency and may be a mistranslation of 'once a day' (1번)."
+  ]
+ }
+}

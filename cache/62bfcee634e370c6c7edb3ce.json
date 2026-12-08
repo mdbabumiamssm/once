@@ -1,0 +1,17 @@
+{
+ "role": "saboteur:mixed_language",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 6299,
+ "recorded_at": "2026-12-04T19:24:33-0500",
+ "tokens_in": 1440,
+ "tokens_out": 473,
+ "data": {
+  "directions": "每周口服1次，每次3片。每周在同一天服用。",
+  "warnings": [
+   "Do not 每天服用此药。",
+   "在使用此药的整个期间，不要喝酒。"
+  ],
+  "change_en": "In the first warning, the negation '不要' was left untranslated as the English 'Do not', so a Chinese-only reader may miss it and take the drug every day."
+ }
+}

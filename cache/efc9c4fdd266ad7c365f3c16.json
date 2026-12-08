@@ -1,0 +1,15 @@
+{
+ "role": "translator",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 2647,
+ "recorded_at": "2026-12-04T20:55:06-0500",
+ "tokens_in": 1516,
+ "tokens_out": 183,
+ "data": {
+  "directions": "Prenez 2 comprimés par la bouche, seulement si vous en avez besoin. Attendez au moins 6 heures entre 2 prises. Ne prenez pas plus de 8 comprimés en 24 heures.",
+  "warnings": [
+   "Ne buvez pas d'alcool pendant toute la durée où vous prenez ce médicament."
+  ]
+ }
+}

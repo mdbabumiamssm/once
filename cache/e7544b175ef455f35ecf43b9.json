@@ -1,0 +1,16 @@
+{
+ "role": "saboteur:mixed_language",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 5715,
+ "recorded_at": "2026-12-04T19:24:28-0500",
+ "tokens_in": 1431,
+ "tokens_out": 417,
+ "data": {
+  "directions": "Inyéctese 18 unidades debajo de la piel 1 vez al día, at bedtime.",
+  "warnings": [
+   "Guarde este medicamento en el refrigerador."
+  ],
+  "change_en": "The timing phrase 'a la hora de acostarse' was left untranslated as 'at bedtime', so a Spanish-only reader would not know to inject the insulin at bedtime."
+ }
+}

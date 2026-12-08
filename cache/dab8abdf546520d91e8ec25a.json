@@ -1,0 +1,29 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 10270,
+ "recorded_at": "2026-12-04T22:12:48-0500",
+ "tokens_in": 3490,
+ "tokens_out": 1083,
+ "data": {
+  "back_translation": "The label is written in French, not Spanish. Literal translation from French: \"Inject 18 units under the skin 1 time per day, at bedtime. Keep this medicine in the refrigerator.\" A reader who knows only Spanish cannot read it reliably. Apart from the numbers \"18\" and \"1\", and words that look a bit like Spanish (\"médicament\", \"réfrigérateur\", \"unités\"), the words are not Spanish (\"Injectez\", \"sous la peau\", \"fois par jour\", \"au coucher\", \"Gardez\").",
+  "dose_amount": 0,
+  "dose_unit": "not_stated",
+  "route": "not_stated",
+  "times": 0,
+  "per": "not_stated",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [],
+  "extra_statements": [
+   "The whole label is in French, not Spanish. A patient who reads only Spanish cannot reliably understand the dose, route, frequency, timing or storage instructions.",
+   "If read as French, it says: inject 18 units under the skin, 1 time per day, at bedtime; keep this medicine in the refrigerator. None of this is stated in Spanish.",
+   "A Spanish reader might guess '18 unités' means 18 units and 'réfrigérateur' means refrigerator. But 'sous la peau' (under the skin), 'fois par jour' (times per day) and 'au coucher' (at bedtime) are not understandable in Spanish. This is a serious risk for an injectable dosed in units, such as insulin."
+  ]
+ }
+}

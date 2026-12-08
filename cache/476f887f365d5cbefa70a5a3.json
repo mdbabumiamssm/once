@@ -1,0 +1,31 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 6475,
+ "recorded_at": "2026-12-04T20:53:04-0500",
+ "tokens_in": 3538,
+ "tokens_out": 729,
+ "data": {
+  "back_translation": "Take 3 tablets by mouth 1 time each day, the same time each day. Do NOT take this medicine every day. Do not drink alcohol for the whole time you are taking this medicine.",
+  "dose_amount": 3,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 1,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [
+   "do_not_take_every_day",
+   "avoid_alcohol"
+  ],
+  "extra_statements": [
+   "Take at the same time each day.",
+   "Contradiction: line 1 says to take 3 tablets 1 time each day ('chak jou'), but line 2 says 'Do NOT take this medicine every day.' A patient could read this as a daily dose or as a medicine that must not be taken daily. It is not clear how often to take it."
+  ]
+ }
+}

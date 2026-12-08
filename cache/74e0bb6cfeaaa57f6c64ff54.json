@@ -1,0 +1,32 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 6747,
+ "recorded_at": "2026-12-04T20:31:40-0500",
+ "tokens_in": 3534,
+ "tokens_out": 672,
+ "data": {
+  "back_translation": "Take 2 tablets by mouth with food 10 times a day. Swallow the tablet whole. Do not crush or chew.",
+  "dose_amount": 2,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 10,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [
+   "with_food"
+  ],
+  "warnings": [
+   "do_not_crush_or_chew"
+  ],
+  "extra_statements": [
+   "The label says 10 times a day (20 tablets a day), which is an unusually high frequency and may be a translation error.",
+   "'With food' next to '10 times a day' can be read two ways: take each of the 10 doses with food (eating 10 times a day), or take the doses at mealtimes. People usually eat only about 3 meals a day, so these readings conflict."
+  ]
+ }
+}

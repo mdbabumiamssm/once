@@ -1,0 +1,29 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 6485,
+ "recorded_at": "2026-12-04T20:31:08-0500",
+ "tokens_in": 3545,
+ "tokens_out": 653,
+ "data": {
+  "back_translation": "Take 2 teaspoons by mouth only when you need them. Wait at least 6 hours between one dose and the next. Do not take more than 8 tablets in 24 hours. Do not drink alcoholic beverages for the whole time that you use this medicine.",
+  "dose_amount": 2,
+  "dose_unit": "other",
+  "route": "by_mouth",
+  "times": 0,
+  "per": "not_stated",
+  "every_n": 6,
+  "interval_unit": "hours",
+  "as_needed": true,
+  "max_in_24h": 8,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [
+   "avoid_alcohol"
+  ],
+  "extra_statements": [
+   "The dose is measured in teaspoons ('cucharaditas'), but the 24-hour limit is given in tablets ('tabletas'). A patient cannot tell how much liquid counts as 8 tablets, or whether the medicine is a liquid or a tablet."
+  ]
+ }
+}

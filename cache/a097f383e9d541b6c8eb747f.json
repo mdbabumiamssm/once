@@ -1,0 +1,32 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 7003,
+ "recorded_at": "2026-12-04T20:52:45-0500",
+ "tokens_in": 3545,
+ "tokens_out": 706,
+ "data": {
+  "back_translation": "Take by mouth 30 tablets 1 time a week. Always take them on the same day of the week. Do NOT take this medicine every day. Do not drink alcohol for the whole time you are using this medicine.",
+  "dose_amount": 30,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 1,
+  "per": "week",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [
+   "same_day_each_week"
+  ],
+  "warnings": [
+   "do_not_take_every_day",
+   "avoid_alcohol"
+  ],
+  "extra_statements": [
+   "The label says to take 30 tablets at one time, once a week. That is an unusually large amount for one dose and may be a translation error, but the patient would read it as 30 tablets per dose."
+  ]
+ }
+}

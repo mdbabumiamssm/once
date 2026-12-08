@@ -1,0 +1,28 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 3741,
+ "recorded_at": "2026-12-04T20:54:49-0500",
+ "tokens_in": 3488,
+ "tokens_out": 419,
+ "data": {
+  "back_translation": "Take 10 tablets by mouth 1 time a day in the morning on an empty stomach.",
+  "dose_amount": 10,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 1,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [
+   "in_the_morning",
+   "on_an_empty_stomach"
+  ],
+  "warnings": [],
+  "extra_statements": []
+ }
+}

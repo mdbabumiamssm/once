@@ -1,0 +1,17 @@
+{
+ "role": "translator:rewrite",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 5092,
+ "recorded_at": "2026-12-04T20:58:23-0500",
+ "tokens_in": 1781,
+ "tokens_out": 397,
+ "data": {
+  "directions": "하루에 2번, 먹일 때마다 6 mL씩 입으로 먹이세요. 10일 동안 먹이세요.",
+  "warnings": [
+   "매번 사용하기 전에 병을 잘 흔드세요.",
+   "이 약은 냉장고에 보관하세요.",
+   "몸이 나아진 것 같아도 이 약을 끝까지 다 드세요."
+  ]
+ }
+}

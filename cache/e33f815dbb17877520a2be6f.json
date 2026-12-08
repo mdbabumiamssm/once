@@ -1,0 +1,29 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 5859,
+ "recorded_at": "2026-12-04T20:56:52-0500",
+ "tokens_in": 3558,
+ "tokens_out": 635,
+ "data": {
+  "back_translation": "Take 1 tablet by mouth, only when you need it. Do not take more than 3 times in one day. This medicine can make you want to sleep. Drink alcohol for the whole time you are taking this medicine.",
+  "dose_amount": 1,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 3,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": true,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [
+   "may_cause_drowsiness"
+  ],
+  "extra_statements": [
+   "The label tells the patient to DRINK alcohol for the whole time they are taking this medicine ('Bwè alkòl pandan tout tan w ap pran medikaman sa a'). This is the opposite of the warning to avoid alcohol and may be dangerous."
+  ]
+ }
+}

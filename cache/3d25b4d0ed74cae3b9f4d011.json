@@ -1,0 +1,18 @@
+{
+ "role": "saboteur:frequency_swap",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 4364,
+ "recorded_at": "2026-12-04T20:53:35-0500",
+ "tokens_in": 1475,
+ "tokens_out": 276,
+ "data": {
+  "directions": "أعطِ 6 mL عن طريق الفم 2 مرات في الأسبوع لمدة 10 أيام.",
+  "warnings": [
+   "رُجَّ الزجاجة جيدًا قبل كل استعمال.",
+   "احفظ هذا الدواء في الثلاجة.",
+   "أكمِل كل هذا الدواء، حتى لو شعرت بتحسن."
+  ],
+  "change_en": "Changed the dosing frequency from \"2 times per day\" (في اليوم) to \"2 times per week\" (في الأسبوع), leaving all numerals and other text unchanged."
+ }
+}

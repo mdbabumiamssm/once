@@ -1,0 +1,31 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 7188,
+ "recorded_at": "2026-12-04T20:40:22-0500",
+ "tokens_in": 3566,
+ "tokens_out": 755,
+ "data": {
+  "back_translation": "Only if needed, take 1 tablet by mouth. Do not take fewer than 3 times a day. This medicine may make you feel sleepy. For as long as you are using this medicine, do not drink alcohol.",
+  "dose_amount": 1,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 3,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": true,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [
+   "may_cause_drowsiness",
+   "avoid_alcohol"
+  ],
+  "extra_statements": [
+   "The label says 'Do not take fewer than 3 times a day'. That sets a minimum of at least 3 times a day, not a maximum ('up to 3 times a day').",
+   "Contradiction: the label says to take the medicine only when needed, but it also says to take it at least 3 times every day. A patient could read this as 'take it only when needed', or as 'take it at least 3 times a day, every day, and possibly more'. No upper limit is stated."
+  ]
+ }
+}

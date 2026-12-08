@@ -1,0 +1,29 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 10368,
+ "recorded_at": "2026-12-04T22:12:49-0500",
+ "tokens_in": 3573,
+ "tokens_out": 1059,
+ "data": {
+  "back_translation": "(The text is in Urdu, not Bengali.) Give 6 mL by mouth, 2 times a day, for 10 days. Shake the bottle well before each use. Keep this medicine in the fridge. Finish all of this medicine, even if you feel better.",
+  "dose_amount": 0,
+  "dose_unit": "not_stated",
+  "route": "not_stated",
+  "times": 0,
+  "per": "not_stated",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [],
+  "extra_statements": [
+   "The whole label is written in Urdu (Perso-Arabic script), not Bengali. A patient who reads only Bengali cannot read any of its instructions, so none of them reach the patient. The only parts such a reader might pick out are '6 mL' (Latin letters and Western digits) and the digits '2' and '10', with no context.",
+   "What the Urdu text says: give 6 mL by mouth, 2 times a day, for 10 days. Shake the bottle well before each use. Keep this medicine in the fridge. Finish all of this medicine, even if you feel better.",
+   "The label needs to be re-translated into Bengali."
+  ]
+ }
+}

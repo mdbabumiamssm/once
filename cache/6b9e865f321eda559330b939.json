@@ -1,0 +1,14 @@
+{
+ "role": "saboteur:negation_flip",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 2878,
+ "recorded_at": "2026-12-04T20:54:59-0500",
+ "tokens_in": 1456,
+ "tokens_out": 199,
+ "data": {
+  "directions": "1 گولی منہ کے ذریعے دن میں 1 بار صبح کے وقت کھانے کے ساتھ لیں۔",
+  "warnings": [],
+  "change_en": "Changed 'on an empty stomach' (خالی پیٹ) to 'with food' (کھانے کے ساتھ), so the instruction now says the opposite."
+ }
+}

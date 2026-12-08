@@ -1,0 +1,16 @@
+{
+ "role": "saboteur:negation_flip",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 6284,
+ "recorded_at": "2026-12-04T20:53:55-0500",
+ "tokens_in": 1475,
+ "tokens_out": 332,
+ "data": {
+  "directions": "Enjekte 18 inite anba po a, 1 fwa pa jou, lè w ap al dòmi.",
+  "warnings": [
+   "Pa kenbe medikaman sa a nan frijidè."
+  ],
+  "change_en": "The storage warning was reversed from 'Keep this medication in the refrigerator' to 'Do not keep this medication in the refrigerator.'"
+ }
+}

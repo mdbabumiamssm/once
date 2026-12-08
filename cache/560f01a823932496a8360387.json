@@ -1,0 +1,15 @@
+{
+ "role": "translator",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 2872,
+ "recorded_at": "2026-12-04T20:55:07-0500",
+ "tokens_in": 1520,
+ "tokens_out": 198,
+ "data": {
+  "directions": "Przyjmij 2 tabletki doustnie tylko wtedy, gdy jest to potrzebne. Między dawkami odczekaj co najmniej 6 godzin. Nie przyjmuj więcej niż 8 tabletek w ciągu 24 godzin.",
+  "warnings": [
+   "Nie pij alkoholu przez cały czas, gdy stosujesz ten lek."
+  ]
+ }
+}

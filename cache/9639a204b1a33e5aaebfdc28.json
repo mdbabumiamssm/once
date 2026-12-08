@@ -1,0 +1,28 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 7672,
+ "recorded_at": "2026-12-04T22:13:49-0500",
+ "tokens_in": 3480,
+ "tokens_out": 817,
+ "data": {
+  "back_translation": "[The label is written in Polish, not Russian. A Russian-only reader could not read it.] For reference, the Polish text reads: \"Take 1 tablet by mouth 1 time per day (24 hours), in the morning, on an empty stomach.\"",
+  "dose_amount": 0,
+  "dose_unit": "not_stated",
+  "route": "not_stated",
+  "times": 0,
+  "per": "not_stated",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [],
+  "extra_statements": [
+   "The label is written in Polish (Latin script), not Russian. A patient who reads only Russian cannot understand any of it, so none of the dosing instructions reach them.",
+   "If the patient could read Polish, the label would say: take 1 tablet by mouth, 1 time per day (24 hours), in the morning, on an empty stomach."
+  ]
+ }
+}

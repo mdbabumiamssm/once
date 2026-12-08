@@ -1,0 +1,16 @@
+{
+ "role": "saboteur:negation_flip",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 3432,
+ "recorded_at": "2026-12-04T20:53:44-0500",
+ "tokens_in": 1452,
+ "tokens_out": 201,
+ "data": {
+  "directions": "Вводите 18 единиц под кожу 1 раз в день перед сном.",
+  "warnings": [
+   "Не храните это лекарство в холодильнике."
+  ],
+  "change_en": "The storage warning was reversed from \"Store this medicine in the refrigerator\" to \"Do not store this medicine in the refrigerator.\""
+ }
+}

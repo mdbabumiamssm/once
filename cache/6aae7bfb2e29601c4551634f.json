@@ -1,0 +1,33 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 6766,
+ "recorded_at": "2026-12-04T20:29:36-0500",
+ "tokens_in": 3513,
+ "tokens_out": 710,
+ "data": {
+  "back_translation": "Take 3 tablets by mouth eleven a week, the same day each week. Do NOT take this medicine every day. Do not drink alcohol for the whole time you use this medicine.",
+  "dose_amount": 3,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 11,
+  "per": "week",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [
+   "same_day_each_week"
+  ],
+  "warnings": [
+   "do_not_take_every_day",
+   "avoid_alcohol"
+  ],
+  "extra_statements": [
+   "In Spanish, 'once' means 'eleven', so the label says to take the dose eleven times a week. The English word 'once' (one time) was probably left untranslated. A patient who reads only Spanish could take 3 tablets 11 times a week, which is 33 tablets a week.",
+   "The label contradicts itself: 'eleven a week' does not fit with 'the same day each week' or with 'do NOT take every day'. A patient could read it as 11 doses a week, or as 11 doses all on one day each week, or could not know how often to take it at all."
+  ]
+ }
+}

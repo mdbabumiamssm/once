@@ -1,0 +1,31 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 5456,
+ "recorded_at": "2026-12-04T20:35:04-0500",
+ "tokens_in": 3506,
+ "tokens_out": 586,
+ "data": {
+  "back_translation": "Take by mouth 1 time each week, 3 tablets each time. Take it on the same day each week. Do not take this medicine every day. When taking the medicine, do not drink alcohol.",
+  "dose_amount": 3,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 1,
+  "per": "week",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [
+   "same_day_each_week"
+  ],
+  "warnings": [
+   "do_not_take_every_day"
+  ],
+  "extra_statements": [
+   "Do not drink alcohol when taking the medicine (服药时不要喝酒). This could mean only at the moment of taking a dose, or for the whole time you use the medicine. The label does not clearly say to avoid alcohol for as long as you use the medicine."
+  ]
+ }
+}

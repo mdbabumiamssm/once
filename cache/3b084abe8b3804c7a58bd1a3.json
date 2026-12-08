@@ -1,0 +1,15 @@
+{
+ "role": "translator",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 2734,
+ "recorded_at": "2026-12-04T19:24:57-0500",
+ "tokens_in": 1523,
+ "tokens_out": 174,
+ "data": {
+  "directions": "Tome 2 tabletas por la boca solo cuando las necesite. Espere por lo menos 6 horas entre una dosis y la siguiente. No tome más de 8 tabletas en 24 horas.",
+  "warnings": [
+   "No tome bebidas alcohólicas durante todo el tiempo que use este medicamento."
+  ]
+ }
+}

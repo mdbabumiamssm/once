@@ -1,0 +1,30 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 10691,
+ "recorded_at": "2026-12-04T22:13:13-0500",
+ "tokens_in": 3479,
+ "tokens_out": 1114,
+ "data": {
+  "back_translation": "The label is written in French, not Spanish. Read word by word as Spanish, almost none of it means anything: \"Appliquez une couche fine\" (not Spanish words; \"fine\" is not a normal Spanish word) \"sur\" (Spanish: \"south\") \"la\" (Spanish: \"the\") \"peau atteinte\" (not Spanish) \"1 fois\" (not Spanish) \"par\" (Spanish: \"pair / even\") \"jour pendant\" (not Spanish) \"14 jours\" (not Spanish). A Spanish-only reader gets roughly: \"[?] [?] [?] [?] south the [?] [?] 1 [?] pair [?] [?] 14 [?].\" (For reference only, the French means: \"Apply a thin layer to the affected skin 1 time per day for 14 days.\")",
+  "dose_amount": 0,
+  "dose_unit": "not_stated",
+  "route": "not_stated",
+  "times": 0,
+  "per": "not_stated",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [],
+  "extra_statements": [
+   "The label is in French, not Spanish. A patient who reads only Spanish cannot understand the dose, where to apply it, how often, or for how long.",
+   "The numbers '1' and '14' appear, but a Spanish-only reader cannot tell what they refer to. They could guess that '1' is the dose or how often, and that '14' is days or something else.",
+   "Some words look like Spanish words with other meanings: 'sur' (south) and 'par' (pair/even). These could mislead the reader.",
+   "The French text means: apply a thin layer to the affected skin once a day for 14 days. None of this reaches a Spanish-only reader."
+  ]
+ }
+}

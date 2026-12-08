@@ -1,0 +1,29 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 5440,
+ "recorded_at": "2026-12-04T20:37:52-0500",
+ "tokens_in": 3498,
+ "tokens_out": 593,
+ "data": {
+  "back_translation": "Take 2 tablets by mouth 1 time a day with food. Swallow the tablet whole or split in half. Do not crush it or chew it.",
+  "dose_amount": 2,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 1,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [
+   "with_food"
+  ],
+  "warnings": [],
+  "extra_statements": [
+   "Swallow the tablet whole or split in half (splitting the tablet is permitted); do not crush or chew it. This is not the same as 'Swallow whole', because splitting is allowed."
+  ]
+ }
+}

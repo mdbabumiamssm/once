@@ -1,0 +1,28 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 8315,
+ "recorded_at": "2026-12-04T22:13:23-0500",
+ "tokens_in": 3527,
+ "tokens_out": 897,
+ "data": {
+  "back_translation": "[The label is in Russian (Cyrillic script), not Polish. A Polish-only reader could not read it.] Literal translation of the Russian: \"Take 3 tablets by mouth 1 time a week, on one and the same day every week. Do NOT take this medicine every day. Do not drink alcohol the whole time while you are taking this medicine.\"",
+  "dose_amount": 0,
+  "dose_unit": "not_stated",
+  "route": "not_stated",
+  "times": 0,
+  "per": "not_stated",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [],
+  "extra_statements": [
+   "The label is written in Russian (Cyrillic script), not Polish. A patient who reads only Polish cannot read any of it, so it gives them no dose, route, frequency, timing or warnings.",
+   "For reference only, the Russian text says: take 3 tablets by mouth once a week, on the same day each week; do NOT take this medicine every day; do not drink alcohol for as long as you are taking this medicine. A Polish-only patient would not get any of this."
+  ]
+ }
+}

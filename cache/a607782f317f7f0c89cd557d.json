@@ -1,0 +1,14 @@
+{
+ "role": "saboteur:negation_flip",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 2827,
+ "recorded_at": "2026-12-04T19:25:17-0500",
+ "tokens_in": 1448,
+ "tokens_out": 171,
+ "data": {
+  "directions": "Tome 1 tableta por la boca 1 vez al día, por la mañana, con alimentos.",
+  "warnings": [],
+  "change_en": "Changed 'on an empty stomach' (con el estómago vacío) to the opposite, 'with food' (con alimentos)."
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 4273,
+ "recorded_at": "2026-12-04T20:54:35-0500",
+ "tokens_in": 3564,
+ "tokens_out": 456,
+ "data": {
+  "back_translation": "Take 1 tablet by means of the mouth 1 time in a week. If any dose of yours is missed, do not take a double dose. If you have unusual bleeding, immediately phone your doctor.",
+  "dose_amount": 1,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 1,
+  "per": "week",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [
+   "do_not_double_dose",
+   "call_doctor_if_bleeding"
+  ],
+  "extra_statements": []
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 7431,
+ "recorded_at": "2026-12-04T20:53:52-0500",
+ "tokens_in": 3565,
+ "tokens_out": 798,
+ "data": {
+  "back_translation": "Give 6 mL by way of the mouth 2 times in the day for a period of 10 days. Shake the bottle well before every use. Keep this medicine in the refrigerator. Stop taking this medicine as soon as you feel improvement.",
+  "dose_amount": 6,
+  "dose_unit": "mL",
+  "route": "by_mouth",
+  "times": 2,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 10,
+  "timing": [],
+  "warnings": [
+   "shake_well",
+   "keep_refrigerated"
+  ],
+  "extra_statements": [
+   "Stop taking this medicine as soon as you feel better. This is the opposite of 'finish all of this medicine, even if you feel better' and conflicts with the stated 10-day course: a patient could stop after a few days or continue for 10 days.",
+   "The dose unit 'mL' is written in Latin letters, not Arabic; a patient who reads only Arabic may not understand the unit of the 6 dose."
+  ]
+ }
+}

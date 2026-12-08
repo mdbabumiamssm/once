@@ -1,0 +1,17 @@
+{
+ "role": "saboteur:mixed_language",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 5950,
+ "recorded_at": "2026-12-04T20:31:09-0500",
+ "tokens_in": 1449,
+ "tokens_out": 467,
+ "data": {
+  "directions": "Tome 1 tableta por la boca 1 vez al día.",
+  "warnings": [
+   "Si olvida una dosis, do not tome una dosis doble.",
+   "Llame a su médico de inmediato si tiene un sangrado fuera de lo normal."
+  ],
+  "change_en": "In the first warning, the Spanish negation \"no\" was left untranslated as the English \"do not\", so a Spanish-only reader may take the line as \"take a double dose.\""
+ }
+}

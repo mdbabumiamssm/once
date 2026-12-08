@@ -1,0 +1,29 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 7527,
+ "recorded_at": "2026-12-04T20:29:57-0500",
+ "tokens_in": 3527,
+ "tokens_out": 798,
+ "data": {
+  "back_translation": "Every day 1 time, at night before going to sleep, under the skin give 18 mL injection. Keep this medicine in the fridge.",
+  "dose_amount": 18,
+  "dose_unit": "mL",
+  "route": "under_the_skin",
+  "times": 1,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [
+   "at_bedtime"
+  ],
+  "warnings": [
+   "keep_refrigerated"
+  ],
+  "extra_statements": []
+ }
+}

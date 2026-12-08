@@ -1,0 +1,15 @@
+{
+ "role": "translator",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 2673,
+ "recorded_at": "2026-12-04T20:55:33-0500",
+ "tokens_in": 1488,
+ "tokens_out": 162,
+ "data": {
+  "directions": "2 گولیاں منہ سے دن میں 1 بار کھانے کے ساتھ لیں۔",
+  "warnings": [
+   "پوری گولی نگل لیں۔ گولی کو نہ توڑیں، نہ پیسیں اور نہ چبائیں۔"
+  ]
+ }
+}

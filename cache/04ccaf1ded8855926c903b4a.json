@@ -1,0 +1,13 @@
+{
+ "role": "translator",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 1942,
+ "recorded_at": "2026-12-04T20:28:12-0500",
+ "tokens_in": 1474,
+ "tokens_out": 108,
+ "data": {
+  "directions": "Aplique una capa delgada sobre la piel afectada 1 vez al día durante 14 días.",
+  "warnings": []
+ }
+}

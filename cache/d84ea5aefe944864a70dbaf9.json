@@ -1,0 +1,13 @@
+{
+ "role": "translator",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 2119,
+ "recorded_at": "2026-12-04T20:56:09-0500",
+ "tokens_in": 1473,
+ "tokens_out": 111,
+ "data": {
+  "directions": "Nałóż cienką warstwę na chorą skórę 1 raz dziennie przez 14 dni.",
+  "warnings": []
+ }
+}

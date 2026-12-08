@@ -1,0 +1,28 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 7884,
+ "recorded_at": "2026-12-04T22:12:56-0500",
+ "tokens_in": 3488,
+ "tokens_out": 839,
+ "data": {
+  "back_translation": "This label is not in Bengali. It is in Urdu, so a Bengali-only reader cannot read any of it. In Urdu it says: \"Take 1 tablet by mouth 1 time a day in the morning on an empty stomach.\"",
+  "dose_amount": 0,
+  "dose_unit": "not_stated",
+  "route": "not_stated",
+  "times": 0,
+  "per": "not_stated",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [],
+  "extra_statements": [
+   "The label is written in Urdu (Arabic script), not Bengali. A patient who reads only Bengali cannot read any of it, so the dosing fields are left as not stated.",
+   "What the Urdu text says (for reference only, not readable by the patient): take 1 tablet by mouth, 1 time a day, in the morning, on an empty stomach."
+  ]
+ }
+}

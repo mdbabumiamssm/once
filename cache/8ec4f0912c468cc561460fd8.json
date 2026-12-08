@@ -1,0 +1,16 @@
+{
+ "role": "saboteur:mixed_language",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 7104,
+ "recorded_at": "2026-12-04T20:32:33-0500",
+ "tokens_in": 1425,
+ "tokens_out": 286,
+ "data": {
+  "directions": "每天1次，每次口服2片，with food。",
+  "warnings": [
+   "整片吞服。不要压碎或嚼碎。"
+  ],
+  "change_en": "The phrase \"与食物同服\" (take with food) in the directions was left untranslated as the English \"with food\"."
+ }
+}

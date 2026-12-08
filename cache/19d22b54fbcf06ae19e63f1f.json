@@ -1,0 +1,29 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 6138,
+ "recorded_at": "2026-12-04T20:32:08-0500",
+ "tokens_in": 3608,
+ "tokens_out": 646,
+ "data": {
+  "back_translation": "Only if needed, take 2 teaspoons by mouth. After taking once, wait at least 6 hours before taking again. Do not take more than 8 tablets in total in 24 hours.\nFor as many days as you are using this medicine, for that many days do not drink alcohol.",
+  "dose_amount": 2,
+  "dose_unit": "other",
+  "route": "by_mouth",
+  "times": 0,
+  "per": "not_stated",
+  "every_n": 6,
+  "interval_unit": "hours",
+  "as_needed": true,
+  "max_in_24h": 8,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [
+   "avoid_alcohol"
+  ],
+  "extra_statements": [
+   "Unit conflict: the dose is given as 2 teaspoons (a liquid), but the 24-hour limit is 'not more than 8 tablets'. A patient cannot tell whether the limit means 8 teaspoons, 8 doses, or something else, or whether the medicine is a liquid or a tablet."
+  ]
+ }
+}

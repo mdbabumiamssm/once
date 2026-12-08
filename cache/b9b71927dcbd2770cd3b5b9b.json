@@ -1,0 +1,16 @@
+{
+ "role": "saboteur:negation_flip",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 6582,
+ "recorded_at": "2026-12-04T20:58:52-0500",
+ "tokens_in": 1461,
+ "tokens_out": 181,
+ "data": {
+  "directions": "2정을 하루 1번 음식 없이 입으로 드세요.",
+  "warnings": [
+   "통째로 삼키세요. 부수거나 씹지 마세요."
+  ],
+  "change_en": "Changed 'take with food' (음식과 함께) to 'take without food' (음식 없이) in the directions."
+ }
+}

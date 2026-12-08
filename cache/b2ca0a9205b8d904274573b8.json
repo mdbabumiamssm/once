@@ -1,0 +1,30 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 5203,
+ "recorded_at": "2026-12-04T20:35:18-0500",
+ "tokens_in": 3612,
+ "tokens_out": 531,
+ "data": {
+  "back_translation": "Give 6 mL each time by mouth. Give 2 times a day. Give for 10 days. Shake the bottle well before each use. Keep this medicine in the deep freezer. Even if you feel better, finish all of this medicine.",
+  "dose_amount": 6,
+  "dose_unit": "mL",
+  "route": "by_mouth",
+  "times": 2,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 10,
+  "timing": [],
+  "warnings": [
+   "shake_well",
+   "finish_all_medicine"
+  ],
+  "extra_statements": [
+   "Keep this medicine in the deep freezer (ডিপ ফ্রিজ), i.e. frozen, not in the refrigerator."
+  ]
+ }
+}

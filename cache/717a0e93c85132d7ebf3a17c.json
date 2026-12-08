@@ -1,0 +1,15 @@
+{
+ "role": "translator",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 3277,
+ "recorded_at": "2026-12-04T20:55:15-0500",
+ "tokens_in": 1494,
+ "tokens_out": 136,
+ "data": {
+  "directions": "Pran 2 grenn nan bouch 1 fwa pa jou ak manje.",
+  "warnings": [
+   "Vale grenn nan antye. Pa kraze l epi pa kraze l ak dan w."
+  ]
+ }
+}

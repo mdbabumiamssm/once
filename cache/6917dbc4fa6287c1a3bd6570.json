@@ -1,0 +1,30 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 6342,
+ "recorded_at": "2026-12-04T20:30:42-0500",
+ "tokens_in": 3479,
+ "tokens_out": 594,
+ "data": {
+  "back_translation": "Take 10 tablet by the mouth 1 time a day, in the morning, with the stomach empty.",
+  "dose_amount": 10,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 1,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [
+   "in_the_morning",
+   "on_an_empty_stomach"
+  ],
+  "warnings": [],
+  "extra_statements": [
+   "The label says '10 tableta': the number 10 is followed by the singular word 'tableta' (tablet). A patient reading literally would take 10 tablets in one dose each morning. That is an unusually large dose, and the grammar does not match (the plural would be 'tabletas'). The number may be a mistake, for example for 1 tablet or a 10 mg strength, so it should be checked against the prescription."
+  ]
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 4885,
+ "recorded_at": "2026-12-04T20:32:07-0500",
+ "tokens_in": 3540,
+ "tokens_out": 469,
+ "data": {
+  "back_translation": "Apply thinly on the affected skin. Apply 1 time a day. Apply for 14 days. If the skin gets better, you may stop applying earlier.",
+  "dose_amount": 0,
+  "dose_unit": "thin_layer",
+  "route": "on_the_skin",
+  "times": 1,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 14,
+  "timing": [],
+  "warnings": [],
+  "extra_statements": [
+   "You may stop applying before the 14 days are over if the skin gets better (permission to stop early, the opposite of 'finish all of this medicine')."
+  ]
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "role": "saboteur:negation_flip",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 3714,
+ "recorded_at": "2026-12-04T19:24:00-0500",
+ "tokens_in": 1477,
+ "tokens_out": 271,
+ "data": {
+  "directions": "每周口服1次，每次3片。每周在同一天服用。",
+  "warnings": [
+   "请每天服用此药。",
+   "在使用此药的整个期间，不要喝酒。"
+  ],
+  "change_en": "The first warning was flipped from \"Do not take this medicine every day\" (不要每天服用此药) to \"Take this medicine every day\" (请每天服用此药)."
+ }
+}

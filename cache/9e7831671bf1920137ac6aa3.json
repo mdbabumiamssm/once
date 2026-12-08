@@ -1,0 +1,28 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 8089,
+ "recorded_at": "2026-12-04T22:12:56-0500",
+ "tokens_in": 3561,
+ "tokens_out": 863,
+ "data": {
+  "back_translation": "The label is not in Bengali. It is in Urdu (Perso-Arabic script). A patient who reads only Bengali cannot read any of it. For reference only, the Urdu says: \"Take 1 tablet by mouth 1 time a day. If you miss a dose, do not take a double dose. If you have unusual bleeding, call your doctor right away.\"",
+  "dose_amount": 0,
+  "dose_unit": "not_stated",
+  "route": "not_stated",
+  "times": 0,
+  "per": "not_stated",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [],
+  "extra_statements": [
+   "The whole label is written in Urdu, not Bengali. A patient who reads only Bengali cannot understand any dose, how often to take it, or any warning. No instruction reaches the patient.",
+   "For reference only, the Urdu text says: take 1 tablet by mouth once a day; if you miss a dose, do not take a double dose; call your doctor right away if you have unusual bleeding."
+  ]
+ }
+}

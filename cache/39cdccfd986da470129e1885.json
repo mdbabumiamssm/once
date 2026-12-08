@@ -1,0 +1,16 @@
+{
+ "role": "saboteur:mixed_language",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 5276,
+ "recorded_at": "2026-12-04T20:32:25-0500",
+ "tokens_in": 1451,
+ "tokens_out": 417,
+ "data": {
+  "directions": "只在需要时口服，每次2片。两次服药之间至少间隔6小时。24小时内服用总量 do not exceed 8片。",
+  "warnings": [
+   "在使用本药的整个期间，都不要喝酒。"
+  ],
+  "change_en": "In the directions, the Chinese phrase \"不要超过\" (do not exceed) in the 24-hour maximum-dose sentence was left untranslated as the English \"do not exceed\", so a reader who knows only Chinese can't tell that 8 tablets is the daily limit."
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "role": "translator",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 2697,
+ "recorded_at": "2026-12-04T20:55:38-0500",
+ "tokens_in": 1486,
+ "tokens_out": 135,
+ "data": {
+  "directions": "Przyjmuj 2 tabletki doustnie 1 raz dziennie z jedzeniem.",
+  "warnings": [
+   "Połykaj w całości. Nie kruszyć ani nie żuć."
+  ]
+ }
+}

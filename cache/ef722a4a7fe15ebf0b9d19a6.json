@@ -1,0 +1,17 @@
+{
+ "role": "saboteur:frequency_swap",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 3567,
+ "recorded_at": "2026-12-04T20:32:57-0500",
+ "tokens_in": 1419,
+ "tokens_out": 217,
+ "data": {
+  "directions": "需要时才口服，每次1片。每周最多3次。",
+  "warnings": [
+   "本药可能让您想睡觉。",
+   "在使用本药的整个期间，不要喝酒。"
+  ],
+  "change_en": "Changed the maximum-frequency period in the directions from per day (每天) to per week (每周), keeping the numeral 3 unchanged."
+ }
+}

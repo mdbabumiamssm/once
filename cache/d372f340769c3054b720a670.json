@@ -1,0 +1,29 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 5188,
+ "recorded_at": "2026-12-04T20:30:12-0500",
+ "tokens_in": 3494,
+ "tokens_out": 592,
+ "data": {
+  "back_translation": "Inject yourself 18 units under the skin 1 time a day, \"at bedtime\" (left untranslated in English; a Spanish-only reader would not understand this). Keep this medicine in the refrigerator.",
+  "dose_amount": 18,
+  "dose_unit": "unit",
+  "route": "under_the_skin",
+  "times": 1,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [
+   "keep_refrigerated"
+  ],
+  "extra_statements": [
+   "The words 'at bedtime' were left in English and not translated. A patient who reads only Spanish would not understand that the dose should be taken at bedtime, so the label gives no time of day they can follow."
+  ]
+ }
+}

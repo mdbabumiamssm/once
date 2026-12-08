@@ -1,0 +1,31 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 5696,
+ "recorded_at": "2026-12-04T20:53:04-0500",
+ "tokens_in": 3523,
+ "tokens_out": 606,
+ "data": {
+  "back_translation": "Take 3 tablets by mouth 1 time per day, at the same time each day. Do NOT take this medicine every day. Do not drink alcohol for the whole duration of your treatment with this medicine.",
+  "dose_amount": 3,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 1,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [
+   "do_not_take_every_day",
+   "avoid_alcohol"
+  ],
+  "extra_statements": [
+   "Take at the same time each day.",
+   "Contradiction: the label says to take the medicine 1 time per day at the same time each day, and also says 'Do NOT take this medicine every day'. A patient could read this as taking it daily, or as not taking it every day. The label does not say which days to take it."
+  ]
+ }
+}

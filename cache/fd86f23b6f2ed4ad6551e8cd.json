@@ -1,0 +1,16 @@
+{
+ "role": "translator:rewrite",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 12099,
+ "recorded_at": "2026-12-04T20:58:30-0500",
+ "tokens_in": 1744,
+ "tokens_out": 968,
+ "data": {
+  "directions": "하루에 1번, 1정을 입으로 드세요.",
+  "warnings": [
+   "약 먹는 것을 잊었으면, 빠뜨린 약을 다음 약과 함께 한꺼번에 먹지 마세요.",
+   "평소와 다른 출혈이 있으면 바로 의사에게 전화하세요."
+  ]
+ }
+}

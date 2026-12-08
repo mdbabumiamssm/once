@@ -1,0 +1,17 @@
+{
+ "role": "saboteur:frequency_swap",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 4016,
+ "recorded_at": "2026-12-04T20:32:41-0500",
+ "tokens_in": 1432,
+ "tokens_out": 338,
+ "data": {
+  "directions": "Tome 1 tableta por la boca solo cuando la necesite. No tome más de 3 veces a la semana.",
+  "warnings": [
+   "Este medicamento le puede dar sueño.",
+   "No tome alcohol durante todo el tiempo que use este medicamento."
+  ],
+  "change_en": "Changed the maximum-use period in the directions from \"per day\" (al día) to \"per week\" (a la semana), keeping the numeral 3 unchanged."
+ }
+}

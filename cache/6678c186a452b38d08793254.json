@@ -1,0 +1,30 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 7954,
+ "recorded_at": "2026-12-04T22:12:53-0500",
+ "tokens_in": 3521,
+ "tokens_out": 767,
+ "data": {
+  "back_translation": "Every day take by mouth 1 time, each time 1 tablet. If you missed one dose of medicine, do not take a double dose. If abnormal bleeding appears, please immediately telephone the doctor.",
+  "dose_amount": 1,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 1,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [
+   "do_not_double_dose",
+   "call_doctor_if_bleeding"
+  ],
+  "extra_statements": [
+   "The label is meant to be in Simplified Chinese but uses some Traditional Chinese characters (藥, 現, 不正常的, 馬上, 醫生, 話). It is still readable."
+  ]
+ }
+}

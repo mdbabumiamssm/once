@@ -1,0 +1,16 @@
+{
+ "role": "saboteur:frequency_swap",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 2896,
+ "recorded_at": "2026-12-04T20:55:37-0500",
+ "tokens_in": 1420,
+ "tokens_out": 212,
+ "data": {
+  "directions": "تناول 2 أقراص عن طريق الفم 1 مرة في الأسبوع مع الطعام.",
+  "warnings": [
+   "ابلع القرص كاملاً. لا تسحقه ولا تمضغه."
+  ],
+  "change_en": "Changed the dosing period from \"once a day\" (في اليوم) to \"once a week\" (في الأسبوع), keeping all numerals unchanged."
+ }
+}

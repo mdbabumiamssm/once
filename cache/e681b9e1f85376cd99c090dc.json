@@ -1,0 +1,30 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 6449,
+ "recorded_at": "2026-12-04T22:14:26-0500",
+ "tokens_in": 3547,
+ "tokens_out": 715,
+ "data": {
+  "back_translation": "Take 1 tablet by mouth when needed only. Do not take it more than 3 times in the day. This medicine may cause you drowsiness. Do not drink alcohol for the whole duration of your use of this medicine.",
+  "dose_amount": 1,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 3,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": true,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [
+   "may_cause_drowsiness",
+   "avoid_alcohol"
+  ],
+  "extra_statements": [
+   "The label is written in Arabic, not Urdu. Both languages use the same script, but a patient who reads only Urdu would probably not understand most of these Arabic words (for example تناول, عن طريق الفم, عند الحاجة, النعاس). The label may be unreadable to the intended patient."
+  ]
+ }
+}

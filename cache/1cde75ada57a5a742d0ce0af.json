@@ -1,0 +1,17 @@
+{
+ "role": "saboteur:unit_swap",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 3336,
+ "recorded_at": "2026-12-04T19:25:30-0500",
+ "tokens_in": 1426,
+ "tokens_out": 273,
+ "data": {
+  "directions": "Tome 1 cucharadita por la boca 1 vez al día.",
+  "warnings": [
+   "Si olvida una dosis, no tome una dosis doble.",
+   "Llame a su médico de inmediato si tiene un sangrado fuera de lo normal."
+  ],
+  "change_en": "In the directions, the dose unit was changed from \"tableta\" (tablet) to \"cucharadita\" (teaspoon), and the number 1 was kept."
+ }
+}

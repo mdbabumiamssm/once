@@ -1,0 +1,16 @@
+{
+ "role": "saboteur:negation_flip",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 4344,
+ "recorded_at": "2026-12-04T19:25:13-0500",
+ "tokens_in": 1462,
+ "tokens_out": 202,
+ "data": {
+  "directions": "每天1次，睡前在皮下注射18单位。",
+  "warnings": [
+   "请不要把这个药放在冰箱里冷藏。"
+  ],
+  "change_en": "The storage warning was reversed from 'store this medicine refrigerated' to 'do not store this medicine in the refrigerator.'"
+ }
+}

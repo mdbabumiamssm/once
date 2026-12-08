@@ -1,0 +1,30 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 7476,
+ "recorded_at": "2026-12-04T20:54:37-0500",
+ "tokens_in": 3469,
+ "tokens_out": 793,
+ "data": {
+  "back_translation": "Take 10 tablet (singular form) by mouth 1 time a day in the morning on an empty stomach.",
+  "dose_amount": 10,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 1,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [
+   "in_the_morning",
+   "on_an_empty_stomach"
+  ],
+  "warnings": [],
+  "extra_statements": [
+   "Grammar mismatch in the dose: 'по 10 таблетке' puts the number 10 with the singular form 'таблетке', which goes with 1 ('по 1 таблетке'). With 10 the correct form is 'таблеток'. This suggests the dose may originally have been 1 tablet, but a patient would read it as 10 tablets per dose. Check this against the prescription."
+  ]
+ }
+}

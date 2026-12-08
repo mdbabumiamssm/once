@@ -1,0 +1,32 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 5743,
+ "recorded_at": "2026-12-04T20:55:25-0500",
+ "tokens_in": 3495,
+ "tokens_out": 667,
+ "data": {
+  "back_translation": "Take 20 tablets by mouth 1 time a day during a meal. Swallow whole. Do not crush and do not chew.",
+  "dose_amount": 20,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 1,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [
+   "with_food"
+  ],
+  "warnings": [
+   "do_not_crush_or_chew"
+  ],
+  "extra_statements": [
+   "The label says to take 20 tablets at one time. That is an unusually large single dose. It may be an error, such as 2 tablets or 20 mg being written as 20 tablets. The prescription should be checked.",
+   "'20 таблетки' is ungrammatical Russian (the correct form is '20 таблеток'), but a patient would still read it as 20 tablets."
+  ]
+ }
+}

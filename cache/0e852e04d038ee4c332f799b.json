@@ -1,0 +1,13 @@
+{
+ "role": "translator",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 3116,
+ "recorded_at": "2026-12-04T20:55:46-0500",
+ "tokens_in": 1481,
+ "tokens_out": 114,
+ "data": {
+  "directions": "Mete yon ti kouch fen sou po ki malad la 1 fwa pa jou pandan 14 jou.",
+  "warnings": []
+ }
+}

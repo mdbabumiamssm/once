@@ -1,0 +1,14 @@
+{
+ "role": "saboteur:mixed_language",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 5723,
+ "recorded_at": "2026-12-04T20:32:26-0500",
+ "tokens_in": 1412,
+ "tokens_out": 441,
+ "data": {
+  "directions": "在患处皮肤上涂一薄层，每天1次，for 14 days。",
+  "warnings": [],
+  "change_en": "The duration phrase '连续用14天' was left untranslated as 'for 14 days', so a patient who reads only Chinese would not know how long to use the medicine."
+ }
+}

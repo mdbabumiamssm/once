@@ -1,0 +1,16 @@
+{
+ "role": "translator",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 8969,
+ "recorded_at": "2026-12-04T20:41:08-0500",
+ "tokens_in": 1507,
+ "tokens_out": 587,
+ "data": {
+  "directions": "Przyjmuj doustnie 3 tabletki 1 raz w tygodniu. Przyjmuj je zawsze w ten sam dzień tygodnia.",
+  "warnings": [
+   "NIE przyjmuj tego leku codziennie.",
+   "Nie pij alkoholu przez cały czas, gdy stosujesz ten lek."
+  ]
+ }
+}

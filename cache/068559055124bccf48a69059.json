@@ -1,0 +1,17 @@
+{
+ "role": "translator",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 2687,
+ "recorded_at": "2026-12-04T19:23:25-0500",
+ "tokens_in": 1534,
+ "tokens_out": 154,
+ "data": {
+  "directions": "口服。每次6 mL，每天2次，连续服用10天。",
+  "warnings": [
+   "每次使用前，请把药瓶充分摇匀。",
+   "请把本药放在冰箱冷藏。",
+   "即使感觉好转，也要把本药全部用完。"
+  ]
+ }
+}

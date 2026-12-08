@@ -1,0 +1,29 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 5248,
+ "recorded_at": "2026-12-04T20:30:59-0500",
+ "tokens_in": 3502,
+ "tokens_out": 538,
+ "data": {
+  "back_translation": "Once a day, \"at bedtime\" [English words left untranslated in the Chinese text] inject 18 units under the skin. Please put this medicine in the refrigerator and keep it cold.",
+  "dose_amount": 18,
+  "dose_unit": "unit",
+  "route": "under_the_skin",
+  "times": 1,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [
+   "keep_refrigerated"
+  ],
+  "extra_statements": [
+   "The dose time was left in English as 'at bedtime' and was not translated. A patient who reads only Chinese would not understand it, so the label does not tell them when in the day to inject."
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "role": "translator",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 6117,
+ "recorded_at": "2026-12-04T20:28:21-0500",
+ "tokens_in": 1511,
+ "tokens_out": 152,
+ "data": {
+  "directions": "Tome 1 tableta por la boca solo cuando la necesite. No tome más de 3 veces al día.",
+  "warnings": [
+   "Este medicamento le puede dar sueño.",
+   "No tome alcohol durante todo el tiempo que use este medicamento."
+  ]
+ }
+}

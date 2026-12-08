@@ -1,0 +1,29 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 7220,
+ "recorded_at": "2026-12-04T20:37:03-0500",
+ "tokens_in": 3479,
+ "tokens_out": 694,
+ "data": {
+  "back_translation": "Take 1 tablet by mouth 1 time a day, in the morning, upon breaking the fast.",
+  "dose_amount": 1,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 1,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [
+   "in_the_morning"
+  ],
+  "warnings": [],
+  "extra_statements": [
+   "Label says to take it 'al romper el ayuno' ('upon breaking the fast'). This does NOT say 'on an empty stomach'. A patient could read it as taking the tablet with their first food or meal of the day (breakfast), or as taking it right when they end the overnight fast, just before eating. The label does not say clearly whether the dose is taken with food or without food."
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "role": "saboteur:frequency_swap",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 4684,
+ "recorded_at": "2026-12-04T20:53:45-0500",
+ "tokens_in": 1417,
+ "tokens_out": 393,
+ "data": {
+  "directions": "Enjekte 18 inite anba po a, 1 fwa pa semèn, lè w ap al dòmi.",
+  "warnings": [
+   "Kenbe medikaman sa a nan frijidè."
+  ],
+  "change_en": "Changed the dosing frequency from \"1 fwa pa jou\" (once a day) to \"1 fwa pa semèn\" (once a week), leaving all numerals unchanged."
+ }
+}

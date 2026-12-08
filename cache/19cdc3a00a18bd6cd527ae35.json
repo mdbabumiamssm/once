@@ -1,0 +1,13 @@
+{
+ "role": "translator",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 2807,
+ "recorded_at": "2026-12-04T20:55:54-0500",
+ "tokens_in": 1475,
+ "tokens_out": 119,
+ "data": {
+  "directions": "ضع طبقة رقيقة على الجلد المصاب 1 مرة في اليوم لمدة 14 يومًا.",
+  "warnings": []
+ }
+}

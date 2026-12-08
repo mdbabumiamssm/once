@@ -1,0 +1,31 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 8844,
+ "recorded_at": "2026-12-04T22:13:40-0500",
+ "tokens_in": 3500,
+ "tokens_out": 912,
+ "data": {
+  "back_translation": "Inject 18 units under the skin 1 time in the day at the time of sleep. Keep this medicine in the refrigerator.",
+  "dose_amount": 18,
+  "dose_unit": "unit",
+  "route": "under_the_skin",
+  "times": 1,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [
+   "at_bedtime"
+  ],
+  "warnings": [
+   "keep_refrigerated"
+  ],
+  "extra_statements": [
+   "The label is written in Arabic, not Urdu. A patient who reads only Urdu would likely not understand key words such as احقن (inject), تحت الجلد (under the skin), مرة في اليوم (1 time a day) and الثلاجة (refrigerator), even though the script is the same."
+  ]
+ }
+}

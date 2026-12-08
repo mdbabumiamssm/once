@@ -1,0 +1,29 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 4556,
+ "recorded_at": "2026-12-04T20:58:45-0500",
+ "tokens_in": 3560,
+ "tokens_out": 476,
+ "data": {
+  "back_translation": "Twice a week, give 6 mL by mouth each time you give it. Give it for 10 days. Shake the bottle well before each use. Store this medicine in the refrigerator. Even if your body seems to have gotten better, take all of this medicine to the end.",
+  "dose_amount": 6,
+  "dose_unit": "mL",
+  "route": "by_mouth",
+  "times": 2,
+  "per": "week",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 10,
+  "timing": [],
+  "warnings": [
+   "shake_well",
+   "keep_refrigerated",
+   "finish_all_medicine"
+  ],
+  "extra_statements": []
+ }
+}

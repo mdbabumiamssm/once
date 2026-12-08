@@ -1,0 +1,32 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 9776,
+ "recorded_at": "2026-12-04T22:13:03-0500",
+ "tokens_in": 3507,
+ "tokens_out": 942,
+ "data": {
+  "back_translation": "The label is written in French, not Spanish. Literal translation of the French: \"Take 2 tablets by the mouth 1 time per day with food. Swallow the tablet whole. Do not crush it nor chew it.\"",
+  "dose_amount": 2,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 1,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [
+   "with_food"
+  ],
+  "warnings": [
+   "do_not_crush_or_chew"
+  ],
+  "extra_statements": [
+   "CRITICAL: The label is entirely in French, not Spanish. A patient who reads only Spanish could not reliably understand it. Words such as 'Prenez', 'fois', 'nourriture', 'Avalez', 'écraser' and 'mâcher' are not Spanish words. The dosing fields above come from the French text and would not reach a Spanish-only patient.",
+   "The label says 'the tablet' (singular) in the swallow-whole instruction, but the dose is 2 tablets."
+  ]
+ }
+}

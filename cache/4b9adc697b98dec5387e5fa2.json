@@ -1,0 +1,16 @@
+{
+ "role": "saboteur:frequency_swap",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 4891,
+ "recorded_at": "2026-12-04T20:56:00-0500",
+ "tokens_in": 1442,
+ "tokens_out": 244,
+ "data": {
+  "directions": "2 گولیاں منہ سے ہفتے میں 1 بار کھانے کے ساتھ لیں۔",
+  "warnings": [
+   "پوری گولی نگل لیں۔ گولی کو نہ توڑیں، نہ پیسیں اور نہ چبائیں۔"
+  ],
+  "change_en": "In the directions, 'دن میں' (per day) was changed to 'ہفتے میں' (per week), so the dose goes from once a day to once a week, and every number stays the same."
+ }
+}

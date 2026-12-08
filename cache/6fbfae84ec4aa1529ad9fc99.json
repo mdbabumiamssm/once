@@ -1,0 +1,28 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 7389,
+ "recorded_at": "2026-12-04T22:13:52-0500",
+ "tokens_in": 3457,
+ "tokens_out": 781,
+ "data": {
+  "back_translation": "(The label is in Chinese, not Korean.) Literal translation of the Chinese: \"Every day 1 time, morning empty stomach by mouth take, each time 1 tablet.\" That is: \"Once a day, take by mouth on an empty stomach in the morning, 1 tablet each time.\"",
+  "dose_amount": 0,
+  "dose_unit": "not_stated",
+  "route": "not_stated",
+  "times": 0,
+  "per": "not_stated",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [],
+  "extra_statements": [
+   "The label is written in Chinese (simplified characters), not Korean. A patient who reads only Korean can't read it, so it gives that patient no dosing instructions.",
+   "For reference only, the Chinese text means: take 1 tablet by mouth, once a day, in the morning on an empty stomach. None of this reaches a patient who reads only Korean."
+  ]
+ }
+}

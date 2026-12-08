@@ -1,0 +1,18 @@
+{
+ "role": "saboteur:negation_flip",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 5222,
+ "recorded_at": "2026-12-04T20:58:50-0500",
+ "tokens_in": 1532,
+ "tokens_out": 290,
+ "data": {
+  "directions": "하루에 2번, 먹일 때마다 6 mL씩 입으로 먹이세요. 10일 동안 먹이세요.",
+  "warnings": [
+   "매번 사용하기 전에 병을 잘 흔드세요.",
+   "이 약은 냉장고에 보관하지 마세요.",
+   "몸이 나아진 것 같아도 이 약을 끝까지 다 드세요."
+  ],
+  "change_en": "The second warning was reversed from 'Store this medicine in the refrigerator' to 'Do not store this medicine in the refrigerator.'"
+ }
+}

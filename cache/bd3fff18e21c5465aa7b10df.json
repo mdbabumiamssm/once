@@ -1,0 +1,29 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 4643,
+ "recorded_at": "2026-12-04T20:55:40-0500",
+ "tokens_in": 3497,
+ "tokens_out": 462,
+ "data": {
+  "back_translation": "Take 2 tablets by mouth 1 time a week during a meal. Swallow whole. Do not crush and do not chew.",
+  "dose_amount": 2,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 1,
+  "per": "week",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [
+   "with_food"
+  ],
+  "warnings": [
+   "do_not_crush_or_chew"
+  ],
+  "extra_statements": []
+ }
+}

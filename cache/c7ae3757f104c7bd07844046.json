@@ -1,0 +1,29 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 9448,
+ "recorded_at": "2026-12-04T22:14:13-0500",
+ "tokens_in": 3493,
+ "tokens_out": 978,
+ "data": {
+  "back_translation": "The label is written in Haitian Creole, not French. Translated from Creole: \"Take 2 tablets by mouth 1 time per day with food. Swallow the tablet whole. Do not crush it and do not crush it with your teeth (do not chew it).\" A reader who knows only French cannot read it reliably. Apart from loose look-alikes (for example 'manje' and 'manger', 'antye' and 'entier'), the words are not French.",
+  "dose_amount": 0,
+  "dose_unit": "not_stated",
+  "route": "not_stated",
+  "times": 0,
+  "per": "not_stated",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [],
+  "extra_statements": [
+   "The label is in Haitian Creole, not French, so a patient who reads only French cannot reliably understand any of the instructions. For that reason the dosing fields are left as not stated.",
+   "What the Creole text says: take 2 tablets by mouth, 1 time per day, with food. Swallow the tablet whole and do not crush it or chew it.",
+   "The phrase 'Pa kraze l epi pa kraze l ak dan w' repeats the word 'kraze' (crush) twice. The second use, 'crush with your teeth', means 'chew'."
+  ]
+ }
+}

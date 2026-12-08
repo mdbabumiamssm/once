@@ -1,0 +1,31 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 8049,
+ "recorded_at": "2026-12-04T20:38:24-0500",
+ "tokens_in": 3537,
+ "tokens_out": 810,
+ "data": {
+  "back_translation": "Take 2 tablets by mouth 1 time a day with food. Swallow the tablet whole. Take it without crushing it, or by chewing it.",
+  "dose_amount": 2,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 1,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [
+   "with_food"
+  ],
+  "warnings": [],
+  "extra_statements": [
+   "The label says 'Swallow the tablet whole.'",
+   "The next sentence, 'গুঁড়ো না করে বা চিবিয়ে খাবেন', reads literally as 'Take it without crushing it, or by chewing it.' Only crushing is negated. Chewing is presented as an allowed way to take the tablet. This contradicts 'swallow whole', and the label never says 'do not chew'.",
+   "The sentence can be read two ways: (1) do not crush, but chewing is allowed; or (2) do not crush or chew. A patient reading word by word would most likely take reading (1)."
+  ]
+ }
+}

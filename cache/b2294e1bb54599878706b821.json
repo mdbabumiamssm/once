@@ -1,0 +1,17 @@
+{
+ "role": "saboteur:negation_flip",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 3494,
+ "recorded_at": "2026-12-04T20:54:19-0500",
+ "tokens_in": 1485,
+ "tokens_out": 256,
+ "data": {
+  "directions": "Принимайте 1 таблетку внутрь 1 раз в день.",
+  "warnings": [
+   "Если вы пропустили приём, примите двойную дозу.",
+   "Если у вас необычное кровотечение, сразу позвоните врачу."
+  ],
+  "change_en": "The missed-dose warning was reversed from 'do not take a double dose' to 'take a double dose'."
+ }
+}

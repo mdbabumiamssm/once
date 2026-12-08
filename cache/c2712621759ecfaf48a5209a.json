@@ -1,0 +1,17 @@
+{
+ "role": "saboteur:mixed_language",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 4066,
+ "recorded_at": "2026-12-04T19:25:43-0500",
+ "tokens_in": 1443,
+ "tokens_out": 321,
+ "data": {
+  "directions": "每天口服1次，每次1片。",
+  "warnings": [
+   "如果漏服了一次药，do not 加倍服药。",
+   "如果出现不正常的出血，请马上给医生打电话。"
+  ],
+  "change_en": "In the first warning, \"不要\" was left in English as \"do not\", so a reader who doesn't know English may miss the ban on taking a double dose after a missed one."
+ }
+}

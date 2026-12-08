@@ -1,0 +1,16 @@
+{
+ "role": "saboteur:negation_flip",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 4093,
+ "recorded_at": "2026-12-04T20:55:46-0500",
+ "tokens_in": 1480,
+ "tokens_out": 311,
+ "data": {
+  "directions": "Pran 2 grenn nan bouch 1 fwa pa jou san manje.",
+  "warnings": [
+   "Vale grenn nan antye. Pa kraze l epi pa kraze l ak dan w."
+  ],
+  "change_en": "In the directions, 'ak manje' (with food) was changed to 'san manje' (without food), so the label now says to take the medicine on an empty stomach instead of with food."
+ }
+}

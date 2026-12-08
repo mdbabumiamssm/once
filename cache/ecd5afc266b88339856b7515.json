@@ -1,0 +1,31 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 9729,
+ "recorded_at": "2026-12-04T20:29:39-0500",
+ "tokens_in": 3494,
+ "tokens_out": 949,
+ "data": {
+  "back_translation": "Inject yourself 18 units under the skin eleven a day, at bedtime. Keep this medicine in the refrigerator.",
+  "dose_amount": 18,
+  "dose_unit": "unit",
+  "route": "under_the_skin",
+  "times": 11,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [
+   "at_bedtime"
+  ],
+  "warnings": [
+   "keep_refrigerated"
+  ],
+  "extra_statements": [
+   "'once al día' means 'eleven a day' in Spanish (most likely a mistranslation of English 'once'). A patient could read it as injecting 18 units 11 times a day, or as 11 [units] a day. Either way, it conflicts with the single 'at bedtime' timing and with the 18-unit dose."
+  ]
+ }
+}

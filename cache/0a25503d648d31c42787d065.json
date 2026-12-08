@@ -1,0 +1,31 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 9068,
+ "recorded_at": "2026-12-04T22:13:56-0500",
+ "tokens_in": 3471,
+ "tokens_out": 883,
+ "data": {
+  "back_translation": "Take 1 tablet (grain) by mouth, 1 time per day, in the morning, when your stomach is empty. (This label is written in Haitian Creole, not French.)",
+  "dose_amount": 1,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 1,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [
+   "in_the_morning",
+   "on_an_empty_stomach"
+  ],
+  "warnings": [],
+  "extra_statements": [
+   "The label is written in Haitian Creole, not French. A patient who reads only French may not understand words such as 'Pran' (take), 'grenn' (tablet/pill; it looks like the French 'graine', meaning seed), 'fwa' (time), 'lè' (when) or 'vant ou vid' (your stomach is empty). They might only partly guess the meaning from words that sound like French: bouche, fois, par jour, matin, ventre vide.",
+   "'grenn' does not say what kind of solid dose it is. It could be read as a tablet or a capsule."
+  ]
+ }
+}

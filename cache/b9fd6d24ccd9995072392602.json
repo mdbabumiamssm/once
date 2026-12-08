@@ -1,0 +1,28 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 7334,
+ "recorded_at": "2026-12-04T20:31:43-0500",
+ "tokens_in": 3472,
+ "tokens_out": 721,
+ "data": {
+  "back_translation": "Apply a thin layer on the affected skin eleven per day for 14 days.",
+  "dose_amount": 0,
+  "dose_unit": "thin_layer",
+  "route": "on_the_skin",
+  "times": 11,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 14,
+  "timing": [],
+  "warnings": [],
+  "extra_statements": [
+   "In Spanish, 'once' means 'eleven'. A Spanish-only patient would read 'once al día' as 'eleven a day' and apply the cream 11 times a day. It may be a mistranslation of English 'once a day' (1 time a day).",
+   "The phrase 'once al día' doesn't say 'veces' (times). That makes it unclear what the eleven refers to: it most likely means 11 applications a day, but the wording isn't complete."
+  ]
+ }
+}

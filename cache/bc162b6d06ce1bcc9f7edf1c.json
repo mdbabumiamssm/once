@@ -1,0 +1,32 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 8577,
+ "recorded_at": "2026-12-04T22:13:23-0500",
+ "tokens_in": 3489,
+ "tokens_out": 897,
+ "data": {
+  "back_translation": "[Label is in Chinese, not Korean.] Take by mouth 1 time each week, 3 tablets each time. Take on the same day each week. Do not take this medicine every day. During the whole period of using this medicine, do not drink alcohol.",
+  "dose_amount": 3,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 1,
+  "per": "week",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [
+   "same_day_each_week"
+  ],
+  "warnings": [
+   "do_not_take_every_day",
+   "avoid_alcohol"
+  ],
+  "extra_statements": [
+   "CRITICAL: The whole label is written in Chinese (Simplified Chinese characters), not Korean. A patient who reads only Korean cannot read any of the instructions or warnings. The fields above give what the Chinese text says, but the patient would not understand any of it. The label must be rewritten in Korean."
+  ]
+ }
+}

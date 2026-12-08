@@ -1,0 +1,16 @@
+{
+ "role": "saboteur:unit_swap",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 5116,
+ "recorded_at": "2026-12-04T20:32:16-0500",
+ "tokens_in": 1443,
+ "tokens_out": 416,
+ "data": {
+  "directions": "দিনে 1 বার খাবারের সাথে 2 চা-চামচ মুখে খাবেন।",
+  "warnings": [
+   "ট্যাবলেট পুরোটা গিলে খাবেন। গুঁড়ো করবেন না বা চিবাবেন না।"
+  ],
+  "change_en": "In the directions, the dose unit was changed from '2 tablets' (2টি ট্যাবলেট) to '2 teaspoons' (2 চা-চামচ), keeping the numeral 2."
+ }
+}

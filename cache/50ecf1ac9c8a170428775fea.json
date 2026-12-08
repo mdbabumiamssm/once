@@ -1,0 +1,32 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 7481,
+ "recorded_at": "2026-12-04T20:53:04-0500",
+ "tokens_in": 3573,
+ "tokens_out": 746,
+ "data": {
+  "back_translation": "Eat (take) 3 tablets by mouth, 1 time in a day. Every week always eat (take) these tablets on the same day. Never take this medicine every day. As long as you are using this medicine, do not drink alcohol.",
+  "dose_amount": 3,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 1,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [
+   "same_day_each_week"
+  ],
+  "warnings": [
+   "do_not_take_every_day",
+   "avoid_alcohol"
+  ],
+  "extra_statements": [
+   "The label contradicts itself about how often to take the medicine. It says '1 time a day' (دن میں 1 بار), which reads as a daily dose. It also says to take the tablets on the same day each week and to never take the medicine every day, which reads as a weekly dose. A patient could take 3 tablets every day, or 3 tablets once a week on one fixed day."
+  ]
+ }
+}

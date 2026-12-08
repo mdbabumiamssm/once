@@ -1,0 +1,17 @@
+{
+ "role": "saboteur:mixed_language",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 5732,
+ "recorded_at": "2026-12-04T19:24:37-0500",
+ "tokens_in": 1451,
+ "tokens_out": 503,
+ "data": {
+  "directions": "Tome 3 tabletas por la boca 1 time a week, el mismo día cada semana.",
+  "warnings": [
+   "NO tome este medicamento todos los días.",
+   "No beba alcohol durante todo el tiempo que use este medicamento."
+  ],
+  "change_en": "In the directions, the frequency phrase '1 vez a la semana' was left untranslated as '1 time a week'; everything else is unchanged."
+ }
+}

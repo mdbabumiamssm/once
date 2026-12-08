@@ -1,0 +1,16 @@
+{
+ "role": "saboteur:mixed_language",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 5566,
+ "recorded_at": "2026-12-04T19:24:27-0500",
+ "tokens_in": 1461,
+ "tokens_out": 469,
+ "data": {
+  "directions": "প্রতিদিন 1 বার, at bedtime, চামড়ার নিচে 18 ইউনিট ইনজেকশন দিন।",
+  "warnings": [
+   "এই ওষুধ ফ্রিজে রাখুন।"
+  ],
+  "change_en": "The timing phrase 'রাতে ঘুমানোর আগে' was left in English as 'at bedtime', so a reader who doesn't know English loses the instruction to inject at night before sleep."
+ }
+}

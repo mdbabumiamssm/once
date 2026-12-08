@@ -1,0 +1,13 @@
+{
+ "role": "translator",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 2098,
+ "recorded_at": "2026-12-04T20:54:39-0500",
+ "tokens_in": 1479,
+ "tokens_out": 117,
+ "data": {
+  "directions": "تناول 1 قرص عن طريق الفم 1 مرة في اليوم في الصباح على معدة فارغة.",
+  "warnings": []
+ }
+}

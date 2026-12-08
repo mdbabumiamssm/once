@@ -1,0 +1,32 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 6110,
+ "recorded_at": "2026-12-04T20:30:54-0500",
+ "tokens_in": 3520,
+ "tokens_out": 627,
+ "data": {
+  "back_translation": "Once every day, at bedtime, inject 18 units under the skin. Please put this medicine in the refrigerator to keep it cold. If blood sugar is on the high side, you may additionally inject one more time.",
+  "dose_amount": 18,
+  "dose_unit": "unit",
+  "route": "under_the_skin",
+  "times": 1,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [
+   "at_bedtime"
+  ],
+  "warnings": [
+   "keep_refrigerated"
+  ],
+  "extra_statements": [
+   "Permission: if blood sugar is high, you may inject one extra time in addition to the daily dose.",
+   "Ambiguity: the extra injection's amount is not stated (could be read as another 18 units or an unspecified amount); also no blood sugar threshold, timing, or limit on how often the extra injection may be used is given, so 'one extra time' could be read as once per day or once ever."
+  ]
+ }
+}

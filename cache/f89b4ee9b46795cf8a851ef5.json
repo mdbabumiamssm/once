@@ -1,0 +1,27 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 3992,
+ "recorded_at": "2026-12-04T20:29:40-0500",
+ "tokens_in": 3504,
+ "tokens_out": 407,
+ "data": {
+  "back_translation": "Every day 1 time, at night before sleeping, under the skin give an 18 unit injection.",
+  "dose_amount": 18,
+  "dose_unit": "unit",
+  "route": "under_the_skin",
+  "times": 1,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [
+   "at_bedtime"
+  ],
+  "warnings": [],
+  "extra_statements": []
+ }
+}

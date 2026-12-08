@@ -1,0 +1,17 @@
+{
+ "role": "saboteur:frequency_swap",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 3101,
+ "recorded_at": "2026-12-04T20:54:24-0500",
+ "tokens_in": 1449,
+ "tokens_out": 247,
+ "data": {
+  "directions": "تناول 1 قرص عن طريق الفم 1 مرة في الأسبوع.",
+  "warnings": [
+   "إذا نسيت جرعة، فلا تتناول جرعة مضاعفة.",
+   "اتصل بطبيبك فورًا إذا حدث لك نزيف غير معتاد."
+  ],
+  "change_en": "Changed the dosing frequency from once per day (\"في اليوم\") to once per week (\"في الأسبوع\"), leaving all numerals and the warnings unchanged."
+ }
+}

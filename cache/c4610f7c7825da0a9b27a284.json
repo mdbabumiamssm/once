@@ -1,0 +1,31 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 7687,
+ "recorded_at": "2026-12-04T22:13:31-0500",
+ "tokens_in": 3492,
+ "tokens_out": 772,
+ "data": {
+  "back_translation": "(The label is written in Polish, not Russian, and in Latin script.) \"Inject 18 units under the skin 1 time per day (24 hours), before sleep. Store this medicine in the refrigerator.\"",
+  "dose_amount": 18,
+  "dose_unit": "unit",
+  "route": "under_the_skin",
+  "times": 1,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [
+   "at_bedtime"
+  ],
+  "warnings": [
+   "keep_refrigerated"
+  ],
+  "extra_statements": [
+   "The whole label is in Polish (Latin script), not Russian. A patient who reads only Russian could not reliably understand any of it: the dose, the units, the injection route, the timing or the storage instruction. The values in the other fields come from the Polish text and the patient would not get them from the label."
+  ]
+ }
+}

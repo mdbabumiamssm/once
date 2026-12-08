@@ -1,0 +1,31 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 8153,
+ "recorded_at": "2026-12-04T20:30:28-0500",
+ "tokens_in": 3500,
+ "tokens_out": 754,
+ "data": {
+  "back_translation": "Every day 10 times, before sleep, inject 18 units under the skin. Please put this medicine in the refrigerator, refrigerated.",
+  "dose_amount": 18,
+  "dose_unit": "unit",
+  "route": "under_the_skin",
+  "times": 10,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [
+   "at_bedtime"
+  ],
+  "warnings": [
+   "keep_refrigerated"
+  ],
+  "extra_statements": [
+   "Contradiction/ambiguity: the label says '10 times a day' but also 'before sleep'. A patient could read this as injecting 18 units 10 times daily (180 units/day), or as a single bedtime injection."
+  ]
+ }
+}

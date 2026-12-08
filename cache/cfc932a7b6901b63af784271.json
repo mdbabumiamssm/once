@@ -1,0 +1,16 @@
+{
+ "role": "translator",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 3599,
+ "recorded_at": "2026-12-04T20:54:03-0500",
+ "tokens_in": 1513,
+ "tokens_out": 160,
+ "data": {
+  "directions": "Pran 1 grenn nan bouch 1 fwa pa jou.",
+  "warnings": [
+   "Si ou bliye pran yon dòz, pa pran de fwa dòz la.",
+   "Rele doktè ou touswit si ou gen yon senyen ki pa nòmal."
+  ]
+ }
+}

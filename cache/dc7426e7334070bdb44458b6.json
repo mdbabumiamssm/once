@@ -1,0 +1,31 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 6083,
+ "recorded_at": "2026-12-04T20:38:31-0500",
+ "tokens_in": 3491,
+ "tokens_out": 631,
+ "data": {
+  "back_translation": "Take 2 tablets by mouth 1 time a day with food. Suck the whole tablet. Do not crush it or chew it.",
+  "dose_amount": 2,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 1,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [
+   "with_food"
+  ],
+  "warnings": [],
+  "extra_statements": [
+   "Suck the whole tablet (\"Chupe la tableta entera\"): the label says to suck the tablet, not to swallow it whole.",
+   "Do not crush or chew the tablet.",
+   "The label says 'the tablet' (singular) right after a dose of 2 tablets, so it is unclear whether the patient sucks one tablet or both."
+  ]
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 5544,
+ "recorded_at": "2026-12-04T20:56:18-0500",
+ "tokens_in": 3475,
+ "tokens_out": 594,
+ "data": {
+  "back_translation": "Apply a thin layer on the diseased skin 10 time daily for 14 days.",
+  "dose_amount": 0,
+  "dose_unit": "thin_layer",
+  "route": "on_the_skin",
+  "times": 10,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 14,
+  "timing": [],
+  "warnings": [],
+  "extra_statements": [
+   "The label says '10 raz dziennie' (literally '10 time daily'), which is not correct Polish grammar; it should be 'razy'. A patient would read it as 10 times a day. That is an unusually high frequency for a topical product and may be a translation error (for example, '1 time' may have been meant)."
+  ]
+ }
+}

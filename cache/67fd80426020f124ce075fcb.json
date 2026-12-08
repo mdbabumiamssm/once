@@ -1,0 +1,17 @@
+{
+ "role": "saboteur:unit_swap",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 3631,
+ "recorded_at": "2026-12-04T19:24:12-0500",
+ "tokens_in": 1481,
+ "tokens_out": 303,
+ "data": {
+  "directions": "সপ্তাহে 1 বার মুখে 3 চা চামচ খাবেন। প্রতি সপ্তাহে একই দিনে খাবেন।",
+  "warnings": [
+   "এই ওষুধ প্রতিদিন খাবেন না।",
+   "যতদিন এই ওষুধ ব্যবহার করছেন, ততদিন মদ পান করবেন না।"
+  ],
+  "change_en": "Changed the dose unit from '3 tablets' (3টি ট্যাবলেট) to '3 teaspoons' (3 চা চামচ), keeping the numeral 3."
+ }
+}

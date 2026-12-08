@@ -1,0 +1,28 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 5645,
+ "recorded_at": "2026-12-04T20:56:46-0500",
+ "tokens_in": 3570,
+ "tokens_out": 640,
+ "data": {
+  "back_translation": "Take 1 tablet by mouth only when there is a need. Do not take more than 3 times in one week. This medicine can bring you sleep. As long as you are using this medicine, do not drink alcohol.",
+  "dose_amount": 1,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 3,
+  "per": "week",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": true,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [
+   "may_cause_drowsiness",
+   "avoid_alcohol"
+  ],
+  "extra_statements": []
+ }
+}

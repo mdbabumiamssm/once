@@ -1,0 +1,29 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 7139,
+ "recorded_at": "2026-12-04T20:32:35-0500",
+ "tokens_in": 3604,
+ "tokens_out": 747,
+ "data": {
+  "back_translation": "Only if needed, take 2 tablets by mouth. After taking once, wait at least 6 hours before taking again. In 24 hours [English words a Bengali-only reader cannot read: \"do not take more than\"] 8 tablets. For as long as you are using this medicine, do not drink alcohol.",
+  "dose_amount": 2,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 0,
+  "per": "not_stated",
+  "every_n": 6,
+  "interval_unit": "hours",
+  "as_needed": true,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [
+   "avoid_alcohol"
+  ],
+  "extra_statements": [
+   "The 24-hour limit is partly in English: '24 ঘণ্টায় do not take more than 8টি ট্যাবলেট'. A reader who knows only Bengali sees just 'In 24 hours ... 8 tablets', so the words that make it a maximum cannot be read. The patient could take it as a limit or as an instruction to take 8 tablets in 24 hours. Because the patient cannot read the limit, no 24-hour maximum is recorded."
+  ]
+ }
+}

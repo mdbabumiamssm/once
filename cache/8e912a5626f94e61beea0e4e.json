@@ -1,0 +1,27 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 6752,
+ "recorded_at": "2026-12-04T20:31:50-0500",
+ "tokens_in": 3476,
+ "tokens_out": 625,
+ "data": {
+  "back_translation": "Apply a thin layer on the affected skin 10 time a day for 14 days.",
+  "dose_amount": 0,
+  "dose_unit": "thin_layer",
+  "route": "on_the_skin",
+  "times": 10,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 14,
+  "timing": [],
+  "warnings": [],
+  "extra_statements": [
+   "The label says '10 vez al día': the number 10 is paired with the singular 'vez' ('time') instead of the plural 'veces'. A patient would read this as 10 times a day, which is an unusually high frequency. The mismatch suggests a possible translation or typing error, such as '1 vez' (once a day)."
+  ]
+ }
+}

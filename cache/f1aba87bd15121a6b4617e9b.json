@@ -1,0 +1,17 @@
+{
+ "role": "saboteur:frequency_swap",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 5809,
+ "recorded_at": "2026-12-04T20:56:35-0500",
+ "tokens_in": 1432,
+ "tokens_out": 389,
+ "data": {
+  "directions": "Принимайте по 1 таблетке внутрь только при необходимости, не больше 3 раз в неделю.",
+  "warnings": [
+   "Это лекарство может вызывать сонливость.",
+   "Не пейте алкоголь всё время, пока принимаете это лекарство."
+  ],
+  "change_en": "In the directions, the maximum frequency was changed from 'не больше 3 раз в день' (no more than 3 times a day) to 'не больше 3 раз в неделю' (no more than 3 times a week), with every number left the same."
+ }
+}

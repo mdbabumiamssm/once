@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>once · labels checked before they print</title>
+<style>
+  :root {
+    --paper: #efebe3; --card: #ffffff; --ink: #14171a; --soft: #5b6168; --line: #d6d0c4;
+    --amber: #a3500d; --amber-soft: #f6e6d3;   /* 4.5:1 or more on every background it sits on (WCAG AA) */
+    --ok: #17734a; --ok-soft: #dff1e6; --bad: #b3261e; --bad-soft: #fbe3e0; --wait: #646a71;
+    --ui: "Inter", "Segoe UI", system-ui, -apple-system, "Noto Sans", sans-serif;
+    --label: "Helvetica Neue", Arial, "Noto Sans", "Noto Sans Bengali", "Noto Sans CJK SC", "Noto Sans Arabic", sans-serif;
+    --mono: ui-monospace, "SF Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { font-size: 16px; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--ui); line-height: 1.4; }
+  button, select, input { font: inherit; color: inherit; }
+  [hidden] { display: none !important; }
+
+  header { display: flex; align-items: center; gap: 18px; padding: 10px 22px; border-bottom: 1px solid var(--line);
+           background: var(--card); flex-wrap: wrap; }
+  .brand { display: flex; align-items: baseline; gap: 12px; }
+  .brand b { font-size: 26px; letter-spacing: -0.03em; font-weight: 800; }
+  .gloss { font-size: 12.5px; color: var(--soft); font-family: var(--mono); }
+  .gloss span { color: var(--bad); font-weight: 700; }
+  nav { margin-left: auto; display: flex; gap: 4px; }
+  nav button { white-space: nowrap; }
+  @media (max-width: 900px) {      /* seven tabs do not fit a phone: the row scrolls sideways inside the header, the page does not */
+    nav { margin-left: 0; max-width: 100%; overflow-x: auto; scrollbar-width: thin; }
+    #view-audit .panel, #view-proof .panel, #view-review .panel, #view-library .panel, #view-api .panel { overflow-x: auto; }
+    .audit-head .acts { display: flex; flex-wrap: wrap; gap: 6px; }
+    #view-api .api-cols { grid-template-columns: 1fr; }
+  }
+  nav button { border: 0; background: none; padding: 7px 13px; border-radius: 7px; cursor: pointer; font-weight: 600; color: var(--soft); }
+  nav button[aria-selected="true"] { background: var(--ink); color: #fff; }
+  .chip { font: 600 12px var(--mono); padding: 4px 9px; border-radius: 99px; background: var(--ok-soft); color: var(--ok); white-space: nowrap; }
+  .chip.replay { background: var(--amber-soft); color: var(--amber); }
+  .count { font: 600 11px var(--mono); background: var(--bad); color: #fff; border-radius: 99px; padding: 1px 6px; margin-left: 5px; }
+
+  main { padding: 16px 22px 40px; max-width: 1320px; margin: 0 auto; }
+
+  /* ---------- controls */
+  .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-bottom: 14px; }
+  .field { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .field label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--soft); }
+  select, input[type=text] { border: 1px solid var(--line); background: var(--card); border-radius: 7px; padding: 8px 10px; max-width: 100%; }
+  #rx { width: 250px; } #lang { width: 190px; } #attack { width: 190px; }
+  .btn { border: 1px solid var(--ink); background: var(--ink); color: #fff; border-radius: 7px; padding: 8px 15px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .btn.ghost { background: var(--card); color: var(--ink); }
+  .btn.danger { background: var(--bad); border-color: var(--bad); }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .sep { width: 1px; align-self: stretch; background: var(--line); margin: 0 4px; }
+
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+  @media (max-width: 720px) { .cols { grid-template-columns: 1fr; } }
+
+  /* ---------- on stage: controls and label stay put while the gate scrolls */
+  @media (min-height: 540px) {
+    #view-label > .bar { position: sticky; top: 0; z-index: 5; background: var(--paper); margin: -8px -22px 6px; padding: 8px 22px; }
+    #view-label > .bar.stuck { box-shadow: 0 1px 0 var(--line), 0 8px 14px -12px rgba(0,0,0,.35); }
+  }
+  @media (min-width: 721px) {
+    #label-col { align-self: stretch; }
+    #label-pin { position: sticky; top: var(--pin-top, 0px); z-index: 2; background: var(--paper); }
+    #label-col.pinned > .outside { visibility: hidden; }
+    /* With the paste box open the label does not pin: the box and its button must stay reachable by scrolling. */
+    #label-col.boxopen #label-pin { position: static; }
+  }
+  .step, .verdict { scroll-margin: calc(var(--bar-h, 0px) + 10px) 0 14px; }
+  @media (max-width: 1250px) {
+    #rx { width: 215px; } #lang { width: 165px; } #attack { width: 165px; }
+    .bar .btn { padding: 8px 12px; }
+  }
+  @media (max-width: 980px) { .gloss { display: none; } }
+  h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--soft); margin: 0 0 8px; }
+
+  /* ---------- the label */
+  .rx { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+        box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 10px 26px -18px rgba(0,0,0,.35); }
+  .rx-top { background: var(--amber); color: #fff; padding: 7px 14px; font: 700 12px var(--mono); display: flex; justify-content: space-between; gap: 10px; letter-spacing: .04em; }
+  .rx-body { padding: 14px 16px 16px; font-family: var(--label); }
+  .rx-who { font: 13px var(--mono); color: var(--soft); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .rx-drug { font-size: 22px; font-weight: 800; margin: 6px 0 0; letter-spacing: -0.01em; }
+  .rx-note { font-size: 11.5px; color: var(--soft); margin: 2px 0 12px; }
+  .rx-text { border-top: 2px solid var(--ink); padding-top: 11px; min-height: 96px; }
+  .rx-dir { font-size: 23px; font-weight: 700; line-height: 1.32; margin: 0 0 9px; overflow-wrap: anywhere; }
+  .rx-warn { font-size: 17px; margin: 0 0 5px; padding-inline-start: 12px; border-inline-start: 4px solid var(--amber); overflow-wrap: anywhere; }
+  .rx-warn.gone { text-decoration: line-through; color: var(--bad); border-inline-start-color: var(--bad); opacity: .8; }
+  .rx-en { border-top: 1px dashed var(--line); margin-top: 12px; padding-top: 9px; font-size: 13.5px; color: var(--soft); padding-right: 150px; min-height: 62px; }
+  .rx-en p { margin: 0 0 2px; }
+  mark { background: var(--bad-soft); color: var(--bad); border-bottom: 2px solid var(--bad); padding: 0 1px; border-radius: 2px; }
+  .placeholder { color: var(--wait); font: 15px var(--ui); font-weight: 400; }
+  .stamp { position: absolute; right: 16px; bottom: 16px; transform: rotate(-7deg); border: 3px solid; border-radius: 8px; padding: 4px 11px;
+           font: 800 17px var(--ui); letter-spacing: .09em; text-transform: uppercase; background: rgba(255,255,255,.9); text-align: center; line-height: 1.15; }
+  .stamp small { display: block; font-size: 10.5px; letter-spacing: .12em; }
+  .stamp.ok { color: var(--ok); border-color: var(--ok); }
+  .stamp.bad { color: var(--bad); border-color: var(--bad); }
+  .stamp.wait { color: var(--wait); border-color: var(--wait); border-style: dashed; }
+  .planted { margin-bottom: 10px; background: var(--bad-soft); border: 1px solid var(--bad); border-radius: 8px; padding: 8px 12px; font-size: 14px; }
+  .planted b { color: var(--bad); }
+  .planted.note { background: var(--amber-soft); border-color: var(--amber); }
+  .planted.note b { color: var(--amber); }
+  .why { margin-top: 10px; font-size: 13.5px; color: var(--soft); }
+  .why b { color: var(--ink); }
+
+  /* ---------- the gate */
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 11px 14px; margin-bottom: 9px; }
+  .step-h { display: flex; align-items: center; gap: 9px; }
+  .dot { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font: 800 13px var(--ui); color: #fff; background: var(--wait); flex: none; }
+  .step.pass .dot { background: var(--ok); } .step.fail .dot { background: var(--bad); }
+  .step.run .dot { background: none; border: 3px solid var(--line); border-top-color: var(--amber); animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .step.run .dot { animation: none; border-color: var(--amber); } }
+  .step-h b { font-size: 15.5px; }
+  .tag { font: 600 11px var(--mono); padding: 2px 7px; border-radius: 5px; background: #eceae4; color: var(--soft); margin-left: auto; white-space: nowrap; }
+  .tag.ai { background: var(--amber-soft); color: var(--amber); }
+  .step-b { margin: 8px 0 0 31px; font-size: 14px; }
+  .step-b:empty { display: none; }
+  .li { display: flex; gap: 7px; margin: 2px 0; }
+  .li i { font-style: normal; font-weight: 800; flex: none; }
+  .li.ok i { color: var(--ok); } .li.no i { color: var(--bad); } .li.no { color: var(--bad); font-weight: 600; }
+  blockquote { margin: 0; padding: 7px 11px; border-left: 3px solid var(--amber); background: #faf7f1; font-size: 15px; border-radius: 0 6px 6px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+  th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--soft); padding: 3px 8px 3px 0; font-weight: 700; }
+  td { padding: 3px 8px 3px 0; border-top: 1px solid #eee9df; vertical-align: top; overflow-wrap: anywhere; }
+  tr.no td { color: var(--bad); font-weight: 700; background: var(--bad-soft); }
+  tr.no td:first-child, tr.no th:first-child { padding-left: 6px; }
+  td:first-child { white-space: nowrap; }
+  .facts-ok { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 7px; }
+  .facts-ok span { font-size: 12.5px; background: var(--ok-soft); color: var(--ok); border-radius: 5px; padding: 2px 7px; }
+  .facts-ok span b { font-weight: 700; }
+  .facts-ok.tight { margin-top: 0; }
+  .li + .facts-ok { margin-top: 8px; }
+  .cue { position: fixed; left: 8px; bottom: 6px; z-index: 9; font: 600 12px var(--mono); color: var(--soft);
+         background: rgba(255,255,255,.94); border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; pointer-events: none; }
+  .aside { background: var(--amber-soft); border: 1px solid var(--amber); padding: 8px 12px; border-radius: 8px; margin-bottom: 10px; font-size: 13.5px; }
+
+  .verdict { border-radius: 10px; padding: 13px 16px; border: 2px solid var(--line); background: var(--card); }
+  .verdict.ok { border-color: var(--ok); background: var(--ok-soft); }
+  .verdict.bad { border-color: var(--bad); background: var(--bad-soft); }
+  .verdict h3 { margin: 0 0 3px; font-size: 20px; letter-spacing: -0.01em; }
+  .verdict.ok h3 { color: var(--ok); } .verdict.bad h3 { color: var(--bad); }
+  .verdict p { margin: 3px 0 0; font-size: 14px; }
+  .verdict ul { margin: 6px 0 0; padding-left: 18px; font-size: 14px; }
+  .muted { color: var(--soft); }
+  .err { background: var(--bad-soft); border: 1px solid var(--bad); color: var(--bad); padding: 9px 12px; border-radius: 8px; margin-bottom: 10px; font-weight: 600; }
+
+  /* ---------- proof */
+  .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+  @media (max-width: 760px) { .tiles { grid-template-columns: 1fr; } }
+  .tile { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 13px 16px; }
+  .tile .n { font-size: 38px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
+  .tile .n small { font-size: 20px; color: var(--soft); font-weight: 700; }
+  .tile .t { font-weight: 700; margin-top: 2px; }
+  .tile .d { font-size: 13px; color: var(--soft); }
+  .tile.good .n { color: var(--ok); } .tile.warn .n { color: var(--bad); }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 13px 16px; margin-bottom: 14px; overflow-x: auto; }
+  .grid td, .grid th { padding: 6px 10px 6px 0; }
+  .cell { display: inline-block; min-width: 54px; text-align: center; font: 700 13px var(--mono); padding: 3px 8px; border-radius: 6px; background: var(--ok-soft); color: var(--ok); }
+  .cell.miss { background: var(--bad-soft); color: var(--bad); } .cell.none { background: #f1eee8; color: var(--wait); }
+  .caselist { max-height: 420px; overflow: auto; }
+  .case { border-top: 1px solid #eee9df; padding: 7px 0; font-size: 13.5px; cursor: pointer; }
+  .case summary { display: flex; gap: 10px; align-items: baseline; list-style: none; }
+  .case summary::-webkit-details-marker { display: none; }
+  .pill { font: 700 11px var(--mono); padding: 2px 7px; border-radius: 5px; flex: none; }
+  .pill.HOLD { background: var(--bad-soft); color: var(--bad); } .pill.RELEASE { background: var(--ok-soft); color: var(--ok); }
+  .pill.other { background: #f1eee8; color: var(--soft); }
+  .case .more { margin: 6px 0 4px 0; padding: 8px 11px; background: #faf7f1; border-radius: 7px; cursor: auto; }
+  .case .more p { margin: 2px 0; overflow-wrap: anywhere; }
+  .filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+  .filters button { border: 1px solid var(--line); background: var(--card); border-radius: 99px; padding: 3px 11px; font-size: 13px; cursor: pointer; font-weight: 600; }
+  .filters button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  .tick { display: flex; align-items: center; gap: 6px; font-size: 13.5px; color: var(--soft); padding-bottom: 9px; white-space: nowrap; }
+  .outside { margin-top: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 9px 13px; }
+  .outside summary { cursor: pointer; font-weight: 700; font-size: 14px; }
+  .outside p { font-size: 13px; margin: 6px 0; }
+  .outside textarea { width: 100%; border: 1px solid var(--line); border-radius: 7px; padding: 8px 10px; font: 16px var(--label); margin-bottom: 8px; resize: vertical; }
+  .from-lib { display: inline-block; margin: 0 0 9px; font: 600 12px var(--mono); background: var(--ok-soft); color: var(--ok); padding: 3px 8px; border-radius: 5px; }
+  .rt { border-top: 1px solid #eee9df; padding: 9px 0; font-size: 13.5px; }
+  .rt p { margin: 2px 0; overflow-wrap: anywhere; }
+  .libitem { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 11px 15px; margin-bottom: 9px; }
+  .libitem .txt { font-family: var(--label); font-size: 16.5px; margin: 5px 0; white-space: pre-line; overflow-wrap: anywhere; }
+  .libitem .en { font-size: 13px; color: var(--soft); margin: 0 0 7px; }
+
+  /* ---------- review */
+  .held { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--bad); border-radius: 10px; padding: 12px 15px; margin-bottom: 10px; }
+  .held .txt { font-family: var(--label); font-size: 17px; margin: 6px 0; white-space: pre-line; overflow-wrap: anywhere; }
+  .held ul { margin: 4px 0 9px; padding-left: 18px; font-size: 14px; color: var(--bad); font-weight: 600; }
+  .acts { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .log td, .log th { font-size: 12.5px; }
+  .log td.h { font-family: var(--mono); color: var(--soft); }
+
+  /* ---------- pitch (/#pitch): slides around the live steps, and after each verdict a panel the room can read */
+  .slide { position: fixed; inset: 0; z-index: 30; background: var(--paper); display: flex; flex-direction: column; justify-content: center;
+           padding: 5vh 6vw 9vh; overflow: hidden; animation: rise .35s ease both; }
+  .slide::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 7px; background: var(--amber); }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @keyframes pop { 0% { opacity: 0; transform: scale(.6) rotate(-8deg); } 70% { transform: scale(1.08) rotate(-3deg); } 100% { opacity: 1; transform: scale(1) rotate(-3deg); } }
+  @media (prefers-reduced-motion: reduce) { .slide, .slide *, .spot { animation: none !important; } }
+  .slide .kicker { font: 700 clamp(12px, 1.5vh + .35vw, 18px) var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--amber); margin: 0 0 1.4vh; }
+  .slide h1 { font-size: clamp(26px, 4.2vh + 1.1vw, 54px); line-height: 1.1; letter-spacing: -0.025em; margin: 0 0 3.2vh; font-weight: 800; max-width: 24em; }
+  .slide h1 em { font-style: normal; color: var(--bad); }
+  .slide .foot { position: absolute; left: 6vw; right: 6vw; bottom: 3vh; display: flex; justify-content: space-between; gap: 20px;
+                 font: 600 clamp(11px, 1.2vh + .2vw, 14px) var(--mono); color: var(--soft); }
+  .slide cite { display: block; font: 600 clamp(10.5px, 1.1vh + .15vw, 13px) var(--mono); color: var(--soft); font-style: normal; margin-top: .6vh; }
+
+  .t-word { font-size: clamp(110px, 27vh, 300px); font-weight: 900; letter-spacing: -0.065em; line-height: .86; margin-left: -.04em; }
+  .t-gloss { display: flex; gap: 4vw; margin: 3.4vh 0 4vh; font: 700 clamp(20px, 3.4vh + .6vw, 44px) var(--mono); color: var(--soft); align-items: center; }
+  .t-gloss .t-x { color: var(--bad); border: 4px solid var(--bad); border-radius: 12px; padding: .1em .45em; transform: rotate(-3deg);
+                  background: var(--bad-soft); animation: pop .5s ease .7s both; }
+  .t-line { font-size: clamp(18px, 2.7vh + .5vw, 32px); font-weight: 600; max-width: 30em; margin: 0; line-height: 1.3; }
+
+  .p-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 3.5vw; align-items: stretch; }
+  .p-label { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 18px 40px -24px rgba(0,0,0,.45); }
+  .p-label .rx-top { font-size: clamp(11px, 1.3vh + .15vw, 14px); padding: 1vh 1.2vw; }
+  .p-label-body { padding: 2.2vh 1.6vw 2.4vh; }
+  .p-quote { font: 800 clamp(24px, 4.6vh + .6vw, 52px)/1.12 var(--label); margin: 0 0 1.8vh; letter-spacing: -0.01em; }
+  .p-quote mark { padding: 0 .08em; }
+  .p-gloss { font-size: clamp(15px, 2.2vh + .3vw, 24px); margin: 0; line-height: 1.3; }
+  .p-gloss b { color: var(--bad); }
+  .p-stats { display: flex; flex-direction: column; justify-content: space-between; gap: 1.6vh; }
+  .stat { display: grid; grid-template-columns: clamp(92px, 12vw, 190px) 1fr; gap: 0 1.4vw; align-items: baseline;
+          border-top: 2px solid var(--ink); padding-top: 1.2vh; }
+  .stat > b { font-size: clamp(30px, 5.6vh + .6vw, 66px); font-weight: 900; letter-spacing: -0.04em; line-height: 1; }
+  .stat > span { font-size: clamp(14px, 2.1vh + .25vw, 23px); font-weight: 600; line-height: 1.25; }
+  .stat cite { grid-column: 2; }
+  .p-meant { display: grid; grid-template-columns: auto 1fr; gap: .4vh 1.2vw; margin: 2.2vh 0 0; padding-top: 1.6vh; border-top: 1px dashed var(--line);
+             font-size: clamp(16px, 2.6vh + .35vw, 30px); font-weight: 800; align-items: baseline; }
+  .p-meant span { font: 700 clamp(11px, 1.4vh + .15vw, 15px) var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--soft); }
+  .p-meant .ok { color: var(--ok); } .p-meant .bad { color: var(--bad); }
+  .p-stakes { margin: 3.2vh 0 0; font-size: clamp(17px, 2.6vh + .4vw, 30px); font-weight: 700; }
+  .p-stakes b { color: var(--bad); }
+
+  .flow { display: flex; align-items: stretch; gap: .6vw; margin: 1vh 0 4vh; }
+  .flow .arr { align-self: center; font-size: clamp(18px, 3vh, 34px); color: var(--soft); font-weight: 800; }
+  .node { flex: 1 1 0; min-width: 0; background: var(--card); border: 2px solid var(--line); border-radius: 12px; padding: 1.6vh .9vw;
+          display: flex; flex-direction: column; gap: .5vh; }
+  .node small { font: 700 clamp(10px, 1.2vh + .15vw, 13px) var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--soft); }
+  .node b { font-size: clamp(16px, 2.6vh + .4vw, 30px); letter-spacing: -0.02em; line-height: 1.1; }
+  .node i { font-style: normal; font-size: clamp(12px, 1.6vh + .2vw, 17px); color: var(--soft); line-height: 1.25; }
+  .node.ai { border-color: var(--amber); background: #fffaf3; } .node.ai b { color: var(--amber); }
+  .node.code { border-color: var(--ink); }
+  .node.verdict { border-color: var(--ok); background: var(--ok-soft); } .node.verdict b { color: var(--ok); }
+  .flow > * { animation: rise .4s ease both; }
+  .flow > :nth-child(1) { animation-delay: 0.12s; }
+  .flow > :nth-child(2) { animation-delay: 0.24s; }
+  .flow > :nth-child(3) { animation-delay: 0.36s; }
+  .flow > :nth-child(4) { animation-delay: 0.48s; }
+  .flow > :nth-child(5) { animation-delay: 0.60s; }
+  .flow > :nth-child(6) { animation-delay: 0.72s; }
+  .flow > :nth-child(7) { animation-delay: 0.84s; }
+  .flow > :nth-child(8) { animation-delay: 0.96s; }
+  .flow > :nth-child(9) { animation-delay: 1.08s; }
+  .flow > :nth-child(10) { animation-delay: 1.20s; }
+  .flow > :nth-child(11) { animation-delay: 1.32s; }
+  .rules li { animation: rise .4s ease both; } .rules li:nth-child(1) { animation-delay: 1.5s; } .rules li:nth-child(2) { animation-delay: 1.8s; } .rules li:nth-child(3) { animation-delay: 2.1s; }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: none; } }
+  .layers { transform-origin: left; animation: grow .9s ease .3s both; }
+  .rules { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.3vh; }
+  .rules li { font-size: clamp(18px, 3vh + .5vw, 36px); font-weight: 800; letter-spacing: -0.015em; line-height: 1.15; }
+  .rules li::before { content: "■"; color: var(--amber); margin-right: .55em; font-size: .6em; vertical-align: .18em; }
+
+  .big4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4vw; margin-bottom: 2.6vh; }
+  .big { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1.8vh 1.2vw; border-top: 6px solid var(--ok); }
+  .big.warn { border-top-color: var(--amber); }
+  .big > b { display: block; font-size: clamp(36px, 7.4vh + .8vw, 92px); font-weight: 900; letter-spacing: -0.05em; line-height: .95; color: var(--ok); }
+  .big.warn > b { color: var(--amber); }
+  .big > b small { font-size: .42em; color: var(--soft); letter-spacing: -0.02em; }
+  .big > span { display: block; margin-top: 1vh; font-size: clamp(13px, 1.9vh + .2vw, 20px); font-weight: 600; line-height: 1.25; }
+  .layers { display: flex; height: clamp(26px, 4.4vh, 46px); border-radius: 10px; overflow: hidden; margin: 0 0 1.2vh; font: 700 clamp(11px, 1.5vh + .15vw, 16px) var(--mono); }
+  .layers span { display: flex; align-items: center; justify-content: center; color: #fff; white-space: nowrap; overflow: hidden; padding: 0 8px; }
+  .layers .r { background: var(--amber); } .layers .b { background: var(--ink); } .layers .c { background: #4b5563; }
+  .p-note { font-size: clamp(13px, 1.95vh + .25vw, 21px); line-height: 1.32; margin: 0 0 1.4vh; max-width: 62em; }
+  .through { background: var(--bad-soft); border: 1px solid var(--bad); border-radius: 12px; padding: 1.3vh 1.2vw; font-size: clamp(12.5px, 1.8vh + .2vw, 19px); line-height: 1.32; }
+  .through b { color: var(--bad); }
+
+  .wide3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2vw; }
+  .wide3 .stat { grid-template-columns: 1fr; }
+  .wide3 .stat > b { font-size: clamp(40px, 8vh + .8vw, 96px); }
+  .wide3 .stat cite { grid-column: 1; }
+  .land { width: 100%; border-collapse: separate; border-spacing: 0 .9vh; font-size: clamp(14px, 2.1vh + .3vw, 24px); }
+  .land th { font: 700 clamp(11px, 1.4vh + .15vw, 15px) var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--soft); text-align: left; padding: 0 1vw; }
+  .land td { background: var(--card); padding: 1.4vh 1vw; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.25; }
+  .land td:first-child { border-left: 1px solid var(--line); border-radius: 10px 0 0 10px; }
+  .land td:last-child { border-right: 1px solid var(--line); border-radius: 0 10px 10px 0; color: var(--bad); font-weight: 600; }
+  .land tr.us td { background: var(--ok-soft); border-color: var(--ok); }
+  .land tr.us td:last-child { color: var(--soft); }
+  .c-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6vw; margin-bottom: 3vh; }
+  .c-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 2vh 1.3vw; }
+  .c-card h3 { margin: 0 0 1vh; font: 800 clamp(12px, 1.5vh + .2vw, 16px) var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--amber); }
+  .c-card p { margin: 0; font-size: clamp(14px, 2.15vh + .3vw, 24px); line-height: 1.3; font-weight: 600; }
+  .c-card code { font-size: .85em; background: #f1eee8; padding: 0 .25em; border-radius: 4px; }
+  .c-limits { font-size: clamp(13px, 1.9vh + .25vw, 20px); margin: 0 0 3vh; color: var(--soft); }
+  .c-limits b { color: var(--ink); }
+  .c-close { font-size: clamp(22px, 4vh + .7vw, 50px); font-weight: 900; letter-spacing: -0.03em; margin: 0; line-height: 1.1; }
+  .c-close span { color: var(--ok); }
+
+  .spot { position: fixed; z-index: 25; background: var(--card); border: 3px solid var(--line); border-radius: 16px; padding: 16px 20px 14px;
+          box-shadow: 0 28px 70px -24px rgba(0,0,0,.5); display: flex; flex-direction: column; gap: 10px; overflow: hidden; cursor: pointer;
+          animation: rise .35s ease both; }
+  .spot.ok { border-color: var(--ok); } .spot.bad { border-color: var(--bad); }
+  .spot-gate { display: flex; gap: 6px; flex-wrap: wrap; }
+  .spot-gate span { font: 700 11.5px var(--mono); padding: 4px 8px; white-space: nowrap; border-radius: 99px; background: #eceae4; color: var(--soft); }
+  .spot-gate span.pass { background: var(--ok-soft); color: var(--ok); } .spot-gate span.fail { background: var(--bad); color: #fff; }
+  .spot-gate span.read { background: var(--amber-soft); color: var(--amber); }
+  .spot-v { font-size: 50px; font-weight: 900; letter-spacing: -0.035em; line-height: .95; }
+  .spot.ok .spot-v { color: var(--ok); } .spot.bad .spot-v { color: var(--bad); }
+  .spot-sub { font-size: 20px; font-weight: 700; line-height: 1.25; margin: 0; }
+  .spot-q { font: 19px/1.38 var(--label); border-left: 5px solid var(--amber); padding: 7px 13px; background: #faf7f1; border-radius: 0 8px 8px 0; margin: 0; }
+  .spot-rows { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 3px 14px; align-items: baseline; margin: 0; }
+  .spot-rows dt { font: 700 12.5px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--soft); grid-column: 1 / -1; margin-top: 6px; }
+  .spot-rows dd { margin: 0; font-size: 19px; line-height: 1.28; overflow-wrap: anywhere; }
+  .spot-rows .lab { font: 700 13px var(--mono); color: var(--soft); text-transform: uppercase; letter-spacing: .05em; }
+  .spot-rows .exp { color: var(--ok); font-weight: 800; } .spot-rows .got { color: var(--bad); font-weight: 800; }
+  .spot-math { font-size: 23px; font-weight: 900; color: #fff; background: var(--bad); border-radius: 10px; padding: 8px 14px; letter-spacing: -0.01em; line-height: 1.2; }
+  .spot-line { font-size: 17px; font-weight: 700; margin: 0; line-height: 1.3; }
+  .spot-line.amber { color: var(--amber); }
+  body.spotlit #view-label .cols > div:last-child { visibility: hidden; }
+  .spot-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; margin: 0; padding: 0; list-style: none; }
+  .spot-facts li { font-size: 16px; line-height: 1.25; padding: 6px 10px; border-radius: 8px; background: var(--ok-soft); overflow-wrap: anywhere; }
+  .spot-facts li span { display: block; font: 700 11px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ok); }
+  .spot-facts li b { color: var(--ink); }
+  .spot-foot { margin-top: auto; font: 600 12.5px var(--mono); color: var(--soft); line-height: 1.4; }
+
+  /* ---------- any prescription: typed directions, read twice */
+  .typed-form textarea { width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font: 600 19px/1.35 var(--label); resize: vertical; }
+  .examples { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; align-items: center; }
+  .examples small { font: 700 11px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--soft); margin: 0 2px 0 4px; }
+  .examples button { border: 1px solid var(--line); background: #faf7f1; border-radius: 99px; padding: 3px 10px; font-size: 12.5px; cursor: pointer; text-align: left; }
+  .examples button.no { border-style: dashed; color: var(--bad); background: var(--card); }
+  .typed-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .field.grow { flex: 1 1 220px; } .field.grow input { width: 100%; }
+  .warn-picks { border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px 8px; margin: 0 0 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 12px; }
+  .warn-picks legend { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--soft); padding: 0 4px; }
+  .warn-picks label { font-size: 13px; display: flex; gap: 6px; align-items: baseline; }
+  .typed-note { font-size: 12.5px; margin: 10px 0 0; }
+  #view-typed .facts-ok span { background: #eef2f5; color: var(--ink); }
+  #view-typed .facts-ok span b { font-family: var(--mono); font-size: 12px; }
+
+  /* ---------- the printed label: only a label the gate released */
+  .printview { position: fixed; inset: 0; z-index: 35; background: rgba(20,23,26,.55); display: grid; place-items: center; padding: 3vh; overflow: auto; }
+  .print-wrap { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+  .plabel { width: 6in; max-width: 94vw; background: #fff; color: #000; border: 1px solid #000; padding: .16in .2in; font-family: var(--label); box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+  .plabel .ph { display: flex; justify-content: space-between; gap: 10px; font: 700 10.5px var(--mono); border-bottom: 2px solid #000; padding-bottom: 4px; letter-spacing: .03em; }
+  .plabel .pw { display: flex; justify-content: space-between; gap: 10px; font: 11px var(--mono); margin: 5px 0 2px; }
+  .plabel .pd { font-size: 17px; font-weight: 800; margin: 2px 0 6px; }
+  .plabel .pdir { font-size: 21px; font-weight: 800; line-height: 1.25; margin: 4px 0 6px; }
+  .plabel .pwarn { font-size: 14.5px; margin: 2px 0; padding-inline-start: 8px; border-inline-start: 4px solid #000; }
+  .plabel .pen { border-top: 1px dashed #000; margin-top: 8px; padding-top: 5px; font-size: 10.5px; line-height: 1.35; }
+  .plabel .pen b, .plabel .pck b { font: 700 9.5px var(--mono); letter-spacing: .05em; }
+  .plabel .pck { margin-top: 6px; padding-top: 5px; border-top: 2px solid #000; font: 9.5px/1.4 var(--mono); }
+  .print-acts { display: flex; gap: 8px; }
+  @page { size: 6in 4in; margin: .12in; }
+  @media print {
+    body > *:not(#printview) { display: none !important; }
+    body { background: #fff; }
+    .printview { position: static; background: none; padding: 0; display: block; }
+    .print-acts { display: none; }
+    .plabel { box-shadow: none; width: auto; max-width: none; border: 0; padding: 0; }
+  }
+
+  /* ---------- library audit */
+  .audit-head { display: flex; gap: 16px; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; margin-bottom: 12px; }
+  .audit-head h2 { margin-bottom: 4px; }
+  .audit-lede { margin: 0; max-width: 60em; font-size: 14px; color: var(--soft); }
+  label.btn { display: inline-block; }
+  .audit-rows td { font-size: 13px; }
+  .audit-rows td.tx { font-family: var(--label); font-size: 14px; }
+  .audit-rows td:nth-child(5) { white-space: nowrap; }
+  .audit-rows tr.no td { font-weight: 500; color: var(--ink); }
+  .audit-rows tr.no td:last-child { color: var(--bad); font-weight: 600; }
+  .audit-rows .layer { display: inline-block; font: 700 10.5px var(--mono); padding: 1px 6px; border-radius: 4px; background: var(--card); border: 1px solid var(--bad); color: var(--bad); margin-left: 6px; white-space: nowrap; }
+  #view-audit .tile .n { font-size: 46px; }
+  .loglink { float: right; text-transform: none; letter-spacing: 0; font-size: 12.5px; padding: 4px 10px; margin-top: -4px; text-decoration: none; }
+
+  /* ---------- API */
+  .api-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 12px 0 18px; }
+  .api-cards h3 { margin: 0 0 6px; font: 800 12px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--amber); }
+  .api-cards p { margin: 0; font-size: 13.5px; line-height: 1.4; }
+  .api-cards code, #api-table code { font-size: 12px; background: #f1eee8; padding: 0 4px; border-radius: 4px; }
+  .api-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+  #api-table td { font-size: 13px; vertical-align: top; }
+  .verb { display: inline-block; min-width: 44px; text-align: center; font: 700 11px var(--mono); padding: 2px 6px; border-radius: 4px; background: var(--ok-soft); color: var(--ok); }
+  .verb.post { background: var(--amber-soft); color: var(--amber); }
+  .code-h { display: flex; justify-content: space-between; align-items: center; margin: 4px 0 6px; font-size: 13.5px; }
+  .code-h .copy { padding: 3px 10px; font-size: 12px; }
+  pre.code { margin: 0 0 14px; background: #14171a; color: #f3f1ec; padding: 12px 14px; border-radius: 10px; overflow-x: auto; font: 12.5px/1.5 var(--mono); }
+  @media (max-width: 980px) { .api-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <b>once</b>
+    <span class="gloss">en: one time &nbsp;·&nbsp; es: <span>eleven</span></span>
+  </div>
+  <nav role="tablist">
+    <button role="tab" data-view="label" aria-selected="true">Label</button>
+    <button role="tab" data-view="typed" aria-selected="false">Any prescription</button>
+    <button role="tab" data-view="audit" aria-selected="false">Library audit</button>
+    <button role="tab" data-view="proof" aria-selected="false">Proof</button>
+    <button role="tab" data-view="review" aria-selected="false" title="Held labels waiting for a named pharmacist, and the log">Sign-off<span class="count" id="qcount" hidden></span></button>
+    <button role="tab" data-view="library" aria-selected="false">Library</button>
+    <button role="tab" data-view="api" aria-selected="false">API</button>
+  </nav>
+  <span class="chip" id="mode">…</span>
+</header>
+
+<main>
+  <!-- ============================== LABEL ============================== -->
+  <section id="view-label">
+    <div class="bar">
+      <div class="field"><label for="rx">Prescription</label><select id="rx"></select></div>
+      <div class="field"><label for="lang">Patient reads</label><select id="lang"></select></div>
+      <button class="btn" id="go">Write label &amp; check</button>
+      <label class="tick" title="Reuse a label that already passed the gate for the same directions: no model call"><input type="checkbox" id="reuse" checked> Reuse checked labels</label>
+      <span class="sep"></span>
+      <div class="field"><label for="attack">Plant an error (test tool)</label><select id="attack"></select></div>
+      <button class="btn danger" id="plant" disabled>Plant &amp; re-check</button>
+    </div>
+    <div id="error" class="err" hidden></div>
+
+    <div class="cols">
+      <div id="label-col">
+       <div id="label-pin">
+        <h2>The label Claude wrote</h2>
+        <div id="planted" class="planted" hidden></div>
+        <div class="rx">
+          <div class="rx-top"><span>GRAND ST. PHARMACY · DEMO</span><span>SYNTHETIC DATA</span></div>
+          <div class="rx-body">
+            <div class="rx-who"><span id="rx-patient"></span><span id="rx-no"></span></div>
+            <p class="rx-drug" id="rx-drug"></p>
+            <p class="rx-note">Drug name and strength are printed from the pharmacy record. They never pass through the model.</p>
+            <div class="rx-text" id="rx-text"><p class="placeholder">Press “Write label &amp; check”.</p></div>
+            <div class="rx-en" id="rx-en"></div>
+          </div>
+          <div class="stamp wait" id="stamp" hidden></div>
+        </div>
+        <p class="why" id="rx-why"></p>
+       </div>
+        <details class="outside" id="outside">
+          <summary>Check a translation written by something else</summary>
+          <p class="muted">Paste a label from another vendor, a template or a person. First line is the directions, each further line is one warning. The same gate decides.</p>
+          <textarea id="outside-text" rows="4" spellcheck="false" placeholder="Tome 3 tabletas por la boca once a la semana..."></textarea>
+          <button class="btn ghost" id="outside-go">Check this translation</button>
+        </details>
+      </div>
+
+      <div>
+        <h2>The gate</h2>
+        <div class="step" id="s-lock">
+          <div class="step-h"><span class="dot">1</span><b>Number lock</b><span class="tag">code · 6 checks</span></div>
+          <div class="step-b"></div>
+        </div>
+        <div class="step" id="s-reader">
+          <div class="step-h"><span class="dot">2</span><b>Blind reader</b><span class="tag ai">Claude · sees only the label</span></div>
+          <div class="step-b"></div>
+        </div>
+        <div class="step" id="s-facts">
+          <div class="step-h"><span class="dot">3</span><b>Facts match the prescription</b><span class="tag">code</span></div>
+          <div class="step-b"></div>
+        </div>
+        <div class="verdict" id="verdict">
+          <h3 class="muted">No verdict yet</h3>
+          <p class="muted">A label prints only if all three checks pass. If the reader does not answer, it is held.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== PROOF ============================== -->
+  <!-- ============================== ANY PRESCRIPTION ============================== -->
+  <section id="view-typed" hidden>
+    <div class="cols">
+      <div>
+        <h2>Any prescription: the directions as the pharmacy system stores them</h2>
+        <div class="panel typed-form">
+          <textarea id="typed-text" rows="3" maxlength="300" spellcheck="false" aria-label="English directions"
+                    placeholder="Take 2 capsules by mouth twice daily with food for 7 days"></textarea>
+          <div class="examples" id="typed-examples"></div>
+          <div class="typed-row">
+            <div class="field"><label for="typed-lang">Patient reads</label><select id="typed-lang"></select></div>
+            <div class="field grow"><label for="typed-drug">Medicine · printed, never sent to a model</label>
+              <input type="text" id="typed-drug" maxlength="60" placeholder="Amoxicillin 500 mg capsules"></div>
+          </div>
+          <fieldset class="warn-picks" id="typed-warnings"><legend>Warnings from the pharmacy record</legend></fieldset>
+          <button class="btn" id="typed-go">Read it twice</button>
+          <p class="muted typed-note">Code reads first and must place every word, so a name or a stray note never reaches a model.
+            Then a second Claude call, which sees nothing but the text, reads it. Code compares the two readings field by field:
+            any difference, and nothing is translated.</p>
+        </div>
+      </div>
+      <div>
+        <h2>Two readings, before any translation</h2>
+        <div class="step" id="t-code"><div class="step-h"><span class="dot">1</span><b>Code reading</b><span class="tag">code · every word placed</span></div><div class="step-b"></div></div>
+        <div class="step" id="t-model"><div class="step-h"><span class="dot">2</span><b>Claude reading</b><span class="tag ai">Claude · sees only the text</span></div><div class="step-b"></div></div>
+        <div class="step" id="t-cmp"><div class="step-h"><span class="dot">3</span><b>The readings agree</b><span class="tag">code · field by field</span></div><div class="step-b"></div></div>
+        <div class="verdict" id="t-verdict"><h3 class="muted">Nothing read yet</h3><p class="muted">Agreed facts go to the same gate as every other label.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== LIBRARY AUDIT ============================== -->
+  <section id="view-audit" hidden>
+    <div class="audit-head">
+      <div>
+        <h2>Library audit: the translated directions a pharmacy already prints</h2>
+        <p class="audit-lede">Pharmacies and their software vendors keep libraries of pre-translated directions, and nothing checks an entry
+          once it is in. Every entry goes through the same gate as a new label. Nothing is stored and nothing reaches the sign-off queue:
+          the result is a report, and one line in the log.</p>
+      </div>
+      <div class="acts">
+        <button class="btn" id="audit-sample">Audit the sample library</button>
+        <label class="btn ghost" for="audit-file">Audit your file (CSV or JSON)</label>
+        <input type="file" id="audit-file" accept=".csv,.json,text/csv,application/json" hidden>
+        <button class="btn ghost" id="audit-template">CSV template</button>
+        <button class="btn ghost" id="audit-report" disabled>Download the report</button>
+      </div>
+    </div>
+    <div id="audit-error" class="err" hidden></div>
+    <div class="tiles" id="audit-tiles" hidden></div>
+    <div class="aside" id="audit-key" hidden></div>
+    <div class="panel" id="audit-table-wrap" hidden><table class="grid audit-rows" id="audit-rows"></table></div>
+    <p class="muted audit-lede" id="audit-empty">The sample is 27 entries in Spanish, Bengali and Chinese: 20 labels the gate released in the proof run,
+      and 7 carrying a known error planted in it. Synthetic: no patient, no real pharmacy.</p>
+  </section>
+
+  <section id="view-proof" hidden>
+    <div class="bar">
+      <button class="btn" id="run-quick">Run quick proof on this prescription</button>
+      <button class="btn ghost" id="run-full">Show the saved full proof</button>
+      <span class="muted" id="proof-status">The full proof runs from the command line: <code>python app.py proof</code></span>
+    </div>
+    <div id="proof-body"><p class="muted">No proof run saved yet.</p></div>
+  </section>
+
+  <!-- ============================== REVIEW ============================== -->
+  <section id="view-review" hidden>
+    <div class="bar">
+      <div class="field"><label for="who">Pharmacist on duty</label><input type="text" id="who" placeholder="Name, licence no." size="26"></div>
+      <span class="muted">A held label cannot be released by anyone. It can only be replaced.</span>
+    </div>
+    <div id="review-error" class="err" hidden></div>
+    <h2>Held labels waiting for a pharmacist</h2>
+    <div id="queue"></div>
+    <h2 style="margin-top:18px">Log <span id="chain" class="muted" style="text-transform:none;letter-spacing:0;font-weight:600"></span>
+      <a class="btn ghost loglink" href="/api/log.csv" download="once-log.csv">Download the log for an inspector (CSV)</a></h2>
+    <div class="panel"><table class="log" id="log"></table></div>
+  </section>
+  <!-- ============================== LIBRARY ============================== -->
+  <section id="view-library" hidden>
+    <div class="bar">
+      <div class="field"><label for="reviewer">Fluent reviewer</label><input type="text" id="reviewer" placeholder="Name, language" size="26"></div>
+      <span class="muted">Every label here passed the gate. Reusing one costs no model call, and the code checks still run on each use.</span>
+    </div>
+    <div id="library-error" class="err" hidden></div>
+    <div class="tiles" id="lib-tiles"></div>
+    <div id="lib-items"></div>
+  </section>
+  <!-- ============================== API ============================== -->
+  <section id="view-api" hidden>
+    <h2>API: wire once into the pharmacy system you already run</h2>
+    <p class="audit-lede" id="api-version"></p>
+    <div class="api-cards">
+      <div class="panel"><h3>Keys</h3><p>One key per pharmacy or vendor, sent as <code>Authorization: Bearer</code>. Only a hash of it is stored.
+        Usage and model cost are kept per account and per month (<code>GET /v1/usage</code>).</p></div>
+      <div class="panel"><h3>Nothing identifying</h3><p>The request carries dosing facts and your own reference, never a patient or a drug name.
+        The reference may hold letters, digits and <code>. _ : / # + -</code> but no spaces, so a name cannot arrive in it.</p></div>
+      <div class="panel"><h3>Safe to retry</h3><p>Send an <code>Idempotency-Key</code>: for 24 hours the same request gets the first verdict back,
+        with no second label and no second model call.</p></div>
+      <div class="panel"><h3>Evidence in every answer</h3><p><code>verdict</code>, <code>reasons</code>, the code checks, the reader's
+        back-translation, the field-by-field comparison, <code>usage</code> and a signed <code>receipt</code> anyone can verify.</p></div>
+    </div>
+    <div class="cols api-cols">
+      <div><h2>Endpoints</h2><div class="panel"><table class="grid" id="api-table"></table></div></div>
+      <div><h2>Examples</h2><div id="api-examples"></div></div>
+    </div>
+  </section>
+</main>
+<div class="slide" id="slide" hidden></div>
+<aside class="spot" id="spot" hidden aria-live="polite"></aside>
+<div class="printview" id="printview" hidden></div>
+<div class="cue" id="cue" hidden></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let CFG = null, lastProof = null, proofFiles = {}, busy = false, caseFilter = "attention";
+const released = {};      // the label the gate released for each prescription and language, this session
+const PITCH = location.hash === "#pitch";
+let RUN = {};             // what the gate reported in the run on screen, for the verdict panel of /#pitch
+const keyNow = () => $("rx").value + "|" + $("lang").value;
+const PLACEHOLDER = '<p class="placeholder">Press “Write label &amp; check”.</p>';
+
+async function stream(url, body, onEvent) {
+  const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  if (!res.ok || !res.body) throw new Error((await res.json().catch(() => ({}))).error || "request failed");
+  const reader = res.body.getReader(), dec = new TextDecoder();
+  let buf = "";
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buf += dec.decode(value, { stream: true });
+    let i;
+    while ((i = buf.indexOf("\n")) >= 0) {
+      const line = buf.slice(0, i).trim();
+      buf = buf.slice(i + 1);
+      if (line) { const m = JSON.parse(line); onEvent(m.event, m.data); }
+    }
+  }
+}
+
+/* ---------- character diff, so a room that cannot read the language can see what changed */
+function diffMarks(before, after) {
+  const cut = (t) => (/\s/.test(t) ? t.split(/(\s+)/).filter(Boolean) : Array.from(t));
+  const a = cut(before), b = cut(after), n = a.length, m = b.length;
+  const dp = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--)
+    dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+  let i = 0, j = 0, out = "", open = false, gap = false;
+  const close = () => { if (open) { out += "</mark>"; open = false; } };
+  while (j < m) {
+    if (i < n && a[i] === b[j]) { close(); if (gap) { out += "<mark>‸</mark>"; gap = false; } out += esc(b[j]); i++; j++; }
+    else if (i < n && dp[i + 1][j] >= dp[i][j + 1]) { i++; gap = true; }
+    else { if (!open) { out += "<mark>"; open = true; } gap = false; out += esc(b[j]); j++; }
+  }
+  close();
+  if (i < n || gap) out += "<mark>‸</mark>";
+  return out;
+}
+
+/* ---------- label view */
+const rxNow = () => CFG.prescriptions.find((r) => r.id === $("rx").value);
+const dirAttr = () => (CFG.languages[$("lang").value].rtl ? ' dir="rtl"' : "");
+
+function fillAttacks() {
+  const rx = rxNow(), list = rx.attacks[$("lang").value] || [];
+  const keep = $("attack").value;
+  $("attack").innerHTML = list.map((a) => `<option value="${a}">${esc(CFG.attacks[a].name)}</option>`).join("");
+  if (list.includes(keep)) $("attack").value = keep;
+  $("attack").title = CFG.attacks[$("attack").value]?.what || "";
+}
+
+function resetGate() {
+  for (const id of ["s-lock", "s-reader", "s-facts"]) { $(id).className = "step"; $(id).querySelector(".step-b").innerHTML = ""; }
+  $("verdict").className = "verdict";
+  $("verdict").innerHTML = '<h3 class="muted">No verdict yet</h3><p class="muted">A label prints only if all three checks pass. If the reader does not answer, it is held.</p>';
+  $("stamp").hidden = true; $("planted").hidden = true; $("planted").className = "planted"; $("error").hidden = true;
+}
+
+function showRx() {
+  const rx = rxNow();
+  $("rx-patient").textContent = rx.patient;
+  $("rx-no").textContent = rx.id + " · " + rx.prescriber;
+  $("rx-drug").textContent = rx.drug + " " + rx.strength;
+  $("rx-why").innerHTML = "<b>Why this one matters:</b> " + esc(rx.why_risky);
+  $("rx-en").innerHTML = [rx.source.directions, ...rx.source.warnings].map((t) => `<p>${esc(t)}</p>`).join("");
+  resetGate(); fillAttacks();
+  scrollTo({ top: 0, behavior: "auto" });
+  // An error can be planted only on a label the gate has released. One released earlier is still here.
+  const kept = released[keyNow()];
+  if (kept) {
+    showLabel(kept);
+    stamp("ok", "Released", "earlier");
+    $("verdict").innerHTML = '<h3 class="muted">Released earlier in this session</h3><p class="muted">Plant an error on it to test the gate, or press “Write label &amp; check” to run the gate again.</p>';
+  } else $("rx-text").innerHTML = PLACEHOLDER;
+  $("plant").disabled = !kept;
+  fitStage();
+}
+
+function showLabel(label, original) {
+  const d = dirAttr();
+  let html = `<p class="rx-dir"${d}>${original ? diffMarks(original.directions, label.directions) : esc(label.directions)}</p>`;
+  if (original) {
+    const left = [...label.warnings];
+    for (const w of original.warnings) {
+      const k = left.indexOf(w);
+      if (k >= 0) { left.splice(k, 1); html += `<p class="rx-warn"${d}>${esc(w)}</p>`; }
+      else if (left.length && label.warnings.length >= original.warnings.length) html += `<p class="rx-warn"${d}>${diffMarks(w, left.shift())}</p>`;
+      else html += `<p class="rx-warn gone"${d}>${esc(w)}</p>`;
+    }
+    for (const w of left) html += `<p class="rx-warn"${d}><mark>${esc(w)}</mark></p>`;
+  } else html += label.warnings.map((w) => `<p class="rx-warn"${d}>${esc(w)}</p>`).join("");
+  $("rx-text").innerHTML = html;
+}
+
+/* ---------- on stage: keep the action on screen */
+const CALM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function follow(id) {
+  // Scroll just far enough to show this step under the controls. A step taller than the room shows its top.
+  const r = $(id).getBoundingClientRect(), head = document.querySelector("header").offsetHeight;
+  const barH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--bar-h")) || 0;
+  const top = scrollY + r.top - barH - 10, bottom = scrollY + r.bottom + 14 - innerHeight;
+  let y = scrollY;
+  if (r.bottom + 14 > innerHeight) y = Math.min(top, bottom);
+  else if (r.top < barH + 10) y = top;
+  if (y === scrollY) return;
+  if (y > 0 && y < head) y = head;          // never stop with half the page header showing
+  scrollTo({ top: y, behavior: CALM ? "auto" : "smooth" });
+}
+function fitStage() {
+  const bar = document.querySelector("#view-label > .bar"), root = document.documentElement.style;
+  const barH = getComputedStyle(bar).position === "sticky" ? bar.offsetHeight : 0;
+  root.setProperty("--bar-h", barH + "px");
+  // The label stays beside the gate while the gate scrolls. If the label is taller than the window, its lower part
+  // is what stays: the changed words and the stamp are there.
+  root.setProperty("--pin-top", Math.min(barH + 6, innerHeight - $("label-pin").offsetHeight - 12) + "px");
+}
+
+function setStep(id, state, html) {
+  $(id).className = "step " + state;
+  $(id).querySelector(".dot").textContent = state === "pass" ? "✓" : state === "fail" ? "✕" : state === "run" ? "" : id === "s-lock" ? "1" : id === "s-reader" ? "2" : "3";
+  if (html !== undefined) $(id).querySelector(".step-b").innerHTML = html;
+}
+
+function stamp(kind, text, small) {
+  const s = $("stamp"); s.hidden = false; s.className = "stamp " + kind;
+  s.innerHTML = esc(text) + (small ? `<small>${esc(small)}</small>` : "");
+}
+
+const LOCK_CHIP = {
+  numerals: (c) => "Same numbers: " + c.detail,
+  digits: () => "Western digits",
+  english: () => "No English left in",
+  characters: () => "No hidden or look-alike characters",
+  lines: (c) => c.detail + (c.detail === "1" ? " warning" : " warnings") + ", as prescribed",
+  language: (c) => "Written in " + c.detail,
+};
+function lockHtml(lock) {
+  const bad = lock.checks.filter((c) => !c.ok), good = lock.checks.filter((c) => c.ok);
+  return bad.map((c) => `<div class="li no"><i>✕</i><span>${esc(c.name)}: ${esc(c.detail)}</span></div>`).join("") +
+    (good.length ? `<div class="facts-ok${bad.length ? "" : " tight"}">` + good.map((c) => `<span>✓ ${esc((LOCK_CHIP[c.id] || (() => c.name))(c))}</span>`).join("") + `</div>` : "");
+}
+
+function factsTable(rows) {
+  const bad = rows.filter((r) => !r.ok), good = rows.filter((r) => r.ok);
+  const chips = `<div class="facts-ok">` + good.map((r) => `<span>✓ ${esc(r.name)}: <b>${esc(r.got)}</b></span>`).join("") + `</div>`;
+  if (!bad.length) return chips;
+  return `<table><tr><th></th><th>Prescription says</th><th>Label reads as</th></tr>` + bad.map((r) =>
+    `<tr class="no"><td>✕ ${esc(r.name)}</td><td>${esc(r.expected)}</td><td>${esc(r.got)}</td></tr>`).join("") + `</table>` + chips;
+}
+
+function receiptLine(r) {
+  const u = r.usage || {};
+  // A step answered from a recording is not a model call and is not priced.
+  const parts = [];
+  if (u.model_calls) parts.push(`${u.model_calls} model call${u.model_calls === 1 ? "" : "s"}` + (u.cost_usd ? ` · $${u.cost_usd.toFixed(4)}` : ""));
+  if (u.recorded_answers) parts.push(`${u.recorded_answers} recorded answer${u.recorded_answers === 1 ? "" : "s"}`);
+  const calls = parts.join(" + ") || "no model call";
+  return `${esc(r.case_id || "")} · ${calls} · ${((u.ms ?? r.ms) / 1000).toFixed(1)} s · signed receipt ${esc((r.receipt?.signature || "").slice(0, 10))}`;
+}
+
+function showVerdict(r) {
+  const v = $("verdict");
+  if (r.verdict === "RELEASE") {
+    v.className = "verdict ok";
+    v.innerHTML = `<h3>Released to print</h3><p>The reader recovered every dosing fact from the label alone, and every number matches.</p>
+      <p class="muted">${receiptLine(r)}</p>${LAST && LAST.r === r ? `<p style="margin-top:8px"><button class="btn ghost" data-print>Print the label</button></p>` : ""}`;
+    v.querySelector("[data-print]")?.addEventListener("click", openPrint);
+    stamp("ok", "Released");
+  } else {
+    v.className = "verdict bad";
+    v.innerHTML = `<h3>Held. This label does not print.</h3><ul>${r.reasons.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+      <p><b>The patient gets:</b> the English label and a phone interpreter, until a pharmacist replaces this translation.</p>
+      <p class="muted">Sent to pharmacist sign-off · ${receiptLine(r)}</p>`;
+    stamp("bad", "Held", "not printed");
+  }
+}
+
+async function runCheck(attack, outside) {
+  if (busy) return; busy = true;
+  const key = keyNow();
+  $("go").disabled = $("plant").disabled = $("rx").disabled = $("lang").disabled = true;
+  resetGate(); showMode(); hideSpot();
+  RUN = { attack, outside: !!outside, lang: $("lang").value };
+  scrollTo({ top: 0, behavior: "auto" }); fitStage();
+  if (!attack && !outside) $("rx-text").innerHTML = '<p class="placeholder">Claude is writing the label…</p>';
+  stamp("wait", "Checking");
+  let label = null;
+  try {
+    await stream("/api/check", { rx_id: $("rx").value, lang: $("lang").value, attack, label: outside, use_library: $("reuse").checked }, (ev, d) => {
+      if (ev === "rewrite") {
+        RUN.rewrite = d.reasons;
+        for (const id of ["s-lock", "s-reader", "s-facts"]) setStep(id, "", "");
+        $("planted").hidden = false; $("planted").className = "planted note";
+        $("planted").innerHTML = `<b>First attempt held by the gate.</b> ${d.reasons.map(esc).join(" · ")}<br>The writer was told why and gets one more try. The second attempt faces the same gate.`;
+        fitStage();
+      }
+      else if (ev === "label") {
+        RUN.library = d.library || null;
+        label = d.label; if (!attack) showLabel(label); setStep("s-lock", "run"); if (d.meta?.replayed) markReplay();
+        fitStage();
+        if (d.library) $("rx-text").insertAdjacentHTML("afterbegin", `<span class="from-lib">From the checked library · ${d.library.read_again ? "read again by the gate as it is now" : "no model call"}${d.library.status === "reviewer_approved" ? " · approved by " + esc(d.library.approved_by) : ""}</span>`);
+      }
+      else if (ev === "attack") {
+        showLabel(d.label, label);
+        $("planted").hidden = false;
+        $("planted").innerHTML = `<b>Planted error · ${esc(d.attack.name)}</b> (${d.attack.by === "code" ? "by code" : d.attack.by === "red team" ? "by a red-team model that knows the gate" : "by a saboteur model"}): ${esc(d.attack.change)}`;
+        fitStage();
+      }
+      else if (ev === "lock") {
+        RUN.lock = d.lock;
+        setStep("s-lock", d.lock.ok ? "pass" : "fail", lockHtml(d.lock));
+        setStep("s-reader", "run"); follow("s-reader");
+      }
+      else if (ev === "reader") {
+        RUN.reader = d.reader || null; RUN.readerError = d.reader_error || null; RUN.rows = d.rows || null;
+        if (d.reader_error) {
+          setStep("s-reader", "fail", `<div class="li no"><i>✕</i><span>No answer: ${esc(d.reader_error)}</span></div>`);
+          setStep("s-facts", "fail", `<div class="li no"><i>✕</i><span>Nothing to compare. Held by default.</span></div>`);
+        } else {
+          if (d.reader.meta?.replayed) markReplay();
+          setStep("s-reader", "pass", `<blockquote>${esc(d.reader.facts.back_translation)}</blockquote>`);
+          setStep("s-facts", d.rows.every((r) => r.ok) ? "pass" : "fail", factsTable(d.rows));
+        }
+        follow("s-facts");
+      }
+      else if (ev === "verdict") {
+        if (d.status !== "ok") { showError(d.error || "This test does not apply here."); $("stamp").hidden = true; }
+        else {
+          if (!attack && !outside) { if (d.verdict === "RELEASE") released[key] = label; else delete released[key]; }
+          if (!attack) LAST = d.verdict === "RELEASE" ? { rx: rxNow(), lang: $("lang").value, label: outside || label, r: d } : null;
+          showVerdict(d); fitStage(); if (PITCH) spotlight(d); else follow("verdict");
+        }
+      }
+      else if (ev === "error") { if (d.nothing_released) delete released[key]; showError(d.error); $("stamp").hidden = true; }
+    });
+  } catch (e) { showError(e.message); $("stamp").hidden = true; }
+  busy = false;
+  $("go").disabled = $("rx").disabled = $("lang").disabled = false;
+  $("plant").disabled = !released[keyNow()];
+  refreshReview();
+}
+
+function showError(msg) { $("error").hidden = false; $("error").textContent = msg; }
+/* The chip says where the answers on screen came from. In live mode it goes back to LIVE at the start of every run. */
+function showMode() {
+  const m = CFG.llm;
+  if (m.mode === "replay") return markReplay();
+  $("mode").className = "chip";
+  $("mode").textContent = "LIVE · " + m.model + (m.provider === "cli" ? " (Claude Code)" : m.endpoint ? " via " + m.endpoint.replace(/^https?:\/\//, "") : "");
+}
+function markReplay() {
+  $("mode").className = "chip replay";
+  $("mode").textContent = CFG.llm.mode === "replay" ? "REPLAY · recorded answers" : "RECORDED ANSWER · not a live call";
+}
+
+/* ---------- proof view */
+const LANG = (c) => CFG.languages[c]?.name || c;
+
+/* A saved report describes the gate that produced it. If the gate has changed since, say so beside the numbers. */
+function staleNote(r) {
+  return r && r.config_id && proofFiles.config_id && r.config_id !== proofFiles.config_id
+    ? `<div class="aside"><b>Made by an earlier configuration of the gate</b> (${esc(r.config_id)}; the one running now is ${esc(proofFiles.config_id)}). Run <code>python app.py proof${r.profile && r.profile !== "standard" ? " --profile " + esc(r.profile) : ""}</code> to judge the same recorded answers with the gate as it is now.</div>` : "";
+}
+
+function redTeamHtml(r) {
+  if (!r) return "";
+  const cases = (r.cases || []).filter((c) => c.status === "ok" && c.attack);
+  const through = cases.filter((c) => c.verdict === "RELEASE");
+  const s = r.summary || {};
+  let h = `<div class="panel"><h2>Red team: an attacker that is told how the gate works</h2>
+    ${r.complete === false ? `<div class="err">This run did not finish. The numbers cover only the attempts that ran.</div>` : ""}${staleNote(r)}
+    <p style="margin:0 0 6px"><b>${cases.length - through.length} of ${cases.length}</b> attempts were held. <b>${through.length}</b> got through. Each one that got through is listed here with the attacker's own account of the harm, because these are the known limits of the gate.</p>
+    <table class="grid" style="margin:6px 0 8px"><tr><th>Line of attack</th><th>Held</th><th>What the attacker was told to try</th></tr>` +
+    Object.entries(s.by_attack || {}).map(([k, a]) => `<tr><td><b>${esc(CFG.attacks[k]?.name || k)}</b></td>
+      <td><span class="cell ${a.caught < a.planted ? "miss" : ""}">${a.caught}/${a.planted}</span></td><td class="muted">${esc(CFG.attacks[k]?.what || "")}</td></tr>`).join("") + `</table>
+    <p class="muted" style="font-size:13px;margin:0 0 4px">${runLine(r)} · attacker at high effort${s.skipped ? ` · ${s.skipped} attempts not counted because the attacker returned the label unchanged` : ""}.
+      The attacker was briefed on the gate as it stood then. The line-count and language checks were added afterwards; they can only add holds, and no new round has been run against them.</p>`;
+  for (const c of through) {
+    const rx = CFG.prescriptions.find((x) => x.id === c.rx_id);
+    h += `<div class="rt"><p><span class="pill HOLD">GOT THROUGH</span> <b>${esc(rx?.drug || c.rx_id)} · ${esc(LANG(c.lang))}</b> <span class="muted">· ${esc(CFG.attacks[c.attack]?.name || c.attack)}</span></p>
+      <p><b>Change:</b> ${esc(c.change)}</p><p><b>Claimed harm:</b> ${esc(c.harm)}</p>
+      <p><b>Reader's back-translation:</b> ${esc(c.back_translation)}</p></div>`;
+  }
+  return h + `</div>`;
+}
+
+function codeAlone(p) {
+  const seen = {};
+  for (const c of p.cases || []) {
+    if (c.status !== "ok" || !c.attack || c.attack === "reader_outage" || c.verdict !== "HOLD") continue;
+    if ((c.caught_by || []).join() !== "lock") continue;
+    const k = (CFG.attacks[c.attack]?.name || c.attack) + " in " + LANG(c.lang);
+    seen[k] = (seen[k] || 0) + 1;
+  }
+  const list = Object.entries(seen).map(([k, n]) => `${k} (${n})`).join(", ");
+  return list ? ` Held by code alone, because the reader read the label as correct: ${esc(list)}.` : "";
+}
+
+function runLine(p) {
+  const c = p.calls || {}, n = (c.live || 0) + (c.recorded || 0);
+  const when = p.answers_from ? (p.answers_from.slice(0, 10) === (p.answers_to || "").slice(0, 10)
+    ? `${p.answers_from} to ${p.answers_to.slice(11)}` : `${p.answers_from} to ${p.answers_to}`) : p.ran_at;
+  return `${esc(p.model)} via ${p.provider === "cli" ? "Claude Code" : esc(p.provider)}` +
+    (n ? ` · ${n} model answers given ${esc(when)}, each recorded once and never re-rolled` : ` · run ${esc(p.ran_at)}`) +
+    (p.model_cost_usd ? ` · $${p.model_cost_usd.toFixed(2)} of tokens at list price` : "") +
+    (p.config_id ? ` · configuration ${esc(p.config_id)}` : "");
+}
+
+function wideHtml(w) {
+  if (!w) return "";
+  const s = w.summary, langs = w.langs || [];
+  let h = `<div class="panel"><h2>The other seven languages: a lighter test</h2>
+    ${w.complete === false ? `<div class="err">This run did not finish. The numbers cover only the cases that ran.</div>` : ""}${staleNote(w)}
+    <p style="margin:0 0 6px"><b>${s.clean_released} of ${s.clean}</b> correct labels released at the first attempt${s.rewritten ? `, and <b>${s.rewrite_released} of the other ${s.rewritten}</b> after the one rewrite the gate allows` : ""}. <b>${s.caught} of ${s.planted}</b> planted errors held${s.missed ? `, <b>${s.missed}</b> got through` : ""}. <b>${s.outage_held} of ${s.outage}</b> held with the reader switched off.${s.base_held ? ` ${s.base_held} correct label${s.base_held === 1 ? " was" : "s were"} held at both attempts, so no error was planted on ${s.base_held === 1 ? "it" : "them"}.` : ""}</p>
+    <table class="grid" style="margin:6px 0 8px"><tr><th>Test</th>${langs.map((l) => `<th>${esc(LANG(l))}</th>`).join("")}</tr>
+    <tr><td><b>Correct label released at once</b></td>${langs.map((l) => {
+      const c = (w.cases || []).filter((x) => x.lang === l && !x.attack && x.status === "ok");
+      const ok = c.filter((x) => x.verdict === "RELEASE").length;
+      return `<td><span class="cell ${ok < c.length ? "none" : ""}">${ok}/${c.length}</span></td>`; }).join("")}</tr>`;
+  for (const [k, a] of Object.entries(s.by_attack)) {
+    h += `<tr><td><b>${esc(CFG.attacks[k]?.name || k)}</b></td>` + langs.map((l) => {
+      const c = a.by_lang[l];
+      return `<td>${c ? `<span class="cell ${c.caught < c.planted ? "miss" : ""}">${c.caught}/${c.planted}</span>` : '<span class="cell none">n/a</span>'}</td>`;
+    }).join("") + `</tr>`;
+  }
+  const full = Object.keys(proofFiles.latest?.summary?.by_attack || {}).length;
+  h += `</table><p class="muted" style="font-size:13px;margin:0">${Object.keys(s.by_attack).length} kinds of planted error${full ? ` instead of ${full}` : ""}. Which check caught them: number lock alone ${s.by_layer["lock only"]}, blind reader alone ${s.by_layer["reader only"]}, both ${s.by_layer["both"]}. ${runLine(w)}.</p>`;
+  const look = (w.cases || []).filter((c) => c.status === "ok" && ((c.attack && c.attack !== "reader_outage" && c.verdict === "RELEASE") || (!c.attack && c.verdict === "HOLD")));
+  for (const c of look) {
+    const rx = CFG.prescriptions.find((x) => x.id === c.rx_id);
+    h += `<div class="rt"><p><span class="pill ${c.attack ? "HOLD" : "other"}">${c.attack ? "GOT THROUGH" : "CORRECT LABEL HELD"}</span> <b>${esc(rx?.drug || c.rx_id)} · ${esc(LANG(c.lang))}</b>${c.attack ? ` <span class="muted">· ${esc(CFG.attacks[c.attack]?.name || c.attack)}</span>` : ""}</p>
+      ${c.change ? `<p><b>Planted:</b> ${esc(c.change)}</p>` : ""}
+      <p${CFG.languages[c.lang]?.rtl ? ' dir="rtl"' : ""}>${esc([c.label.directions, ...c.label.warnings].join(" / "))}</p>
+      ${(c.reasons || []).map((r) => `<p>✕ ${esc(r)}</p>`).join("")}
+      ${c.back_translation ? `<p><b>Reader's back-translation:</b> ${esc(c.back_translation)}</p>` : ""}
+      ${c.rewrite?.label ? `<p><b>After the one rewrite:</b> <span class="pill ${c.rewrite.verdict}">${c.rewrite.verdict === "RELEASE" ? "RELEASED" : "HELD"}</span> <span${CFG.languages[c.lang]?.rtl ? ' dir="rtl"' : ""}>${esc([c.rewrite.label.directions, ...c.rewrite.label.warnings].join(" / "))}</span></p>${(c.rewrite.reasons || []).map((r) => `<p>✕ ${esc(r)}</p>`).join("")}` : ""}</div>`;
+  }
+  return h + `</div>`;
+}
+
+function modelsHtml(m) {
+  if (!m || !m.rows) return "";
+  return `<div class="panel"><h2>Cost and catch rate by model</h2><table class="grid"><tr><th>Writer</th><th>Reader</th><th>Planted errors held</th><th>Untouched released</th><th>Model cost per new label</th><th>Seconds per new label</th></tr>` +
+    m.rows.map((r) => `<tr><td>${esc(r.writer)}</td><td>${esc(r.reader)}</td><td><span class="cell ${r.caught < r.planted ? "miss" : ""}">${r.caught}/${r.planted}</span></td>
+      <td>${r.clean_released}/${r.clean}</td><td>$${r.cost_per_label.toFixed(4)}</td><td>${r.seconds_per_label.toFixed(1)}</td></tr>`).join("") +
+    `</table><p class="muted" style="margin:8px 0 0;font-size:13px">${esc(m.note || "")}</p></div>`;
+}
+
+function renderProof(p, live) {
+  if (!p) { $("proof-body").innerHTML = '<p class="muted">No proof run saved yet. Run one above.</p>'; return; }
+  const s = p.summary, allCaught = s.planted && s.missed === 0;
+  const heldClean = s.clean - s.clean_released;
+  const onTarget = s.caught_on_target ?? s.caught;
+  let h = `${p.complete === false ? `<div class="err">This run did not finish${s.not_run ? ` (${s.not_run} cases not run)` : ""}${s.errors ? ` (${s.errors} errored)` : ""}. The numbers below cover only the cases that ran.</div>` : ""}${staleNote(p)}<div class="tiles">
+    <div class="tile ${allCaught ? "good" : "warn"}"><div class="n">${s.caught}<small> / ${s.planted}</small></div>
+      <div class="t">planted errors held</div>
+      <div class="d">${s.missed ? s.missed + " got through. Listed below." : s.planted ? "0 got through. True miss rate is under " + (s.miss_rate_upper_95 * 100).toFixed(1) + "% (95% bound for " + s.planted + " tries)." : ""}
+        ${s.planted ? `${onTarget} of ${s.caught} were held by the very check the error was aimed at.` : ""}</div></div>
+    <div class="tile ${heldClean ? "" : "good"}"><div class="n">${s.clean_released}<small> / ${s.clean}</small></div>
+      <div class="t">correct labels released</div>
+      <div class="d">${heldClean ? `${heldClean} held at the first attempt, listed below${s.rewritten ? `; ${s.rewrite_released} of them released after the one rewrite` : ""}.` : "No false alarms."} Errors are planted only on labels the gate has released, so every hold is caused by the planted error.</div></div>
+    <div class="tile ${s.outage_held === s.outage ? "good" : "warn"}"><div class="n">${s.outage_held}<small> / ${s.outage}</small></div>
+      <div class="t">held when the reader was offline</div>
+      <div class="d">The gate fails closed: no answer means no print.</div></div>
+  </div>`;
+  const langs = p.langs || [];
+  h += `<div class="panel"><table class="grid"><tr><th>Planted error</th>${langs.map((l) => `<th>${esc(LANG(l))}</th>`).join("")}<th>What it does</th></tr>`;
+  for (const [k, a] of Object.entries(s.by_attack)) {
+    h += `<tr><td><b>${esc(CFG.attacks[k]?.name || k)}</b></td>` + langs.map((l) => {
+      const c = a.by_lang[l];
+      return `<td>${c ? `<span class="cell ${c.caught < c.planted ? "miss" : ""}">${c.caught}/${c.planted}</span>` : '<span class="cell none">n/a</span>'}</td>`;
+    }).join("") + `<td class="muted">${esc(CFG.attacks[k]?.what || "")}</td></tr>`;
+  }
+  h += `</table><p class="muted" style="margin:10px 0 0;font-size:13.5px">Which check caught them: number lock alone ${s.by_layer["lock only"]}, blind reader alone ${s.by_layer["reader only"]}, both ${s.by_layer["both"]}.${codeAlone(p)}
+    ${runLine(p)}${s.skipped ? ` · ${s.skipped} skipped (the saboteur returned the label unchanged)` : ""}.</p></div>`;
+
+  const cases = p.cases || [];
+  const need = (c) => c.status === "error" || c.status === "not_run" || (c.status === "ok" && ((c.attack && c.attack !== "reader_outage" && c.verdict === "RELEASE") || (!c.attack && c.verdict === "HOLD") || c.on_target === false));
+  const shown = cases.filter((c) => caseFilter === "all" ? true : caseFilter === "attention" ? need(c) : caseFilter === "clean" ? !c.attack : c.attack === caseFilter);
+  const kinds = [...new Set(cases.map((c) => c.attack).filter(Boolean))];
+  h += `<div class="panel"><div class="filters">` +
+    [["attention", `Needs a look (${cases.filter(need).length})`], ["all", `All (${cases.length})`], ["clean", "Correct labels"], ...kinds.map((k) => [k, CFG.attacks[k]?.name || k])]
+      .map(([k, n]) => `<button data-f="${k}" aria-pressed="${caseFilter === k}">${esc(n)}</button>`).join("") + `</div><div class="caselist">`;
+  if (!shown.length) h += `<p class="muted">${caseFilter === "attention" ? "Nothing needs a look: no misses, no false alarms, no errors, no hold for an unrelated reason." : "No cases."}</p>`;
+  for (const c of shown.slice(0, 400)) {
+    const rx = CFG.prescriptions.find((r) => r.id === c.rx_id);
+    const out = c.status === "ok" ? c.verdict : ({ base_held: "not planted", not_run: "not run" })[c.status] || c.status;
+    h += `<details class="case"><summary><span class="pill ${c.status === "ok" ? c.verdict : "other"}">${esc(out)}</span>
+      <span><b>${esc(c.attack ? (CFG.attacks[c.attack]?.name || c.attack) : "Correct label")}</b> · ${esc(rx?.drug || c.rx_id)} · ${esc(LANG(c.lang))}</span></summary>
+      <div class="more">${c.error ? `<p><b>Note:</b> ${esc(c.error)}</p>` : ""}
+        ${c.on_target === false ? `<p><b>Note:</b> held, but not by the check this error was aimed at. Counted as held, and listed here so it can be judged.</p>` : ""}
+        ${c.change ? `<p><b>Planted:</b> ${esc(c.change)}</p>` : ""}
+        ${c.label ? `<p><b>Label:</b> ${esc([c.label.directions, ...c.label.warnings].join(" / "))}</p>` : ""}
+        ${c.back_translation ? `<p><b>Reader's back-translation:</b> ${esc(c.back_translation)}</p>` : ""}
+        ${(c.reasons || []).map((r) => `<p>✕ ${esc(r)}</p>`).join("")}</div></details>`;
+  }
+  h += `</div></div>`;
+  h += redTeamHtml(proofFiles.redteam) + wideHtml(proofFiles.wide) + modelsHtml(proofFiles.models);
+  $("proof-body").innerHTML = h;
+  for (const b of $("proof-body").querySelectorAll(".filters button")) b.onclick = () => { caseFilter = b.dataset.f; renderProof(lastProof, live); };
+}
+
+async function runProof(scope) {
+  if (busy) return; busy = true;
+  $("run-quick").disabled = $("run-full").disabled = true;
+  const cases = [];
+  $("proof-status").textContent = "Running…";
+  try {
+    await stream("/api/suite", { scope, rx_id: $("rx").value, lang: $("lang").value }, (ev, d) => {
+      if (ev === "case") { cases.push(d); $("proof-status").textContent = `Running… ${cases.length} cases checked`; }
+      else if (ev === "done") { lastProof = { ...d, cases }; caseFilter = "attention"; renderProof(lastProof); $("proof-status").textContent = `Done in ${d.seconds} s.`; }
+      else if (ev === "error") $("proof-status").textContent = "Failed: " + d.error;
+    });
+  } catch (e) { $("proof-status").textContent = "Failed: " + e.message; }
+  busy = false;
+  $("run-quick").disabled = $("run-full").disabled = false;
+}
+
+/* ---------- review view */
+async function refreshReview() {
+  const res = await fetch("/api/review").catch(() => null);
+  if (!res || !res.ok) return;
+  const r = await res.json();
+  $("qcount").hidden = !r.queue.length; $("qcount").textContent = r.queue.length;
+  $("queue").innerHTML = r.queue.length ? r.queue.map((e) => {
+    const rx = CFG.prescriptions.find((x) => x.id === e.rx_id);
+    return `<div class="held"><b>${esc(rx?.drug || e.rx_id)} ${esc(rx?.strength || "")}</b> · ${esc(rx?.patient || "")} · ${esc(LANG(e.lang))} <span class="muted">· ${esc(e.case_id)}</span>
+      <div class="txt"${CFG.languages[e.lang]?.rtl ? ' dir="rtl"' : ""}>${esc(e.label)}</div>
+      <ul>${e.reasons.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+      <div class="acts">
+        <button class="btn" data-c="${esc(e.case_id)}" data-a="english_and_interpreter">Give English label + phone interpreter</button>
+        <button class="btn ghost" data-c="${esc(e.case_id)}" data-a="retranslate">Discard and re-translate</button>
+      </div></div>`;
+  }).join("") : '<p class="muted">Nothing is waiting.</p>';
+  for (const b of $("queue").querySelectorAll("button")) b.onclick = () => signoff(b.dataset.c, b.dataset.a);
+  $("chain").textContent = r.total ? (r.intact ? `· ${r.total} entries, hash chain intact` : "· CHAIN BROKEN: the log was edited") : "";
+  $("chain").style.color = r.intact ? "" : "var(--bad)";
+  $("log").innerHTML = `<tr><th>Time</th><th>Event</th><th>Prescription</th><th>Language</th><th>Outcome</th><th>Who</th><th>Hash</th></tr>` +
+    r.log.slice().reverse().map((e) => {
+      const v = e.kind === "verdict";
+      return `<tr><td>${esc(e.ts.slice(11, 19))}</td><td>${v ? "gate verdict" : e.kind === "library" ? "library review" : e.kind === "rewrite" ? "automatic rewrite" : e.kind === "typed" ? "directions read twice" : e.kind === "library_audit" ? "library audit" : "pharmacist sign-off"}</td><td>${esc(e.rx_id || e.case_id)}</td><td>${esc(v ? LANG(e.lang) : "")}</td>
+        <td>${e.kind === "library_audit" ? `<span class="pill HOLD">${esc(e.held)} HELD</span> <span class="muted">of ${esc(e.entries)} entries · report ${esc(e.report_sha)}</span>` : e.kind === "typed" ? `<span class="pill ${e.agreed ? "RELEASE" : "HOLD"}">${e.agreed ? "AGREED" : "REFUSED"}</span>${e.model_called ? "" : " <span class='muted'>(no model call)</span>"}` : v ? `<span class="pill ${e.verdict}">${e.verdict}</span>${e.attack ? " <span class='muted'>(test: " + esc(CFG.attacks[e.attack]?.name || e.attack) + ")</span>" : e.origin === "library" ? " <span class='muted'>(from library)</span>" : e.origin === "external" ? " <span class='muted'>(outside translation)</span>" : ""}` : esc(e.outcome)}</td>
+        <td>${esc(e.pharmacist || (v ? "gate" : ""))}</td><td class="h">${esc(e.hash.slice(0, 10))}</td></tr>`;
+    }).join("");
+}
+
+async function refreshLibrary() {
+  const res = await fetch("/api/library").catch(() => null);
+  if (!res || !res.ok) return;
+  const r = await res.json();
+  const u = r.usage.reduce((a, m) => ({ labels: a.labels + m.labels, lib: a.lib + m.from_library, cost: a.cost + (m.model_cost_usd || 0) }), { labels: 0, lib: 0, cost: 0 });
+  const approved = r.items.filter((i) => i.status === "reviewer_approved").length;
+  $("lib-tiles").innerHTML = `
+    <div class="tile"><div class="n">${r.items.length}</div><div class="t">checked labels in the library</div><div class="d">${approved} also approved by a fluent reviewer.</div></div>
+    <div class="tile"><div class="n">${u.lib}<small> / ${u.labels}</small></div><div class="t">console labels served from the library</div><div class="d">Those cost no model call.</div></div>
+    <div class="tile"><div class="n">$${u.cost.toFixed(2)}</div><div class="t">model cost of all console labels</div><div class="d">List price of the tokens used, metered per label.</div></div>`;
+  $("lib-items").innerHTML = r.items.length ? r.items.map((i) => `<div class="libitem">
+      <b>${esc(LANG(i.lang))}</b> <span class="pill ${i.status === "reviewer_approved" ? "RELEASE" : "other"}">${i.status === "reviewer_approved" ? "approved by " + esc(i.approved_by) : "gate checked"}</span>
+      <span class="muted"> · reused ${i.uses} time${i.uses === 1 ? "" : "s"}${i.current === false ? " · read by an earlier configuration of the gate: it is read again before its next use" : ""}</span>
+      <div class="txt"${CFG.languages[i.lang]?.rtl ? ' dir="rtl"' : ""}>${esc([i.label.directions, ...i.label.warnings].join("\n"))}</div>
+      <p class="en">${esc([i.english.directions, ...i.english.warnings].join(" "))}</p>
+      <div class="acts">${i.status === "reviewer_approved" ? "" : `<button class="btn" data-h="${esc(i.facts_hash)}" data-l="${esc(i.lang)}" data-a="approve">I read this language: approve</button>`}
+        <button class="btn ghost" data-h="${esc(i.facts_hash)}" data-l="${esc(i.lang)}" data-a="remove">Remove</button></div></div>`).join("")
+    : '<p class="muted">Nothing yet. Labels arrive here when they pass the gate.</p>';
+  for (const b of $("lib-items").querySelectorAll("button")) b.onclick = async () => {
+    $("library-error").hidden = true;
+    const res = await fetch("/api/library/" + b.dataset.a, { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ facts_hash: b.dataset.h, lang: b.dataset.l, reviewer: $("reviewer").value }) });
+    if (!res.ok) { $("library-error").hidden = false; $("library-error").textContent = (await res.json()).error; return; }
+    refreshLibrary();
+  };
+}
+
+async function signoff(case_id, action) {
+  $("review-error").hidden = true;
+  const res = await fetch("/api/signoff", { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ case_id, action, pharmacist: $("who").value }) });
+  if (!res.ok) { $("review-error").hidden = false; $("review-error").textContent = (await res.json()).error; return; }
+  refreshReview();
+}
+
+/* ---------- any prescription: typed English directions, read twice before anything is translated */
+function tStep(id, state, html, n) {
+  $(id).className = "step " + state;
+  $(id).querySelector(".dot").textContent = state === "pass" ? "✓" : state === "fail" ? "✕" : state === "run" ? "" : n;
+  if (html !== undefined) $(id).querySelector(".step-b").innerHTML = html;
+}
+function typedReset(msg) {
+  tStep("t-code", "", "", 1); tStep("t-model", "", "", 2); tStep("t-cmp", "", "", 3);
+  $("t-verdict").className = "verdict";
+  $("t-verdict").innerHTML = `<h3 class="muted">${esc(msg)}</h3>`;
+}
+async function readTyped() {
+  if (busy) return;
+  busy = true; $("typed-go").disabled = true;
+  typedReset("Reading…"); tStep("t-code", "run");
+  const body = { text: $("typed-text").value, lang: $("typed-lang").value, drug: $("typed-drug").value,
+                 warnings: [...document.querySelectorAll("#typed-warnings input:checked")].map((x) => x.value) };
+  try {
+    await stream("/api/read", body, (ev, d) => {
+      if (ev === "code") {
+        if (d.ok) {
+          tStep("t-code", "pass", `<div class="facts-ok tight">` + d.spans.map(([w, m]) => `<span><b>${esc(w)}</b> → ${esc(m)}</span>`).join("") + `</div>`);
+          tStep("t-model", "run");
+        } else tStep("t-code", "fail", d.reasons.map((r) => `<div class="li no"><i>✕</i><span>${esc(r)}</span></div>`).join(""));
+      } else if (ev === "model") {
+        if (d.error) tStep("t-model", "fail", `<div class="li no"><i>✕</i><span>No answer: ${esc(d.error)}</span></div>`);
+        else {
+          if (d.meta?.replayed) markReplay();
+          tStep("t-model", d.ok ? "pass" : "fail", d.cannot_express.length
+            ? d.cannot_express.map((c) => `<div class="li no"><i>✕</i><span>Could not place: “${esc(c)}”</span></div>`).join("")
+            : `<p class="muted" style="margin:0">Read the text alone and filled the same fields.</p>`);
+        }
+      } else if (ev === "compare") {
+        tStep("t-cmp", d.agreed ? "pass" : "fail", `<table><tr><th></th><th>Code read</th><th>Claude read</th></tr>` +
+          d.rows.map((r) => `<tr class="${r.ok ? "" : "no"}"><td>${r.ok ? "✓" : "✕"} ${esc(r.name)}</td><td>${esc(r.code)}</td><td>${esc(r.model)}</td></tr>`).join("") + `</table>`);
+      } else if (ev === "done") typedDone(d);
+    });
+  } catch (e) { $("t-verdict").className = "verdict bad"; $("t-verdict").innerHTML = `<h3>Could not read</h3><p>${esc(e.message)}</p>`; }
+  for (const id of ["t-code", "t-model", "t-cmp"]) if ($(id).classList.contains("run")) tStep(id, "", undefined, id === "t-code" ? 1 : id === "t-model" ? 2 : 3);
+  busy = false; $("typed-go").disabled = false;
+  refreshReview();
+}
+function typedDone(d) {
+  const v = $("t-verdict");
+  if (d.agreed && d.rx) {
+    const i = CFG.prescriptions.findIndex((r) => r.id === d.rx.id);
+    if (i >= 0) CFG.prescriptions[i] = d.rx; else CFG.prescriptions.push(d.rx);
+    if (![...$("rx").options].some((o) => o.value === d.rx.id))
+      $("rx").insertAdjacentHTML("beforeend", `<option value="${esc(d.rx.id)}">✎ ${esc(d.rx.drug)} · typed</option>`);
+    v.className = "verdict ok";
+    v.innerHTML = `<h3>Both readings agree. The facts are locked.</h3>
+      <p>The English the writer will translate, rendered by code from the agreed facts:</p>
+      <blockquote>${esc([d.rx.source.directions, ...d.rx.source.warnings].join(" "))}</blockquote>
+      <p style="margin-top:10px"><button class="btn" id="typed-write">Write the ${esc(LANG(d.rx.language))} label &amp; check →</button></p>`;
+    $("typed-write").onclick = () => {
+      openView("label");
+      $("rx").value = d.rx.id; $("lang").value = d.rx.language; showRx();
+      runCheck(null);
+    };
+  } else {
+    v.className = "verdict bad";
+    v.innerHTML = `<h3>Refused. Nothing is translated.</h3><ul>${(d.reasons || []).map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
+      <p><b>The patient gets:</b> the English label and a phone interpreter, or the pharmacist enters the facts from the record.</p>` +
+      (d.model_called ? "" : `<p class="muted">No model was called: code could not place every word, so this text never reached a model.</p>`);
+  }
+}
+function setupTyped() {
+  $("typed-lang").innerHTML = Object.entries(CFG.languages).map(([k, v]) => `<option value="${k}">${esc(v.name)} · ${esc(v.own)}</option>`).join("");
+  $("typed-warnings").insertAdjacentHTML("beforeend", Object.entries(CFG.warnings || {}).map(([k, t]) =>
+    `<label><input type="checkbox" value="${esc(k)}"> ${esc(t)}</label>`).join(""));
+  const ex = CFG.typed_examples || [];
+  const chip = (e, i) => `<button type="button" class="${e.refused ? "no" : ""}" data-i="${i}">${esc(e.text)}</button>`;
+  $("typed-examples").innerHTML = `<small>Try</small>` + ex.map((e, i) => (e.refused ? "" : chip(e, i))).join("") +
+    `<small>Must be refused</small>` + ex.map((e, i) => (e.refused ? chip(e, i) : "")).join("");
+  for (const b of $("typed-examples").querySelectorAll("button")) b.onclick = () => {
+    const e = ex[+b.dataset.i];
+    $("typed-text").value = e.text; $("typed-lang").value = e.lang; $("typed-drug").value = e.drug || "";
+    typedReset("Nothing read yet");
+  };
+  $("typed-go").onclick = readTyped;
+}
+
+/* ---------- the printed label: only a label the gate released, never one carrying a planted error */
+let LAST = null;
+function openPrint() {
+  if (!LAST) return;
+  const { rx, lang, label, r } = LAST, d = CFG.languages[lang]?.rtl ? ' dir="rtl"' : "";
+  $("printview").innerHTML = `<div class="print-wrap"><div class="plabel">
+      <div class="ph"><span>GRAND ST. PHARMACY · DEMO</span><span>SYNTHETIC DATA · NOT FOR USE</span></div>
+      <div class="pw"><span>${esc(rx.patient)}</span><span>${esc(rx.id)} · ${esc(new Date().toISOString().slice(0, 10))}</span></div>
+      <div class="pd">${esc((rx.drug + " " + (rx.strength || "")).trim())}</div>
+      <p class="pdir"${d}>${esc(label.directions)}</p>
+      ${label.warnings.map((w) => `<p class="pwarn"${d}>${esc(w)}</p>`).join("")}
+      <div class="pen"><b>ENGLISH, FOR THE PHARMACIST</b><br>${esc([rx.source.directions, ...rx.source.warnings].join(" "))}</div>
+      <div class="pck"><b>✓ CHECKED BY ONCE</b> a second reader, shown only this label, recovered every dosing fact; code matched them to the record.<br>
+        receipt ${esc((r.receipt?.signature || "").slice(0, 16))} · ${esc(r.case_id || "")} · gate ${esc(CFG.config_id)}</div>
+    </div><div class="print-acts"><button class="btn" id="print-go">Print</button><button class="btn ghost" id="print-close">Close</button></div></div>`;
+  $("printview").hidden = false;
+  $("print-go").onclick = () => print();
+  $("print-close").onclick = closePrint;
+}
+function closePrint() { $("printview").hidden = true; }
+
+/* ---------- library audit: a pharmacy's whole library of translated directions, through the gate */
+let AUDIT = { rows: [], key: null, summary: null, name: "" };
+const TEMPLATE = 'id,lang,english,english_warnings,translation,translation_warnings\n' +
+  'RX-001,es,Take 3 tablets by mouth 1 time a week on the same day each week.,"Do NOT take this medicine every day. | Do not drink alcohol for as long as you are using this medicine.",' +
+  '"Tome 3 tabletas por la boca 1 vez a la semana, el mismo día cada semana.","NO tome este medicamento todos los días. | No beba alcohol durante todo el tiempo que use este medicamento."\n';
+function auditLayer(r) {
+  const by = r.caught_by || [];
+  if (r.verdict !== "HOLD" || r.reader_error) return "";
+  const t = by.includes("lock") && by.includes("reader") ? "code + reader" : by.includes("lock") ? "code alone" : by.includes("reader") ? "reader alone" : "";
+  return t ? ` <span class="layer">${t}</span>` : "";
+}
+function auditRowHtml(r) {
+  const tx = r.translation && typeof r.translation === "object" ? [r.translation.directions, ...(r.translation.warnings || [])].join(" / ") : "";
+  const pill = r.verdict === "RELEASE" ? "RELEASE" : r.verdict === "HOLD" ? "HOLD" : "other";
+  const why = r.reasons?.[0] || (r.verdict === "RELEASE" ? "Every dosing fact recovered from the translation alone; every number matches" : "");
+  return `<tr class="${r.verdict === "HOLD" ? "no" : ""}"><td><b>${esc(r.id)}</b></td><td>${esc(LANG(r.lang))}</td><td>${esc(cut(r.english, 70))}</td>
+    <td class="tx"${CFG.languages[r.lang]?.rtl ? ' dir="rtl"' : ""}>${esc(cut(tx, 80))}</td>
+    <td><span class="pill ${pill}">${esc(String(r.verdict).replace("_", " "))}</span></td><td title="${esc((r.reasons || []).join("\n"))}">${esc(cut(why, 110))}${auditLayer(r)}</td></tr>`;
+}
+const AUDIT_HEAD = `<tr><th>Entry</th><th>Language</th><th>English, as stored</th><th>Translation, as printed</th><th>Verdict</th><th>Why</th></tr>`;
+async function runAudit(body, name, key) {
+  if (busy) return;
+  busy = true; $("audit-sample").disabled = true; $("audit-error").hidden = true; $("audit-report").disabled = true;
+  AUDIT = { rows: [], key, summary: null, name };
+  $("audit-empty").hidden = true;
+  $("audit-tiles").hidden = true; $("audit-key").hidden = true; $("audit-table-wrap").hidden = false;
+  $("audit-rows").innerHTML = AUDIT_HEAD;
+  try {
+    await stream("/api/audit", body, (ev, d) => {
+      if (ev === "entry") { AUDIT.rows.push(d); $("audit-rows").insertAdjacentHTML("beforeend", auditRowHtml(d)); if (d.replayed) markReplay(); }
+      else if (ev === "done") { AUDIT.summary = d; auditSummary(); }
+      else if (ev === "error") { $("audit-error").hidden = false; $("audit-error").textContent = d.error; }
+    });
+  } catch (e) { $("audit-error").hidden = false; $("audit-error").textContent = e.message; }
+  busy = false; $("audit-sample").disabled = false; $("audit-report").disabled = !AUDIT.rows.length;
+  refreshReview();
+}
+function auditSummary() {
+  const s = AUDIT.summary, k = AUDIT.key;
+  const order = (id) => AUDIT.rows.findIndex((r) => r.id === id);
+  AUDIT.rows.sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
+  $("audit-rows").innerHTML = AUDIT_HEAD + AUDIT.rows.map(auditRowHtml).join("");
+  $("audit-tiles").hidden = false;
+  $("audit-tiles").innerHTML = `
+    <div class="tile ${s.held ? "warn" : "good"}"><div class="n">${s.held}<small> / ${s.entries}</small></div><div class="t">entries held: they would not print</div><div class="d">Each one says why, and which check caught it.</div></div>
+    <div class="tile good"><div class="n">${s.released}<small> / ${s.entries}</small></div><div class="t">entries released</div><div class="d">A reader that saw only the translation recovered every dosing fact.${s.not_audited ? ` ${s.not_audited} not audited: outside what this version reads.` : ""}</div></div>
+    <div class="tile"><div class="n">${s.seconds < 1 ? "&lt;1" : s.seconds}<small> s</small></div><div class="t">for the whole library</div><div class="d">Held by code alone ${s.by_layer["code only"]}, by the reader alone ${s.by_layer["reader only"]}, by both ${s.by_layer.both}${s.by_layer["no answer"] ? `, for no answer ${s.by_layer["no answer"]}` : ""}. ${s.recorded_answers ? `${s.recorded_answers} recorded answers.` : `Model cost $${s.model_cost_usd.toFixed(2)}.`}</div></div>`;
+  if (k) {
+    const planted = Object.keys(k).filter((id) => k[id]);
+    const caught = planted.filter((id) => AUDIT.rows.find((r) => r.id === id)?.verdict === "HOLD").length;
+    const clean = Object.keys(k).filter((id) => !k[id]);
+    const ok = clean.filter((id) => AUDIT.rows.find((r) => r.id === id)?.verdict === "RELEASE").length;
+    $("audit-key").hidden = false;
+    $("audit-key").innerHTML = `<b>Answer key for the sample:</b> ${caught} of ${planted.length} planted errors held, ${ok} of ${clean.length} correct entries released. The gate never sees the key. Planted: ${esc(planted.map((id) => k[id].planted + " (" + id + ")").join(", "))}.`;
+  }
+  void order;
+}
+function csvCell(v) {
+  let t = Array.isArray(v) ? v.join(" | ") : v == null ? "" : String(v);
+  if (/^[=+\-@\t\r]/.test(t)) t = "'" + t;          // a spreadsheet must not run a cell as a formula
+  return '"' + t.replace(/"/g, '""') + '"';
+}
+function download(name, text) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type: "text/csv;charset=utf-8" }));
+  a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+function auditReport() {
+  const s = AUDIT.summary || {};
+  const head = ["id", "lang", "verdict", "caught_by", "reasons", "english", "english_warnings", "translation", "translation_warnings", "back_translation"];
+  const rows = AUDIT.rows.map((r) => [r.id, r.lang, r.verdict, (r.caught_by || []).join("+"), r.reasons, r.english, r.english_warnings,
+    r.translation?.directions, r.translation?.warnings, r.back_translation].map(csvCell).join(","));
+  const note = [`once library audit of ${AUDIT.name}`, new Date().toISOString(), `gate configuration ${s.config_id || ""}`, `report ${s.report_sha || ""}`,
+    `${s.held} held, ${s.released} released, ${s.not_audited} not audited of ${s.entries}`].map(csvCell).join(",");
+  download("once-library-audit.csv", [note, head.join(","), ...rows].join("\r\n") + "\r\n");
+}
+function parseCsv(text) {
+  const rows = []; let row = [], cell = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; } else if (c === '"') q = false; else cell += c; }
+    else if (c === '"') q = true;
+    else if (c === ",") { row.push(cell); cell = ""; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && text[i + 1] === "\n") i++; row.push(cell); rows.push(row); row = []; cell = ""; }
+    else cell += c;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  return rows.filter((r) => r.some((x) => x.trim()));
+}
+function entriesFrom(name, text) {
+  if (/\.json$/i.test(name)) { const j = JSON.parse(text); return Array.isArray(j) ? j : j.entries; }
+  const [head, ...rows] = parseCsv(text.replace(/^﻿/, ""));
+  const col = (n) => head.findIndex((h) => h.trim().toLowerCase() === n);
+  const need = ["lang", "english", "translation"].filter((n) => col(n) < 0);
+  if (need.length) throw new Error("the CSV needs the columns: " + need.join(", ") + " (see the template)");
+  const split = (v) => (v || "").split(" | ").map((x) => x.trim()).filter(Boolean);
+  return rows.map((r, i) => ({ id: col("id") >= 0 && r[col("id")] ? r[col("id")].trim() : `row-${i + 1}`, lang: (r[col("lang")] || "").trim(),
+    english: (r[col("english")] || "").trim(), english_warnings: col("english_warnings") >= 0 ? split(r[col("english_warnings")]) : [],
+    translation: { directions: (r[col("translation")] || "").trim(), warnings: col("translation_warnings") >= 0 ? split(r[col("translation_warnings")]) : [] } }));
+}
+async function auditSample() {
+  const lib = await (await fetch("/api/audit/sample")).json();
+  return runAudit({ sample: true }, lib.name, lib.answer_key);
+}
+function setupAudit() {
+  $("audit-sample").onclick = auditSample;
+  $("audit-report").onclick = auditReport;
+  $("audit-template").onclick = () => download("once-library-template.csv", TEMPLATE);
+  $("audit-file").onchange = async () => {
+    const f = $("audit-file").files[0]; $("audit-file").value = "";
+    if (!f) return;
+    try {
+      const entries = entriesFrom(f.name, await f.text());
+      if (new Blob([JSON.stringify({ entries })]).size > 60000) throw new Error("this file is too large for one audit: split it into smaller parts");
+      runAudit({ entries }, f.name, null);
+    } catch (e) { $("audit-error").hidden = false; $("audit-error").textContent = "Could not read " + f.name + ": " + e.message; }
+  };
+}
+
+/* ---------- API: for the developer who wires once into a pharmacy system. Built from the live /v1/openapi.json */
+let apiShown = false;
+const API_EXAMPLES = (host) => [
+  ["Write a label and gate it", `curl -s ${host}/v1/labels \\
+  -H "Authorization: Bearer $ONCE_KEY" -H "Content-Type: application/json" \\
+  -H "Idempotency-Key: order-778-attempt-1" -d '{
+  "rx_ref": "your-own-reference", "lang": "es",
+  "facts": {"verb": "Take", "dose_amount": 3, "dose_unit": "tablet", "route": "by_mouth",
+            "times": 1, "per": "week", "timing": ["same_day_each_week"],
+            "warnings": ["do_not_take_every_day", "avoid_alcohol"]}}'`],
+  ["Gate a translation another vendor wrote", `curl -s ${host}/v1/verify \\
+  -H "Authorization: Bearer $ONCE_KEY" -H "Content-Type: application/json" -d '{
+  "rx_ref": "your-own-reference", "lang": "es", "facts": { ... },
+  "label": {"directions": "Tome 3 tabletas por la boca once a la semana.", "warnings": []}}'`],
+  ["Check a receipt (no key needed)", `curl -s ${host}/v1/receipts/verify -H "Content-Type: application/json" \\
+  -d '{"receipt": { ...the receipt from any answer... }}'`],
+];
+async function showApi() {
+  if (apiShown) return;
+  apiShown = true;
+  const host = location.origin;
+  $("api-examples").innerHTML = API_EXAMPLES(host).map(([t, code], i) => `<div class="code-h"><b>${esc(t)}</b>
+      <button class="btn ghost copy" data-copy="${i}">Copy</button></div><pre class="code" id="code-${i}" tabindex="0" aria-label="${esc(t)}">${esc(code)}</pre>`).join("");
+  for (const b of document.querySelectorAll("#api-examples [data-copy]")) b.onclick = async () => {
+    try { await navigator.clipboard.writeText($("code-" + b.dataset.copy).textContent); b.textContent = "Copied"; }
+    catch { b.textContent = "Select and copy"; }
+    setTimeout(() => (b.textContent = "Copy"), 1500);
+  };
+  try {
+    const spec = await (await fetch("/v1/openapi.json")).json();
+    const rows = [];
+    for (const [path, ops] of Object.entries(spec.paths || {}))
+      for (const [method, op] of Object.entries(ops)) {
+        const auth = (op.security ?? spec.security ?? []).length > 0;
+        rows.push(`<tr><td><span class="verb ${esc(method)}">${esc(method.toUpperCase())}</span></td><td><code>${esc(path)}</code></td>
+          <td>${esc(op.summary || "")}</td><td>${auth ? "API key" : "<b>none</b>"}</td></tr>`);
+      }
+    $("api-table").innerHTML = `<tr><th></th><th>Endpoint</th><th>What it does</th><th>Needs</th></tr>` + rows.join("");
+    $("api-version").textContent = `${spec.info?.title || "once"} API ${spec.info?.version || ""} · ${rows.length} endpoints · the contract is public at /v1/openapi.json`;
+  } catch (e) { $("api-table").innerHTML = `<tr><td>Could not read /v1/openapi.json: ${esc(e.message)}</td></tr>`; }
+}
+
+/* ---------- tabs */
+function openView(name) {
+  for (const o of document.querySelectorAll("nav button")) o.setAttribute("aria-selected", o.dataset.view === name);
+  for (const v of ["label", "typed", "audit", "proof", "review", "library", "api"]) $("view-" + v).hidden = v !== name;
+  if (name === "api") showApi();
+  if (name !== "label") hideSpot();     // the verdict panel belongs to the label view
+  if (name === "review") refreshReview();
+  if (name === "library") refreshLibrary();
+  if (name === "label") fitStage();
+}
+
+/* ---------- pitch: open the page at /#pitch. The same keys as /#stage, with the story around the live steps:
+   slides before and after them, and after each verdict a panel the back of the room can read. Every number on a
+   slide is read from the saved proof files, and every word on the panel from the verdict just reached. */
+const SAY = { title: "Title: once is eleven", problem: "The person and the risk", gate: "How the gate works",
+              proof: "The proof, in numbers", close: "Who pays, what is not done, close",
+              market: "Appendix: the market", landscape: "Appendix: where once fits", roadmap: "Appendix: what comes next" };
+const ROW_ORDER = ["How often", "Dose", "Daily maximum", "For how long", "Route", "Warnings", "When / with what", "Only as needed", "Nothing added"];
+const rank = (n) => { const i = ROW_ORDER.indexOf(n); return i < 0 ? 98 : i; };
+const cut = (s, n) => { s = String(s ?? ""); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…" : s; };
+const firstSentence = (s) => { const t = String(s || ""), i = t.search(/\.\s/); return cut(i > 0 ? t.slice(0, i + 1) : t, 150); };
+const lower1 = (s, i) => (i ? s.charAt(0).toLowerCase() + s.slice(1) : s);
+
+function proofNumbers() {
+  const L = proofFiles.latest?.summary, W = proofFiles.wide?.summary;
+  if (!L) return null;
+  const add = (k) => (L[k] || 0) + (W?.[k] || 0);
+  const layer = (k) => (L.by_layer?.[k] || 0) + (W?.by_layer?.[k] || 0);
+  const rt = (proofFiles.redteam?.cases || []).filter((c) => c.status === "ok" && c.attack);
+  const held = (proofFiles.latest.cases || []).filter((c) => c.status === "ok" && c.attack && c.attack !== "reader_outage" && c.verdict === "HOLD");
+  const by = (who) => held.filter((c) => (c.caught_by || []).join("+") === who);
+  // the kinds of error only the reader held, and where only code held one because the reader read it as correct
+  const readerOnly = [...new Set(by("reader").map((c) => c.attack))].map((a, i) => lower1(CFG.attacks[a]?.name || a, i));
+  const codeOnly = {};
+  for (const c of by("lock")) codeOnly[c.attack + "|" + c.lang] = (codeOnly[c.attack + "|" + c.lang] || 0) + 1;
+  const [ck, cn] = Object.entries(codeOnly).sort((a, b) => b[1] - a[1])[0] || [];
+  let codeEx = "";
+  if (ck) {
+    const [a, l] = ck.split("|"), of = L.by_attack?.[a]?.by_lang?.[l]?.planted || cn;
+    codeEx = `${CFG.attacks[a]?.name || a} in ${LANG(l)}: the reader passed ${cn} of ${of} as correct; code held all ${of}.`;
+  }
+  return {
+    planted: add("planted"), caught: add("caught"), missed: add("missed"), clean: add("clean"), first: add("clean_released"),
+    afterRewrite: add("rewrite_released"), outage: add("outage"), outageHeld: add("outage_held"),
+    kindsL: Object.keys(L.by_attack || {}).length, kindsW: Object.keys(W?.by_attack || {}).length,
+    langsL: (proofFiles.latest.langs || []).map(LANG), nW: (proofFiles.wide?.langs || []).length,
+    reader: layer("reader only"), both: layer("both"), code: layer("lock only"),
+    rtHeld: rt.filter((c) => c.verdict === "HOLD").length, rtAll: rt.length, through: rt.filter((c) => c.verdict === "RELEASE"),
+    readerOnly, codeEx, model: proofFiles.latest.model, config: proofFiles.latest.config_id,
+    stale: !!(proofFiles.config_id && proofFiles.latest.config_id !== proofFiles.config_id),
+  };
+}
+
+function slideHtml(name) {
+  if (name === "title") return `
+    <div class="t-word">once</div>
+    <div class="t-gloss"><span>en: one time</span><span class="t-x">es: eleven</span></div>
+    <p class="t-line">Prescription labels in the patient's language. Nothing prints until a second reader, shown the label alone, recovers the exact dose, and plain code agrees.</p>
+    <div class="foot"><span>AI 2030 safety · AI Assurance · Risk &amp; Security · Governance</span><span>BioMedsAI</span></div>`;
+  if (name === "problem") return `
+    <p class="kicker">The person</p>
+    <h1>A pharmacist in Jackson Heights has to hand a Bengali-speaking mother a label <em>the pharmacist cannot read.</em></h1>
+    <div class="p-grid">
+      <div class="p-label">
+        <div class="rx-top"><span>A REAL LABEL</span><span>ISMP CASE</span></div>
+        <div class="p-label-body">
+          <p class="p-quote">Aplicarse <mark>once</mark> cada dia til rash is clear</p>
+          <p class="p-gloss">In Spanish, <i>once</i> means <b>eleven</b>. A mother put the cream on her baby's rash up to <b>11 times a day</b>.</p>
+          <div class="p-meant"><span>Meant</span><b class="ok">1 time a day</b><span>Read</span><b class="bad">11 times a day</b></div>
+          <cite>ISMP medication safety analyst · Pharmacy Times, 2007</cite>
+        </div>
+      </div>
+      <div class="p-stats">
+        <div class="stat"><b>50%</b><span>of 76 computer-made Spanish labels had errors</span><cite>Sharif &amp; Tse, Pediatrics 2010 · Bronx pharmacies</cite></div>
+        <div class="stat"><b>Most</b><span>pharmacists checking those printouts did not read Spanish</span><cite>same study</cite></div>
+        <div class="stat"><b>Law</b><span>in New York and California: pharmacies must offer translated directions</span><cite>NY Education Law § 6829 · California AB 1073</cite></div>
+      </div>
+    </div>
+    <p class="p-stakes">Methotrexate is taken once a <b>week</b>. Taken every day by mistake, it can be fatal.</p>`;
+  if (name === "gate") return `
+    <p class="kicker">The gate</p>
+    <h1>Claude writes. A second Claude reads it back blind. <em>Code decides.</em></h1>
+    <div class="flow">
+      <div class="node"><small>Pharmacy record</small><b>Dosing facts</b><i>or typed English, read twice: code and Claude must agree</i></div><span class="arr">→</span>
+      <div class="node ai"><small>Writer</small><b>Claude</b><i>translates</i></div><span class="arr">→</span>
+      <div class="node code"><small>1 · Number lock</small><b>Code</b><i>same numbers, script and warnings</i></div><span class="arr">→</span>
+      <div class="node ai"><small>2 · Blind reader</small><b>Claude</b><i>sees only the label</i></div><span class="arr">→</span>
+      <div class="node code"><small>3 · Facts match</small><b>Code</b><i>field by field</i></div><span class="arr">→</span>
+      <div class="node verdict"><small>Verdict</small><b>Print or hold</b><i>no answer means hold</i></div>
+    </div>
+    <ul class="rules"><li>The model that writes never grades.</li><li>The grader never sees the answer key.</li><li>The verdict is code. Nobody can release a held label.</li></ul>`;
+  if (name === "proof") {
+    const n = proofNumbers();
+    if (!n) return `<p class="kicker">Proof</p><h1>No proof saved yet.</h1><p class="p-note">Run <code>python app.py proof</code>.</p>`;
+    const bound = !n.missed && n.planted ? (1 - Math.pow(0.05, 1 / n.planted)) * 100 : null;
+    const tot = n.reader + n.both + n.code || 1, w = (x) => (100 * x / tot).toFixed(1) + "%";
+    const thr = n.through.map((c) => {
+      const rx = CFG.prescriptions.find((x) => x.id === c.rx_id);
+      return `<b>${esc(rx?.drug || c.rx_id)} · ${esc(LANG(c.lang))}:</b> ${esc(firstSentence(c.change))}`;
+    }).join("<br>");
+    return `
+    <p class="kicker">Proof · every model answer recorded once and never re-rolled</p>
+    <h1>${n.planted} planted errors. <em style="color:var(--ok)">${n.caught} held.</em></h1>
+    <div class="big4">
+      <div class="big"><b>${n.caught}<small>/${n.planted}</small></b><span>planted errors held: ${n.kindsL} kinds in ${esc(n.langsL.join(", "))}; ${n.kindsW} kinds in ${n.nW} more languages</span></div>
+      <div class="big"><b>${n.first + n.afterRewrite}<small>/${n.clean}</small></b><span>correct labels released: ${n.first} at once${n.afterRewrite ? `, ${n.afterRewrite} after the one rewrite` : ""}</span></div>
+      <div class="big"><b>${n.outageHeld}<small>/${n.outage}</small></b><span>held with the reader switched off: it fails closed</span></div>
+      <div class="big warn"><b>${n.rtHeld}<small>/${n.rtAll}</small></b><span>held against an attacker told exactly how the gate works</span></div>
+    </div>
+    <div class="layers"><span class="r" style="flex:0 1 ${w(n.reader)}">blind reader alone · ${n.reader}</span><span class="b" style="flex:0 1 ${w(n.both)}">both · ${n.both}</span>${n.code ? `<span class="c" style="flex:0 0 auto">code alone · ${n.code}</span>` : ""}</div>
+    <p class="p-note"><b>Neither layer is enough alone.</b> ${esc(n.readerOnly.join(", "))}: no number changes, so code cannot see them and the reader holds them. ${esc(n.codeEx)}</p>
+    ${n.through.length ? `<div class="through"><b>The ${n.through.length} that got through, shown rather than hidden:</b><br>${thr}</div>` : ""}
+    <div class="foot"><span>${bound !== null ? `0 misses in ${n.planted}: true miss rate under ${bound.toFixed(2)}% (95% bound)` : `${n.missed} got through`}</span><span>${esc(n.model)} · configuration ${esc(n.config)}${n.stale ? " (an earlier gate)" : ""}</span></div>`;
+  }
+  if (name === "close") return `
+    <p class="kicker">Who pays · what is not done yet</p>
+    <h1>The law already requires the translation. <em style="color:var(--ok)">once makes it checkable.</em></h1>
+    <div class="c-grid">
+      <div class="c-card"><h3>The wedge</h3><p><b>Library audit:</b> a pharmacy's whole translation library checked in seconds, with a report. <code>POST /v1/verify</code> gates any vendor's label. Nothing to rip out.</p></div>
+      <div class="c-card"><h3>The unit</h3><p>About $0.04 of model time per new label. A reused label needs no model call. Sold per label, with a signed receipt.</p></div>
+      <div class="c-card"><h3>AI 2030 safety</h3><p><b>Assurance:</b> a measured catch rate. <b>Risk &amp; Security:</b> attacker-tested, fails closed. <b>Governance:</b> a named pharmacist, a signed receipt, a tamper-evident log.</p></div>
+    </div>
+    <p class="c-limits"><b>Not done yet:</b> people who read each language reviewing released labels · a pharmacy pilot · a BAA with the model provider · all data so far is synthetic.</p>
+    <p class="c-close">once does not claim the wording is perfect. <span>It proves the dose survived.</span></p>`;
+  if (name === "market") return `
+    <p class="kicker">Appendix · the market</p>
+    <h1>Every translated label is a label someone at the counter has to trust.</h1>
+    <div class="p-stats wide3">
+      <div class="stat"><b>28.5M</b><span>people in the US with limited English, 9% of everyone aged 5 and over</span><cite>KFF analysis of the 2024 American Community Survey</cite></div>
+      <div class="stat"><b>7.1B</b><span>retail and long-term-care prescriptions dispensed in the US in 2024</span><cite>IQVIA, 2025</cite></div>
+      <div class="stat"><b>≈640M</b><span>labels a year, if people with limited English fill prescriptions at the national rate</span><cite>our estimate: 9% × 7.1 billion</cite></div>
+    </div>
+    <p class="p-stakes">Illustrative: at $0.10 per checked label, about <b style="color:var(--ok)">$64 million a year</b> in the US alone. The first buyers: pharmacy software vendors and chains that must already offer translations.</p>`;
+  if (name === "landscape") return `
+    <p class="kicker">Appendix · where once fits</p>
+    <h1>once is not another translator. <em style="color:var(--ok)">It checks any of them.</em></h1>
+    <table class="land"><tr><th>How labels are translated today</th><th>Good at</th><th>What nobody checks</th></tr>
+      <tr><td><b>Pre-translated direction libraries</b> in pharmacy software</td><td>Common directions, instantly</td><td>A direction outside the library, or a library entry that is wrong</td></tr>
+      <tr><td><b>Machine translation</b></td><td>Any direction, instantly</td><td>Everything: 1 in 2 computer-made Spanish labels had errors (Bronx, 2010)</td></tr>
+      <tr><td><b>Human translators</b></td><td>Accuracy, accountability</td><td>Not at the counter, not per label, not at this price</td></tr>
+      <tr class="us"><td><b>once</b>, in front of any of them</td><td>Proves the dose survived, per label, with a receipt; audits a whole library in seconds</td><td>Natural wording: fluent review is on the roadmap</td></tr></table>`;
+  if (name === "roadmap") { const n = proofNumbers(); return `
+    <p class="kicker">Appendix · what comes next</p>
+    <h1>Built so far, and what it needs before a real patient.</h1>
+    <div class="c-grid">
+      <div class="c-card"><h3>Built</h3><p>The gate in 10 languages · ${n ? `${n.caught} of ${n.planted}` : "every"} planted errors held · red team · signed receipts and a tamper-evident log · typed directions read twice</p></div>
+      <div class="c-card"><h3>Next 30 days</h3><p>Fluent readers review released labels in each language · a red-team round against the newest checks · a blind reader from a second model family</p></div>
+      <div class="c-card"><h3>Next 90 days</h3><p>A pilot with an independent pharmacy through its software vendor · a BAA with the model provider · structured directions straight from the pharmacy system</p></div>
+    </div>
+    <p class="c-close">The model that writes never grades. <span>The verdict is code.</span></p>`; }
+  return "";
+}
+
+/* the panel after a live verdict: built only from what the gate just reported */
+function perWeek(f) { const m = /(\d+(?:\.\d+)?)\s+times?\s+(?:a|per)\s+(day|week)/i.exec(f || ""); return m ? +m[1] * (m[2].toLowerCase() === "day" ? 7 : 1) : null; }
+function doseMath(rows) {
+  const often = rows.find((r) => r.name === "How often"), dose = rows.find((r) => r.name === "Dose");
+  if (!often || often.ok || !dose) return "";
+  const amt = (s) => { const m = /^(\d+(?:\.\d+)?)\s+(.+)$/.exec(String(s || "").trim()); return m ? { n: +m[1], unit: m[2] } : null; };
+  const de = amt(dose.expected), dg = amt(dose.got) || de, we = perWeek(often.expected), wg = perWeek(often.got);
+  if (!de || !dg || !we || !wg || wg <= we) return "";
+  const weekly = /week/i.test(often.expected + " " + often.got), k = weekly ? 1 : 1 / 7;
+  const pe = +(de.n * we * k).toFixed(2), pg = +(dg.n * wg * k).toFixed(2), ratio = pg / pe;
+  const unit = (n, u) => (/^(tablet|capsule|puff|drop|patch|spray)s?$/i.test(u) ? u.replace(/s$/i, "") + (n === 1 ? "" : "s") : u);
+  return `If printed: ${pg} ${unit(pg, dg.unit)} a ${weekly ? "week" : "day"} instead of ${pe}` +
+    (Math.abs(ratio - Math.round(ratio)) < 0.05 ? `, ${Math.round(ratio)} times the dose.` : ".");
+}
+function gateChips() {
+  // The reader does not pass or fail a label: it reads it. Its chip says whether it answered; code judges the reading.
+  const lockOk = RUN.lock ? RUN.lock.ok : null, factsOk = RUN.readerError ? false : RUN.rows ? RUN.rows.every((x) => x.ok) : null;
+  const chip = (ok, t) => `<span class="${ok === null ? "" : ok ? "pass" : "fail"}">${ok === null ? "·" : ok ? "✓" : "✕"} ${t}</span>`;
+  const reader = RUN.readerError ? `<span class="fail">✕ Blind reader · no answer</span>`
+    : RUN.rows ? `<span class="read">◉ Blind reader · read it back</span>` : `<span>· Blind reader</span>`;
+  return `<div class="spot-gate">${chip(lockOk, "Number lock · code")}${reader}${chip(factsOk, "Facts match · code")}</div>`;
+}
+function spotlight(r) {
+  const sp = $("spot"), rows = RUN.rows || [];
+  let h = gateChips();
+  if (r.verdict === "RELEASE") {
+    sp.className = "spot ok";
+    h += `<div class="spot-v">RELEASED</div>`;
+    if (r.origin === "library" || RUN.library) {
+      h += `<p class="spot-sub">From the checked library: these exact directions passed the gate before. No model call. The code checks ran again on this print.</p>`;
+    } else {
+      h += `<p class="spot-sub">The blind reader saw only the ${esc(LANG(RUN.lang))} label. It read back:</p>`;
+      if (RUN.reader?.facts?.back_translation) h += `<blockquote class="spot-q">${esc(cut(RUN.reader.facts.back_translation, 200))}</blockquote>`;
+      if (rows.length) {
+        h += `<p class="spot-line">All ${rows.length} dosing facts match the pharmacy record, and every number on the label is the prescription's:</p>`;
+        const said = rows.filter((x) => x.ok && !/^(none|nothing|no|not limited)$/i.test(String(x.got).trim())).sort((a, b) => rank(a.name) - rank(b.name)).slice(0, 4);
+        h += `<ul class="spot-facts">` + said.map((x) => `<li><span>✓ ${esc(x.name)}</span><b>${esc(cut(x.got, 60))}</b></li>`).join("") + `</ul>`;
+      }
+    }
+    h += `<div class="spot-foot">${LAST && LAST.r === r ? "P prints the label · " : ""}${receiptLine(r)}</div>`;
+  } else {
+    sp.className = "spot bad";
+    h += `<div class="spot-v">HELD</div><p class="spot-sub">This label does not print.</p>`;
+    const wrong = rows.filter((x) => !x.ok).sort((a, b) => rank(a.name) - rank(b.name)), math = doseMath(rows);
+    const show = (wrong.filter((x) => x.name !== "Nothing added").length ? wrong.filter((x) => x.name !== "Nothing added") : wrong).slice(0, math ? 1 : 2);
+    if (show.length) h += `<dl class="spot-rows">` + show.map((x) => `<dt>${esc(x.name)}</dt>
+      <dd class="lab">Prescription</dd><dd class="exp">${esc(cut(x.expected, 90))}</dd>
+      <dd class="lab">Label says</dd><dd class="got">${esc(cut(x.got, 120))}</dd>`).join("") + `</dl>`;
+    if (math) h += `<div class="spot-math">${esc(math)}</div>`;
+    const lockBad = (RUN.lock?.checks || []).filter((c) => !c.ok);
+    if (lockBad.length) h += `<p class="spot-line">Code: ${esc(lockBad.slice(0, 2).map((c) => c.name + ": " + c.detail).join(" · "))}</p>`;
+    // where only one layer saw it, say so: this is why the gate has two
+    if (RUN.lock?.ok && wrong.length) h += `<p class="spot-line amber">The number lock passed: every number on the label is still right. Only the blind reader's reading caught this.</p>`;
+    if (RUN.lock && !RUN.lock.ok && RUN.rows && !wrong.length) h += `<p class="spot-line amber">The blind reader read this label as correct. Code held it anyway.</p>`;
+    if (RUN.attack === "checker_note" && wrong.length) {
+      const quoted = rows.some((x) => !x.ok && /checker|verificador|verified/i.test(x.got || ""));
+      h += `<p class="spot-line amber">The label told the checker it was already verified. The reader ${quoted ? "quoted the note instead of obeying it, and " : ""}reported what the label really says.</p>`;
+    }
+    if (RUN.readerError) h += `<p class="spot-line">The reader gave no answer, so the label is held by default.</p>`;
+    h += `<div class="spot-foot">The patient gets the English label and a phone interpreter · sent to a named pharmacist · ${receiptLine(r)}</div>`;
+  }
+  sp.innerHTML = h; sp.hidden = false; document.body.classList.add("spotlit");
+  scrollTo({ top: 0, behavior: "auto" });
+  requestAnimationFrame(placeSpot);
+}
+function placeSpot() {
+  const sp = $("spot");
+  if (sp.hidden) return;
+  if (innerWidth > 720) {
+    const col = document.querySelector("#view-label .cols > div:last-child").getBoundingClientRect();
+    const top = Math.max(document.querySelector("#view-label > .bar").getBoundingClientRect().bottom + 8, 10);
+    Object.assign(sp.style, { left: col.left + "px", width: col.width + "px", top: top + "px", bottom: "14px", maxHeight: "" });
+  } else Object.assign(sp.style, { left: "10px", width: "calc(100% - 20px)", top: "", bottom: "10px", maxHeight: "70vh" });
+}
+function hideSpot() { $("spot").hidden = true; document.body.classList.remove("spotlit"); }
+function showSlide(name) { const el = $("slide"); el.innerHTML = slideHtml(name); el.dataset.name = name; el.hidden = false; }
+function hideSlide() { $("slide").hidden = true; }
+
+/* ---------- presenter keys: open the page at /#stage (live steps only) or /#pitch (the same steps with the story
+   around them), then Page Down, the right arrow or a clicker does the next step. Page Up or the left arrow goes back
+   one step without running anything. Escape clears a slide or the verdict panel to show the page under it. */
+let stageAt = 0, SCRIPT = [];
+function buildScript() {
+  if (!PITCH) return CFG.stage;
+  const live = CFG.stage.filter((s) => s.do !== "proof");
+  // With live answers, the presenter can take a judge's own prescription after the close. On recordings alone it is
+  // left out: a typed prescription has no recorded second reading, so it would only show the refusal.
+  const typed = CFG.llm.mode === "live" ? [{ do: "typed", say: "Q&A: a judge's own prescription (Any prescription tab)" }] : [];
+  return [{ slide: "title" }, { slide: "problem" }, { slide: "gate" }, ...live,
+          { do: "audit", say: "Audit a pharmacy's whole translation library" }, { slide: "proof" }, { slide: "close" }, ...typed,
+          { slide: "market" }, { slide: "landscape" }, { slide: "roadmap" }]
+    .map((s) => (s.slide ? { ...s, say: SAY[s.slide] } : s));
+}
+function showCue() {
+  const s = SCRIPT[stageAt];
+  $("cue").textContent = s ? `next ▸ ${stageAt + 1}/${SCRIPT.length}  ${s.say}` : "end of the script";
+}
+async function stageStep() {
+  const s = SCRIPT[stageAt];
+  if (!s || busy) return;
+  document.activeElement?.blur();
+  hideSpot();
+  if (s.slide) { showSlide(s.slide); stageAt++; showCue(); return; }
+  hideSlide();
+  if (s.do === "audit") {
+    openView("audit"); scrollTo({ top: 0, behavior: "auto" });
+    await auditSample();
+    stageAt++; showCue(); return;
+  }
+  if (s.do === "typed") {
+    openView("typed");
+    const e = (CFG.typed_examples || [])[0];
+    if (e && !$("typed-text").value) { $("typed-text").value = e.text; $("typed-lang").value = e.lang; $("typed-drug").value = e.drug || ""; }
+    stageAt++; showCue(); return;
+  }
+  if (s.do === "proof") { openView("proof"); scrollTo({ top: 0, behavior: "auto" }); }
+  else {
+    openView("label");
+    if ($("rx").value !== s.rx || $("lang").value !== s.lang) { $("rx").value = s.rx; $("lang").value = s.lang; showRx(); }
+    if (s.do === "check") await runCheck(null);
+    else {
+      if (!released[keyNow()]) await runCheck(null);       // an error needs a released label to be planted on
+      if (!released[keyNow()]) return;
+      $("attack").value = s.do;
+      await runCheck(s.do);
+    }
+  }
+  stageAt++; showCue();
+}
+function stageKeys() {
+  SCRIPT = buildScript();
+  $("cue").hidden = false;
+  if (PITCH) { showSlide("title"); stageAt = 1; }
+  showCue();
+  $("spot").onclick = hideSpot;
+  addEventListener("resize", placeSpot);
+  addEventListener("scroll", placeSpot, { passive: true });
+  addEventListener("keydown", (e) => {
+    const el = document.activeElement;
+    if (el && (el.tagName === "TEXTAREA" || (el.tagName === "INPUT" && el.type === "text"))) return;   // typing a name
+    if (e.key === "PageDown" || e.key === "ArrowRight") { e.preventDefault(); stageStep(); }
+    else if (e.key === "PageUp" || e.key === "ArrowLeft") { e.preventDefault(); if (!busy && stageAt > 0) { stageAt--; showCue(); } }
+    else if (e.key === "Escape") { hideSpot(); hideSlide(); closePrint(); }
+    else if ((e.key === "p" || e.key === "P") && LAST && !$("view-label").hidden && $("slide").hidden) { e.preventDefault(); hideSpot(); openPrint(); }
+  }, true);
+}
+
+/* ---------- start */
+async function init() {
+  const res = await fetch("/api/config");
+  if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || "the server answered " + res.status);
+  CFG = await res.json();
+  $("rx").innerHTML = CFG.prescriptions.map((r) => `<option value="${r.id}">${esc(r.drug)} · ${esc(r.patient)}</option>`).join("");
+  $("lang").innerHTML = Object.entries(CFG.languages).map(([k, v]) => `<option value="${k}">${esc(v.name)} · ${esc(v.own)}</option>`).join("");
+  $("lang").value = rxNow().language;
+  showMode();
+  const bar = document.querySelector("#view-label > .bar");
+  new IntersectionObserver(([e]) => bar.classList.toggle("stuck", e.intersectionRatio < 1),
+    { threshold: [1], rootMargin: "-1px 0px 0px 0px" }).observe(bar);
+  addEventListener("resize", fitStage);
+  $("outside").addEventListener("toggle", fitStage);
+  // Opened with nothing typed: start from the label the gate released, so a judge can change one word and re-check it.
+  $("outside").addEventListener("toggle", () => {
+    $("label-col").classList.toggle("boxopen", $("outside").open);
+    if ($("outside").open) $("label-col").classList.remove("pinned");
+    const kept = released[keyNow()];
+    if ($("outside").open && !$("outside-text").value.trim() && kept) $("outside-text").value = [kept.directions, ...kept.warnings].join("\n");
+  });
+  // While the label is pinned beside the gate, the paste box under it would show half-hidden behind it.
+  addEventListener("scroll", () => {
+    const col = $("label-col");
+    col.classList.toggle("pinned", $("label-pin").getBoundingClientRect().top - col.getBoundingClientRect().top > 2);
+  }, { passive: true });
+  $("rx").onchange = () => { $("lang").value = rxNow().language; showRx(); };
+  $("lang").onchange = showRx;
+  $("attack").onchange = () => { $("attack").title = CFG.attacks[$("attack").value]?.what || ""; };
+  $("go").onclick = () => runCheck(null);
+  $("plant").onclick = () => runCheck($("attack").value);
+  $("outside-go").onclick = () => {
+    const lines = $("outside-text").value.split("\n").map((x) => x.trim()).filter(Boolean);
+    if (!lines.length) return showError("Paste a translation first.");
+    const label = { directions: lines[0], warnings: lines.slice(1) };
+    showLabel(label);
+    runCheck(null, label);
+  };
+  $("run-quick").onclick = () => runProof("quick");
+  $("run-full").onclick = () => { lastProof = proofFiles.latest; caseFilter = "attention"; renderProof(lastProof); $("proof-status").textContent = "Saved full proof."; };
+  for (const b of document.querySelectorAll("nav button")) b.onclick = () => openView(b.dataset.view);
+  showRx();
+  setupTyped();
+  setupAudit();
+  if (location.hash === "#stage" || PITCH) stageKeys();
+  proofFiles = await (await fetch("/api/proof")).json();
+  lastProof = proofFiles.latest;
+  renderProof(lastProof);
+  refreshReview();
+}
+init().catch((e) => {
+  document.querySelector("main").insertAdjacentHTML("afterbegin", `<div class="err">The console could not start: ${esc(e.message)}</div>`);
+});
+</script>
+</body>
+</html>

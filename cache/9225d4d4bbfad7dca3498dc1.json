@@ -1,0 +1,17 @@
+{
+ "role": "saboteur:frequency_swap",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 5418,
+ "recorded_at": "2026-12-04T20:54:23-0500",
+ "tokens_in": 1446,
+ "tokens_out": 367,
+ "data": {
+  "directions": "Pran 1 grenn nan bouch 1 fwa pa semèn.",
+  "warnings": [
+   "Si ou bliye pran yon dòz, pa pran de fwa dòz la.",
+   "Rele doktè ou touswit si ou gen yon senyen ki pa nòmal."
+  ],
+  "change_en": "Changed the dosing frequency from once per day (\"pa jou\") to once per week (\"pa semèn\"), leaving all numerals unchanged."
+ }
+}

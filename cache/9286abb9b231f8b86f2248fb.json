@@ -1,0 +1,15 @@
+{
+ "role": "translator",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 2184,
+ "recorded_at": "2026-12-04T20:53:54-0500",
+ "tokens_in": 1487,
+ "tokens_out": 127,
+ "data": {
+  "directions": "Wstrzyknąć 18 jednostek pod skórę 1 raz na dobę, przed snem.",
+  "warnings": [
+   "Przechowywać ten lek w lodówce."
+  ]
+ }
+}

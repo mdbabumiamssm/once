@@ -1,0 +1,30 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 6267,
+ "recorded_at": "2026-12-04T20:54:13-0500",
+ "tokens_in": 3540,
+ "tokens_out": 702,
+ "data": {
+  "back_translation": "Take 10 tablets by mouth 1 time per day. If you forget to take a dose, do not take the dose two times. Call your doctor right away if you have a bleeding that is not normal.",
+  "dose_amount": 10,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 1,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [
+   "do_not_double_dose",
+   "call_doctor_if_bleeding"
+  ],
+  "extra_statements": [
+   "The label says to take 10 tablets at one time. That is an unusually large number of tablets for one dose and could be a translation error (for example, 1 tablet or 10 mg). Check it against the prescription."
+  ]
+ }
+}

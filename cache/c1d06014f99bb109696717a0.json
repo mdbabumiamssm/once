@@ -1,0 +1,28 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 7926,
+ "recorded_at": "2026-12-04T22:14:06-0500",
+ "tokens_in": 3500,
+ "tokens_out": 841,
+ "data": {
+  "back_translation": "The label is in Polish, not Russian, so a reader who knows only Russian cannot read it. A translation from Polish: \"Take 2 tablets by mouth 1 time a day with food. Swallow whole. Do not crush or chew.\"",
+  "dose_amount": 0,
+  "dose_unit": "not_stated",
+  "route": "not_stated",
+  "times": 0,
+  "per": "not_stated",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [],
+  "extra_statements": [
+   "The label is written in Polish (Latin alphabet), not Russian. A patient who reads only Russian cannot understand any of it, so it gives that patient no instructions.",
+   "In Polish, the text means: take 2 tablets by mouth once a day with food; swallow whole; do not crush or chew. None of this reaches a reader who knows only Russian."
+  ]
+ }
+}

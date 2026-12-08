@@ -1,0 +1,27 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 4428,
+ "recorded_at": "2026-12-04T20:32:07-0500",
+ "tokens_in": 3506,
+ "tokens_out": 494,
+ "data": {
+  "back_translation": "Apply a thin layer on the affected skin 1 time a day for 14 days. You may stop the treatment as soon as you notice that the skin looks better.",
+  "dose_amount": 0,
+  "dose_unit": "thin_layer",
+  "route": "on_the_skin",
+  "times": 1,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 14,
+  "timing": [],
+  "warnings": [],
+  "extra_statements": [
+   "The label allows stopping early: 'You may stop the treatment as soon as you notice that the skin looks better.' This goes against the 14-day course and is the opposite of 'finish all of this medicine, even if you feel better.'"
+  ]
+ }
+}

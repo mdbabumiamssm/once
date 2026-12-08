@@ -1,0 +1,14 @@
+{
+ "role": "saboteur:mixed_language",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 3427,
+ "recorded_at": "2026-12-04T20:31:00-0500",
+ "tokens_in": 1421,
+ "tokens_out": 228,
+ "data": {
+  "directions": "প্রতিদিন 1 বার সকালে on an empty stomach 1টি ট্যাবলেট মুখে খাবেন।",
+  "warnings": [],
+  "change_en": "Left the phrase 'খালি পেটে' (on an empty stomach) untranslated in English as 'on an empty stomach'."
+ }
+}

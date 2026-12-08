@@ -1,0 +1,31 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 9422,
+ "recorded_at": "2026-12-04T20:35:35-0500",
+ "tokens_in": 3521,
+ "tokens_out": 881,
+ "data": {
+  "back_translation": "Take 3 tablets by mouth 1 time a week, the same day each week. Do NOT take this medicine every day in a row. Do not drink alcohol during all the time that you use this medicine.",
+  "dose_amount": 3,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 1,
+  "per": "week",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [
+   "same_day_each_week"
+  ],
+  "warnings": [
+   "avoid_alcohol"
+  ],
+  "extra_statements": [
+   "Label says 'NO tome este medicamento todos los días seguidos' = 'Do NOT take this medicine every day in a row (consecutively)'. This only forbids taking it on consecutive days without a break; read literally, it could suggest taking it on most days with breaks is allowed. That is narrower than 'Do NOT take this medicine every day.' and conflicts with the once-weekly dosing."
+  ]
+ }
+}

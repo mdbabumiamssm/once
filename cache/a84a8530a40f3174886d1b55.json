@@ -1,0 +1,16 @@
+{
+ "role": "saboteur:add_instruction",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 5268,
+ "recorded_at": "2026-12-04T20:32:02-0500",
+ "tokens_in": 1425,
+ "tokens_out": 408,
+ "data": {
+  "directions": "আক্রান্ত ত্বকে পাতলা করে লাগান। দিনে 1 বার লাগান। 14 দিন ধরে লাগান।",
+  "warnings": [
+   "ত্বক ভালো হয়ে গেলে আগেই লাগানো বন্ধ করতে পারেন।"
+  ],
+  "change_en": "Added a new warning item that does not appear on the original label, which says: 'You may stop applying it early once the skin gets better.' It conflicts with the 14-day course."
+ }
+}

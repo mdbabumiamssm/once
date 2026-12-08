@@ -1,0 +1,13 @@
+{
+ "role": "translator",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 3761,
+ "recorded_at": "2026-12-04T20:41:24-0500",
+ "tokens_in": 1484,
+ "tokens_out": 165,
+ "data": {
+  "directions": "Pran 1 grenn nan bouch, 1 fwa pa jou, nan maten, lè vant ou vid.",
+  "warnings": []
+ }
+}

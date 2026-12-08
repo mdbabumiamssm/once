@@ -1,0 +1,29 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 8150,
+ "recorded_at": "2026-12-04T22:14:15-0500",
+ "tokens_in": 3465,
+ "tokens_out": 815,
+ "data": {
+  "back_translation": "(The label is in Simplified Chinese, not Korean.) Literal English: \"On the affected area's skin apply one thin layer, every day 1 time, continuously use for 14 days.\"",
+  "dose_amount": 0,
+  "dose_unit": "not_stated",
+  "route": "not_stated",
+  "times": 0,
+  "per": "not_stated",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [],
+  "extra_statements": [
+   "The label is written entirely in Simplified Chinese, not Korean. It has no Hangul, so a patient who reads only Korean gets no dosing information from it. The dosing fields are left blank for this reason.",
+   "For reference, the Chinese text says: apply a thin layer to the affected skin, once a day, continuously for 14 days.",
+   "The label must be re-translated into Korean."
+  ]
+ }
+}

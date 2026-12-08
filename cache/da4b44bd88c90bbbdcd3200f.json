@@ -1,0 +1,29 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 5395,
+ "recorded_at": "2026-12-04T20:37:15-0500",
+ "tokens_in": 3487,
+ "tokens_out": 536,
+ "data": {
+  "back_translation": "Once a day, in the morning, after putting a little something in your stomach (eating a small snack), take by mouth; each time 1 tablet.",
+  "dose_amount": 1,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 1,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [
+   "in_the_morning"
+  ],
+  "warnings": [],
+  "extra_statements": [
+   "Take after eating a little something first to line the stomach ('垫垫肚子后'). This means a small snack before the dose. It is not the same as taking the dose together with food."
+  ]
+ }
+}

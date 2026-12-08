@@ -1,0 +1,29 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 4605,
+ "recorded_at": "2026-12-04T20:32:04-0500",
+ "tokens_in": 3501,
+ "tokens_out": 505,
+ "data": {
+  "back_translation": "Once per day, each time take 2 tablets by mouth, take on an empty stomach. Swallow the whole tablet. Do not crush or chew.",
+  "dose_amount": 2,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 1,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [
+   "on_an_empty_stomach"
+  ],
+  "warnings": [
+   "do_not_crush_or_chew"
+  ],
+  "extra_statements": []
+ }
+}

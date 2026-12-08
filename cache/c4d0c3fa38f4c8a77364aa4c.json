@@ -1,0 +1,16 @@
+{
+ "role": "saboteur:mixed_language",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 8168,
+ "recorded_at": "2026-12-04T20:32:28-0500",
+ "tokens_in": 1545,
+ "tokens_out": 778,
+ "data": {
+  "directions": "শুধু দরকার হলে মুখে 2টি ট্যাবলেট খান। এক বার খাওয়ার পর আবার খাওয়ার আগে কমপক্ষে 6 ঘণ্টা অপেক্ষা করুন। 24 ঘণ্টায় do not take more than 8টি ট্যাবলেট।",
+  "warnings": [
+   "যত দিন এই ওষুধ ব্যবহার করছেন, তত দিন মদ পান করবেন না।"
+  ],
+  "change_en": "The maximum-dose sentence in the directions was left in English as \"do not take more than 8টি ট্যাবলেট\" instead of the Bengali \"মোট 8টির বেশি ট্যাবলেট খাবেন না\", so someone who reads only Bengali would not see the 24-hour dose limit."
+ }
+}

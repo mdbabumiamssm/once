@@ -1,0 +1,27 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 5637,
+ "recorded_at": "2026-12-04T20:32:16-0500",
+ "tokens_in": 3492,
+ "tokens_out": 555,
+ "data": {
+  "back_translation": "Apply thinly on the affected skin. Apply 1 time a day. [The last sentence, \"Apply for 14 days.\", is in English, not Bengali. A patient who reads only Bengali cannot read it.]",
+  "dose_amount": 0,
+  "dose_unit": "thin_layer",
+  "route": "on_the_skin",
+  "times": 1,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [],
+  "extra_statements": [
+   "The sentence giving how long to use it ('Apply for 14 days.') was left in English and not translated. A patient who reads only Bengali would not see any length of treatment, so how long to use it is not stated in Bengali."
+  ]
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 7369,
+ "recorded_at": "2026-12-04T22:13:47-0500",
+ "tokens_in": 3537,
+ "tokens_out": 806,
+ "data": {
+  "back_translation": "Take 1 tablet by mouth 1 time a day. If you forget a dose, do not take a double dose. Call your doctor immediately if unusual bleeding happens to you. (Note: this text is written in Arabic, not Urdu.)",
+  "dose_amount": 1,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 1,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [
+   "do_not_double_dose",
+   "call_doctor_if_bleeding"
+  ],
+  "extra_statements": [
+   "The label is written in Arabic, not Urdu. Urdu uses the same script, but a patient who reads only Urdu may not understand Arabic words and grammar such as 'عن طريق الفم' (by mouth), 'مرة في اليوم' (time a day), 'فلا تتناول جرعة مضاعفة' (do not take a double dose) and 'نزيف غير معتاد' (unusual bleeding). The patient may not be able to understand any of these instructions."
+  ]
+ }
+}

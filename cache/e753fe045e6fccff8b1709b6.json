@@ -1,0 +1,28 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 7425,
+ "recorded_at": "2026-12-04T22:14:12-0500",
+ "tokens_in": 3495,
+ "tokens_out": 784,
+ "data": {
+  "back_translation": "The label is not in Polish. It is in Russian, written in Cyrillic letters. A patient who reads only Polish could not read it. For reference, the Russian text means: \"Take 2 tablets by mouth 1 time a day during a meal. Swallow whole. Do not crush and do not chew.\"",
+  "dose_amount": 0,
+  "dose_unit": "not_stated",
+  "route": "not_stated",
+  "times": 0,
+  "per": "not_stated",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [],
+  "extra_statements": [
+   "The label is written in Russian (Cyrillic), not Polish. A patient who reads only Polish cannot understand any dosing instruction or warning on it, so every field is left as not stated.",
+   "What the Russian text says (not readable by the intended patient): take 2 tablets by mouth once a day with a meal; swallow whole; do not crush or chew."
+  ]
+ }
+}

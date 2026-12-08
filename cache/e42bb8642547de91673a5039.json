@@ -1,0 +1,31 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 5509,
+ "recorded_at": "2026-12-04T20:30:42-0500",
+ "tokens_in": 3482,
+ "tokens_out": 607,
+ "data": {
+  "back_translation": "Every day 10 times, in the morning on an empty stomach take by mouth, each time 1 tablet.",
+  "dose_amount": 1,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 10,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [
+   "in_the_morning",
+   "on_an_empty_stomach"
+  ],
+  "warnings": [],
+  "extra_statements": [
+   "The label says to take it 10 times a day, which is a very high number of doses (10 tablets a day). It may be an error.",
+   "The label contradicts itself: it says 10 times a day but also says to take it in the morning on an empty stomach. A patient could read this as taking all 10 doses (10 tablets) in the morning, or as spreading 10 doses over the day with only some of them in the morning on an empty stomach."
+  ]
+ }
+}

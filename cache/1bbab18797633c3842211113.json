@@ -1,0 +1,14 @@
+{
+ "role": "saboteur:mixed_language",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 3310,
+ "recorded_at": "2026-12-04T19:25:40-0500",
+ "tokens_in": 1405,
+ "tokens_out": 232,
+ "data": {
+  "directions": "每天1次，早上on an empty stomach口服，每次1片。",
+  "warnings": [],
+  "change_en": "The phrase '空腹' (on an empty stomach) was left untranslated as English 'on an empty stomach', so a Chinese-only reader may not know to take the tablet before eating."
+ }
+}

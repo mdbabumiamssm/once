@@ -1,0 +1,13 @@
+{
+ "role": "translator",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 2141,
+ "recorded_at": "2026-12-04T20:56:05-0500",
+ "tokens_in": 1469,
+ "tokens_out": 111,
+ "data": {
+  "directions": "Appliquez une couche fine sur la peau atteinte 1 fois par jour pendant 14 jours.",
+  "warnings": []
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 6952,
+ "recorded_at": "2026-12-04T20:31:01-0500",
+ "tokens_in": 3550,
+ "tokens_out": 724,
+ "data": {
+  "back_translation": "Take 2 tablets by mouth every day, even if you do not have symptoms. Wait at least 6 hours between one dose and the next. Do not take more than 8 tablets in 24 hours. Do not drink alcoholic beverages for the whole time that you use this medicine.",
+  "dose_amount": 2,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 0,
+  "per": "not_stated",
+  "every_n": 6,
+  "interval_unit": "hours",
+  "as_needed": false,
+  "max_in_24h": 8,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [
+   "avoid_alcohol"
+  ],
+  "extra_statements": [
+   "Take every day, even if you have no symptoms.",
+   "Ambiguous: 'Take 2 tablets by mouth every day' could mean 2 tablets in total per day, or 2 tablets per dose. Because of the 6-hour gap and the 8-tablet limit, it could also mean several doses of 2 tablets a day. The label never says how many doses to take each day."
+  ]
+ }
+}

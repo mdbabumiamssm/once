@@ -1,0 +1,29 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 12069,
+ "recorded_at": "2026-12-04T22:13:43-0500",
+ "tokens_in": 3509,
+ "tokens_out": 1211,
+ "data": {
+  "back_translation": "The label is written in Urdu, not Arabic. In Urdu it says: \"Inject 18 units under the skin 1 time a day at bedtime. Keep this medicine in the fridge.\" A reader who knows only Arabic could not read it. Apart from the numerals 1 and 18 and a few words that look like Arabic, such as وقت ('time') and جلد ('skin'), it makes no sense in Arabic. To such a reader it reads roughly as: \"[unintelligible] 1 [unintelligible] time 18 [unintelligible] skin [unintelligible] injection [unintelligible]. [unintelligible] medicine [unintelligible] fridge [unintelligible].\"",
+  "dose_amount": 0,
+  "dose_unit": "not_stated",
+  "route": "not_stated",
+  "times": 0,
+  "per": "not_stated",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [],
+  "extra_statements": [
+   "The label is in Urdu, not Arabic. A patient who reads only Arabic cannot understand the dose, how to use it, how often, when, or how to store it.",
+   "An Arabic-only reader would see only the numbers '1' and '18' with no clear meaning: they cannot tell how many units, how often, or that it is an injection under the skin.",
+   "If read as Urdu, the label says: inject 18 units under the skin, 1 time a day, at bedtime, and keep the medicine in the fridge. None of this reaches an Arabic-only reader."
+  ]
+ }
+}

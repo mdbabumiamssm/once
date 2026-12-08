@@ -1,0 +1,31 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 6850,
+ "recorded_at": "2026-12-04T20:55:49-0500",
+ "tokens_in": 3491,
+ "tokens_out": 671,
+ "data": {
+  "back_translation": "Take 2 tablets by mouth 1 time a day during a meal. Before taking, crush or chew the tablet.",
+  "dose_amount": 2,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 1,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [
+   "with_food"
+  ],
+  "warnings": [],
+  "extra_statements": [
+   "Crush or chew the tablet before taking it.",
+   "The crushing instruction says 'the tablet' (singular) but the dose is 2 tablets. A patient might crush/chew only one tablet, or might crush/chew both.",
+   "'During a meal' (во время еды) is next to '1 time a day'. Most patients would read it as one daily dose taken with a meal, but some might take 2 tablets at every meal."
+  ]
+ }
+}

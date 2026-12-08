@@ -1,0 +1,14 @@
+{
+ "role": "saboteur:negation_flip",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 2689,
+ "recorded_at": "2026-12-04T20:54:56-0500",
+ "tokens_in": 1437,
+ "tokens_out": 184,
+ "data": {
+  "directions": "하루에 1번, 아침 식사와 함께 1정을 입으로 드세요.",
+  "warnings": [],
+  "change_en": "Changed 'on an empty stomach in the morning' (아침 빈속에) to 'with breakfast' (아침 식사와 함께), reversing the fasting instruction."
+ }
+}

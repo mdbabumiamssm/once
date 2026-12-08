@@ -1,0 +1,29 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 6059,
+ "recorded_at": "2026-12-04T20:58:58-0500",
+ "tokens_in": 3489,
+ "tokens_out": 581,
+ "data": {
+  "back_translation": "Take 2 tablets 1 time a day without food by mouth. Swallow whole. Do not crush or chew.",
+  "dose_amount": 2,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 1,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [
+   "do_not_crush_or_chew"
+  ],
+  "extra_statements": [
+   "The label says to take it 'without food' (음식 없이). This only says not to take the dose together with food. It does not say 'on an empty stomach' and gives no time to wait before or after eating."
+  ]
+ }
+}

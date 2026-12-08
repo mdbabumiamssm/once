@@ -1,0 +1,29 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 5398,
+ "recorded_at": "2026-12-04T20:58:23-0500",
+ "tokens_in": 3534,
+ "tokens_out": 579,
+ "data": {
+  "back_translation": "Take 20 tablets by mouth only when needed. Wait at least 6 hours until the next dose. Do not take more than 8 tablets in 24 hours. Do not drink alcohol for the entire period you are using this medicine.",
+  "dose_amount": 20,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 0,
+  "per": "not_stated",
+  "every_n": 6,
+  "interval_unit": "hours",
+  "as_needed": true,
+  "max_in_24h": 8,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [
+   "avoid_alcohol"
+  ],
+  "extra_statements": [
+   "The label tells the patient to take 20 tablets per dose, but also says not to take more than 8 tablets in 24 hours. These two instructions contradict each other: a single dose is already more than the daily maximum. This may be a serious dosing error and needs to be checked."
+  ]
+ }
+}

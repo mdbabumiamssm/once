@@ -1,0 +1,27 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 4116,
+ "recorded_at": "2026-12-04T20:32:54-0500",
+ "tokens_in": 3536,
+ "tokens_out": 430,
+ "data": {
+  "back_translation": "Take 1 tablet by mouth only when needed. Do not take more than 3 times a day. For as long as you are using this medicine, do not drink alcohol.",
+  "dose_amount": 1,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 3,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": true,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [
+   "avoid_alcohol"
+  ],
+  "extra_statements": []
+ }
+}

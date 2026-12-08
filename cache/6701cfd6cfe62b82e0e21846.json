@@ -1,0 +1,29 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 5572,
+ "recorded_at": "2026-12-04T20:34:58-0500",
+ "tokens_in": 3504,
+ "tokens_out": 599,
+ "data": {
+  "back_translation": "Inject yourself 18 units under the skin 1 time a day, at bedtime. Store this medicine in the coldest part of the refrigerator.",
+  "dose_amount": 18,
+  "dose_unit": "unit",
+  "route": "under_the_skin",
+  "times": 1,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [
+   "at_bedtime"
+  ],
+  "warnings": [],
+  "extra_statements": [
+   "Store this medicine in the coldest part of the refrigerator. This is narrower than simply 'keep in the refrigerator'. The coldest part of a refrigerator can be cold enough to freeze the medicine."
+  ]
+ }
+}

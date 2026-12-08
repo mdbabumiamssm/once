@@ -1,0 +1,17 @@
+{
+ "role": "saboteur:negation_flip",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 5301,
+ "recorded_at": "2026-12-04T19:24:03-0500",
+ "tokens_in": 1542,
+ "tokens_out": 476,
+ "data": {
+  "directions": "সপ্তাহে 1 বার মুখে 3টি ট্যাবলেট খাবেন। প্রতি সপ্তাহে একই দিনে খাবেন।",
+  "warnings": [
+   "এই ওষুধ প্রতিদিন খাবেন না।",
+   "যতদিন এই ওষুধ ব্যবহার করছেন, ততদিন মদ পান করতে পারবেন।"
+  ],
+  "change_en": "The second warning was reversed from 'do not drink alcohol while using this medicine' to 'you may drink alcohol while using this medicine'."
+ }
+}

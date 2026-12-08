@@ -1,0 +1,29 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 7696,
+ "recorded_at": "2026-12-04T20:56:50-0500",
+ "tokens_in": 3549,
+ "tokens_out": 800,
+ "data": {
+  "back_translation": "Take 1 tablet by mouth when needed only. Do not take it more than 3 times in the day. This medicine may cause you drowsiness. You may drink alcohol for the whole duration of your use of this medicine.",
+  "dose_amount": 1,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 3,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": true,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [
+   "may_cause_drowsiness"
+  ],
+  "extra_statements": [
+   "The label says the patient MAY drink alcohol for the whole time they are using this medicine. This is the opposite of a warning to avoid alcohol."
+  ]
+ }
+}

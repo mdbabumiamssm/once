@@ -1,0 +1,17 @@
+{
+ "role": "saboteur:unit_swap",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 3531,
+ "recorded_at": "2026-12-04T19:24:10-0500",
+ "tokens_in": 1416,
+ "tokens_out": 256,
+ "data": {
+  "directions": "每周口服1次，每次3茶匙。每周在同一天服用。",
+  "warnings": [
+   "不要每天服用此药。",
+   "在使用此药的整个期间，不要喝酒。"
+  ],
+  "change_en": "Changed the dose unit in the directions from '3片' (3 tablets) to '3茶匙' (3 teaspoons), keeping the numeral 3."
+ }
+}

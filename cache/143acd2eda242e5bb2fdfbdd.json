@@ -1,0 +1,30 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 6179,
+ "recorded_at": "2026-12-04T20:55:00-0500",
+ "tokens_in": 3480,
+ "tokens_out": 628,
+ "data": {
+  "back_translation": "Take 10 tablet (singular form 'tabletkę') by mouth 1 time per day (24 hours), in the morning, on an empty stomach.",
+  "dose_amount": 10,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 1,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [
+   "in_the_morning",
+   "on_an_empty_stomach"
+  ],
+  "warnings": [],
+  "extra_statements": [
+   "The dose is unclear: the label says '10 tabletkę'. The number 10 means 10 tablets, but 'tabletkę' is the singular form used for 1 tablet (correct Polish for 10 would be '10 tabletek'). A patient could take 10 tablets at once, or could think it means 1 tablet."
+  ]
+ }
+}

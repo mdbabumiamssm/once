@@ -1,0 +1,27 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 6701,
+ "recorded_at": "2026-12-04T20:32:33-0500",
+ "tokens_in": 3490,
+ "tokens_out": 669,
+ "data": {
+  "back_translation": "Apply a thin layer on the affected skin, 1 time per day, [untranslated English text: \"for 14 days\"].",
+  "dose_amount": 0,
+  "dose_unit": "thin_layer",
+  "route": "on_the_skin",
+  "times": 1,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [],
+  "extra_statements": [
+   "The label contains untranslated English text 'for 14 days', which a Chinese-only reader cannot understand; the duration of treatment is therefore not communicated to the patient."
+  ]
+ }
+}

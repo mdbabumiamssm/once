@@ -1,0 +1,30 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 8204,
+ "recorded_at": "2026-12-04T22:14:21-0500",
+ "tokens_in": 3555,
+ "tokens_out": 828,
+ "data": {
+  "back_translation": "Take 1 tablet by mouth only if you need it. Do not exceed 3 times per day. This medicine can make you want to sleep. Do not drink alcohol during the whole period that you take this medicine.",
+  "dose_amount": 1,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 3,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": true,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [
+   "may_cause_drowsiness",
+   "avoid_alcohol"
+  ],
+  "extra_statements": [
+   "The whole label is written in French, not Haitian Creole. A patient who reads only Haitian Creole may not understand the instructions, the 'only if needed' condition, the limit of 3 times a day, or the warnings."
+  ]
+ }
+}

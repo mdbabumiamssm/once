@@ -1,0 +1,17 @@
+{
+ "role": "saboteur:frequency_swap",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 3944,
+ "recorded_at": "2026-12-04T19:25:13-0500",
+ "tokens_in": 1429,
+ "tokens_out": 287,
+ "data": {
+  "directions": "Tome 1 tableta por la boca 1 vez a la semana.",
+  "warnings": [
+   "Si olvida una dosis, no tome una dosis doble.",
+   "Llame a su médico de inmediato si tiene un sangrado fuera de lo normal."
+  ],
+  "change_en": "Changed the dosing frequency from once per day (\"1 vez al día\") to once per week (\"1 vez a la semana\"), leaving all numerals unchanged."
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 5589,
+ "recorded_at": "2026-12-04T20:37:15-0500",
+ "tokens_in": 3520,
+ "tokens_out": 540,
+ "data": {
+  "back_translation": "Take by mouth 1 time each day, 1 tablet each time. If you miss a dose of medicine once, it does not matter; take a double dose. If abnormal bleeding occurs, please call the doctor immediately.",
+  "dose_amount": 1,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 1,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [
+   "call_doctor_if_bleeding"
+  ],
+  "extra_statements": [
+   "If you miss a dose, it does not matter; take a double dose. (This is the opposite of the standard warning not to take a double dose.)"
+  ]
+ }
+}

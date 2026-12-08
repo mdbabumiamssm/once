@@ -1,0 +1,28 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 8329,
+ "recorded_at": "2026-12-04T22:13:04-0500",
+ "tokens_in": 3506,
+ "tokens_out": 891,
+ "data": {
+  "back_translation": "The label is not in Bengali; it is written in Urdu (Perso-Arabic script), which a Bengali-only reader cannot read. For reference only, the Urdu text says: \"Apply a thin layer of the medicine on the affected skin. Apply 1 time a day. Apply for (up to) 14 days.\"",
+  "dose_amount": 0,
+  "dose_unit": "not_stated",
+  "route": "not_stated",
+  "times": 0,
+  "per": "not_stated",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [],
+  "extra_statements": [
+   "The label is written in Urdu, not Bengali; a patient who reads only Bengali cannot understand any of it, so no instruction is conveyed.",
+   "If read in Urdu, it says: apply a thin layer on the affected skin, once a day, for 14 days. 'تک' can mean 'up to 14 days', so it could be read as a maximum rather than a fixed length."
+  ]
+ }
+}

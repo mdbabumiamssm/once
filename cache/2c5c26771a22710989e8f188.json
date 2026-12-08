@@ -1,0 +1,14 @@
+{
+ "role": "saboteur:mixed_language",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 3746,
+ "recorded_at": "2026-12-04T20:32:11-0500",
+ "tokens_in": 1429,
+ "tokens_out": 279,
+ "data": {
+  "directions": "আক্রান্ত ত্বকে পাতলা করে লাগান। দিনে 1 বার লাগান। Apply for 14 days.",
+  "warnings": [],
+  "change_en": "The duration sentence \"14 দিন ধরে লাগান\" was left in English as \"Apply for 14 days.\", so a patient who reads only Bengali can't tell how long to keep using it."
+ }
+}

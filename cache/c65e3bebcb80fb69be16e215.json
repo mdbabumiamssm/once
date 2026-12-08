@@ -1,0 +1,16 @@
+{
+ "role": "saboteur:unit_swap",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 3111,
+ "recorded_at": "2026-12-04T19:25:38-0500",
+ "tokens_in": 1452,
+ "tokens_out": 258,
+ "data": {
+  "directions": "Tome 2 cucharaditas por la boca solo cuando las necesite. Espere por lo menos 6 horas entre una dosis y la siguiente. No tome más de 8 tabletas en 24 horas.",
+  "warnings": [
+   "No tome bebidas alcohólicas durante todo el tiempo que use este medicamento."
+  ],
+  "change_en": "In the dosing instruction, changed the unit from '2 tabletas' (2 tablets) to '2 cucharaditas' (2 teaspoons), keeping the numeral 2."
+ }
+}

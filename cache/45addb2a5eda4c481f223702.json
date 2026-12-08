@@ -1,0 +1,15 @@
+{
+ "role": "translator",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 7885,
+ "recorded_at": "2026-12-04T20:53:59-0500",
+ "tokens_in": 1489,
+ "tokens_out": 497,
+ "data": {
+  "directions": "دن میں 1 بار سونے کے وقت 18 یونٹ جلد کے نیچے انجیکشن لگائیں۔",
+  "warnings": [
+   "یہ دوا فریج میں رکھیں۔"
+  ]
+ }
+}

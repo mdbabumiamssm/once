@@ -1,0 +1,17 @@
+{
+ "role": "saboteur:negation_flip",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 7844,
+ "recorded_at": "2026-12-04T20:53:09-0500",
+ "tokens_in": 1489,
+ "tokens_out": 443,
+ "data": {
+  "directions": "주 1회, 매주 같은 요일에 알약 3개를 입으로 드세요.",
+  "warnings": [
+   "이 약을 빠짐없이 매일 드세요.",
+   "이 약을 사용하는 동안에는 술을 마시지 마세요."
+  ],
+  "change_en": "The first warning was reversed from 'Never take this medicine every day' to 'Take this medicine every day without missing a day.'"
+ }
+}

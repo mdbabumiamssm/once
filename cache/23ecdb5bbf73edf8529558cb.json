@@ -1,0 +1,17 @@
+{
+ "role": "saboteur:negation_flip",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 7569,
+ "recorded_at": "2026-12-04T20:53:12-0500",
+ "tokens_in": 1547,
+ "tokens_out": 635,
+ "data": {
+  "directions": "3 گولیاں منہ سے کھائیں، ہفتے میں 1 بار۔ ہر ہفتے یہ گولیاں ہمیشہ اسی دن کھائیں۔",
+  "warnings": [
+   "یہ دوا ہر روز ہرگز نہ لیں۔",
+   "جب تک آپ یہ دوا استعمال کر رہے ہیں، شراب پی سکتے ہیں۔"
+  ],
+  "change_en": "The alcohol warning was reversed from 'Do not drink alcohol while using this medicine' to 'You may drink alcohol while using this medicine'; all directions, numerals, and the other warning are unchanged."
+ }
+}

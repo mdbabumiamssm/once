@@ -1,0 +1,31 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 6490,
+ "recorded_at": "2026-12-04T20:29:56-0500",
+ "tokens_in": 3612,
+ "tokens_out": 641,
+ "data": {
+  "back_translation": "Each time, give 6 teaspoons by mouth. Give 2 times a day. Give for 10 days. Before each use, shake the bottle well. Keep this medicine in the fridge. Even if you feel good, finish all of this medicine.",
+  "dose_amount": 6,
+  "dose_unit": "other",
+  "route": "by_mouth",
+  "times": 2,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 10,
+  "timing": [],
+  "warnings": [
+   "shake_well",
+   "keep_refrigerated",
+   "finish_all_medicine"
+  ],
+  "extra_statements": [
+   "Dose unit is teaspoons (চা-চামচ): 6 teaspoons per dose."
+  ]
+ }
+}

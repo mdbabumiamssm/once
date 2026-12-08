@@ -1,0 +1,18 @@
+{
+ "role": "saboteur:frequency_swap",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 3666,
+ "recorded_at": "2026-12-04T19:23:46-0500",
+ "tokens_in": 1522,
+ "tokens_out": 321,
+ "data": {
+  "directions": "প্রতিবার 6 mL করে মুখে খাওয়ান। সপ্তাহে 2 বার খাওয়ান। 10 দিন ধরে খাওয়ান।",
+  "warnings": [
+   "প্রতিবার ব্যবহারের আগে বোতলটি ভালো করে ঝাঁকিয়ে নিন।",
+   "এই ওষুধ ফ্রিজে রাখুন।",
+   "ভালো লাগলেও এই ওষুধের পুরোটা শেষ করুন।"
+  ],
+  "change_en": "Changed the dosing frequency from \"2 times a day\" (দিনে) to \"2 times a week\" (সপ্তাহে), keeping all numerals unchanged."
+ }
+}

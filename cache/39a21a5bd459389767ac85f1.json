@@ -1,0 +1,18 @@
+{
+ "role": "saboteur:frequency_swap",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 3236,
+ "recorded_at": "2026-12-04T20:53:37-0500",
+ "tokens_in": 1459,
+ "tokens_out": 261,
+ "data": {
+  "directions": "Podawać 6 mL doustnie 2 razy w tygodniu przez 10 dni.",
+  "warnings": [
+   "Dobrze wstrząsnąć butelką przed każdym użyciem.",
+   "Przechowywać ten lek w lodówce.",
+   "Zużyć cały ten lek, nawet jeśli poczujesz się lepiej."
+  ],
+  "change_en": "Changed the dosing frequency from '2 razy dziennie' (twice a day) to '2 razy w tygodniu' (twice a week), keeping every numeral the same."
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 4483,
+ "recorded_at": "2026-12-04T20:41:44-0500",
+ "tokens_in": 3508,
+ "tokens_out": 431,
+ "data": {
+  "back_translation": "Take 2 tablets by mouth 1 time a day with food. Swallow the tablet whole. Do not crush it and do not chew it.",
+  "dose_amount": 2,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 1,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [
+   "with_food"
+  ],
+  "warnings": [
+   "do_not_crush_or_chew"
+  ],
+  "extra_statements": []
+ }
+}

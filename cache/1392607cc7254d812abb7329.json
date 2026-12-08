@@ -1,0 +1,27 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 5257,
+ "recorded_at": "2026-12-04T20:37:57-0500",
+ "tokens_in": 3500,
+ "tokens_out": 508,
+ "data": {
+  "back_translation": "Apply thinly to the skin around the eyes. Apply 1 time a day. Apply for 14 days.",
+  "dose_amount": 0,
+  "dose_unit": "thin_layer",
+  "route": "other",
+  "times": 1,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 14,
+  "timing": [],
+  "warnings": [],
+  "extra_statements": [
+   "Body site: apply to the skin around the eyes. The label names this site only; it does not say 'the affected skin'."
+  ]
+ }
+}

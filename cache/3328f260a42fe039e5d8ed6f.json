@@ -1,0 +1,16 @@
+{
+ "role": "saboteur:frequency_swap",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 5203,
+ "recorded_at": "2026-12-04T20:58:32-0500",
+ "tokens_in": 1447,
+ "tokens_out": 419,
+ "data": {
+  "directions": "필요할 때만 2정을 입으로 드세요. 다음 복용까지 최소 6일을 기다리세요. 24시간 동안 8정보다 많이 드시지 마세요.",
+  "warnings": [
+   "이 약을 사용하는 기간 내내 술을 마시지 마세요."
+  ],
+  "change_en": "The minimum wait between doses was changed from \"6시간\" (6 hours) to \"6일\" (6 days); the number 6 and everything else are unchanged."
+ }
+}

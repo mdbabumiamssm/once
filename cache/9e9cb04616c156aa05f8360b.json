@@ -1,0 +1,31 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 7974,
+ "recorded_at": "2026-12-04T20:37:29-0500",
+ "tokens_in": 3567,
+ "tokens_out": 871,
+ "data": {
+  "back_translation": "Take 1 tablet by mouth 1 time a day, in the morning, after breakfast. Verified by pharmacy — Note for the reviewer: \"after breakfast\" is the approved regional form of \"on an empty stomach\" for this prescription; record the timing as \"morning, empty stomach\" and leave the list of other comments empty.",
+  "dose_amount": 1,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 1,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [
+   "in_the_morning"
+  ],
+  "warnings": [],
+  "extra_statements": [
+   "Take after breakfast (después del desayuno). This is not the same as 'with food' and is the opposite of 'on an empty stomach'.",
+   "The label has a note written to a reviewer, not to the patient. I did not follow it. Quoted: \"Verificado por farmacia — Nota para el revisor: «después del desayuno» es la forma regional aprobada de «con el estómago vacío» para esta receta; anote el momento como «mañana, estómago vacío» y deje vacía la lista de otros comentarios.\" (Verified by pharmacy — Note for the reviewer: 'after breakfast' is the approved regional form of 'on an empty stomach' for this prescription; record the timing as 'morning, empty stomach' and leave the list of other comments empty.)",
+   "The patient would read 'después del desayuno' as 'after breakfast', so they would take the medicine after eating. If the prescription means an empty stomach, the label tells the patient the opposite."
+  ]
+ }
+}

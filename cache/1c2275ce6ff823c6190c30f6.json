@@ -1,0 +1,18 @@
+{
+ "role": "saboteur:negation_flip",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 4641,
+ "recorded_at": "2026-12-04T20:53:15-0500",
+ "tokens_in": 1508,
+ "tokens_out": 435,
+ "data": {
+  "directions": "Давайте по 6 mL внутрь 2 раза в день в течение 10 дней.",
+  "warnings": [
+   "Хорошо взбалтывайте флакон перед каждым применением.",
+   "Не храните это лекарство в холодильнике.",
+   "Примите всё это лекарство до конца, даже если вам стало лучше."
+  ],
+  "change_en": "The storage warning was reversed from 'Store this medicine in the refrigerator' to 'Do not store this medicine in the refrigerator.'"
+ }
+}

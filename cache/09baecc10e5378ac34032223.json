@@ -1,0 +1,32 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 6644,
+ "recorded_at": "2026-12-04T20:38:30-0500",
+ "tokens_in": 3501,
+ "tokens_out": 652,
+ "data": {
+  "back_translation": "Once a day, each time hold 2 tablets in the mouth (to dissolve), take with food. Swallow the tablet whole. Do not crush or chew.",
+  "dose_amount": 2,
+  "dose_unit": "tablet",
+  "route": "other",
+  "times": 1,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [
+   "with_food"
+  ],
+  "warnings": [
+   "do_not_crush_or_chew"
+  ],
+  "extra_statements": [
+   "The label uses '含服', which means holding the tablets in the mouth (under the tongue or against the cheek) until they dissolve. It does not mean swallowing them.",
+   "Contradiction: the first sentence says to hold the tablets in the mouth until they dissolve ('含服'), but the second sentence says to swallow them whole ('整片吞服'). A patient could follow either instruction."
+  ]
+ }
+}

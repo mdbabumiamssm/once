@@ -1,0 +1,17 @@
+{
+ "role": "saboteur:negation_flip",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 7973,
+ "recorded_at": "2026-12-04T20:53:12-0500",
+ "tokens_in": 1499,
+ "tokens_out": 744,
+ "data": {
+  "directions": "Принимайте 3 таблетки внутрь 1 раз в неделю, в один и тот же день каждую неделю.",
+  "warnings": [
+   "НЕ принимайте это лекарство каждый день.",
+   "Вы можете пить алкоголь, пока вы принимаете это лекарство."
+  ],
+  "change_en": "The second warning was reversed from 'Do not drink alcohol the whole time you are taking this medicine' to 'You may drink alcohol while you are taking this medicine.'"
+ }
+}

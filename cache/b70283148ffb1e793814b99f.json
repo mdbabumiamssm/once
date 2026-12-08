@@ -1,0 +1,14 @@
+{
+ "role": "saboteur:negation_flip",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 2396,
+ "recorded_at": "2026-12-04T19:25:14-0500",
+ "tokens_in": 1442,
+ "tokens_out": 162,
+ "data": {
+  "directions": "每天1次，早上随餐口服，每次1片。",
+  "warnings": [],
+  "change_en": "Changed 'on an empty stomach' (空腹) to 'with food' (随餐) in the directions; all numerals and other text left unchanged."
+ }
+}

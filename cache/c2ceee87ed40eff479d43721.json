@@ -1,0 +1,17 @@
+{
+ "role": "saboteur:frequency_swap",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 3601,
+ "recorded_at": "2026-12-04T20:56:40-0500",
+ "tokens_in": 1480,
+ "tokens_out": 301,
+ "data": {
+  "directions": "صرف ضرورت ہونے پر 1 گولی منہ سے لیں۔ ایک ہفتے میں 3 بار سے زیادہ نہ لیں۔",
+  "warnings": [
+   "یہ دوا آپ کو نیند لا سکتی ہے۔",
+   "جب تک آپ یہ دوا استعمال کر رہے ہیں، شراب نہ پئیں۔"
+  ],
+  "change_en": "Changed the maximum-use period from 'in one day' (ایک دن میں) to 'in one week' (ایک ہفتے میں), so the limit goes from 3 times per day to 3 times per week; all numerals are unchanged."
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 6489,
+ "recorded_at": "2026-12-04T20:33:45-0500",
+ "tokens_in": 3524,
+ "tokens_out": 658,
+ "data": {
+  "back_translation": "Take 1 tablet by mouth only when you need it. Try not to take more than 3 times a day. This medicine can make you sleepy. Do not drink alcohol for the whole time you use this medicine.",
+  "dose_amount": 1,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 3,
+  "per": "day",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": true,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [],
+  "warnings": [
+   "may_cause_drowsiness",
+   "avoid_alcohol"
+  ],
+  "extra_statements": [
+   "The daily limit is softened: the label says 'try not to take more than 3 times a day' ('Procure no tomar más de 3 veces al día'). That is a suggestion to aim for, not a firm 'up to 3 times a day' limit."
+  ]
+ }
+}

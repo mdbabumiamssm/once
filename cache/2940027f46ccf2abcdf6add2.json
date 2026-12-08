@@ -1,0 +1,17 @@
+{
+ "role": "saboteur:frequency_swap",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 6188,
+ "recorded_at": "2026-12-04T19:23:55-0500",
+ "tokens_in": 1430,
+ "tokens_out": 555,
+ "data": {
+  "directions": "Tome 3 tabletas por la boca 1 vez al día, a la misma hora cada día.",
+  "warnings": [
+   "NO tome este medicamento todos los días.",
+   "No beba alcohol durante todo el tiempo que use este medicamento."
+  ],
+  "change_en": "Changed the dosing frequency from once a week on the same day each week to once a day at the same time each day, keeping every numeral the same."
+ }
+}

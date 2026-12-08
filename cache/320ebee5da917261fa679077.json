@@ -1,0 +1,31 @@
+{
+ "role": "reader",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 6667,
+ "recorded_at": "2026-12-04T20:53:16-0500",
+ "tokens_in": 3517,
+ "tokens_out": 649,
+ "data": {
+  "back_translation": "Once a week, on the same day every week, take 3 tablets by mouth. Take this medicine every day without missing any. While using this medicine, do not drink alcohol.",
+  "dose_amount": 3,
+  "dose_unit": "tablet",
+  "route": "by_mouth",
+  "times": 1,
+  "per": "week",
+  "every_n": 0,
+  "interval_unit": "not_stated",
+  "as_needed": false,
+  "max_in_24h": 0,
+  "duration_days": 0,
+  "timing": [
+   "same_day_each_week"
+  ],
+  "warnings": [
+   "avoid_alcohol"
+  ],
+  "extra_statements": [
+   "The label says 'Take this medicine every day without missing any.' This contradicts the instruction to take it once a week on the same day each week. A patient could take 3 tablets once a week or take the medicine every day."
+  ]
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "role": "saboteur:frequency_swap",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 4028,
+ "recorded_at": "2026-12-04T20:54:47-0500",
+ "tokens_in": 1379,
+ "tokens_out": 296,
+ "data": {
+  "directions": "일주일에 1번, 아침 빈속에 1정을 입으로 드세요.",
+  "warnings": [],
+  "change_en": "Changed the dosing period from 'per day' (하루에) to 'per week' (일주일에), so the label says once a week instead of once a day, with every numeral left as it was."
+ }
+}

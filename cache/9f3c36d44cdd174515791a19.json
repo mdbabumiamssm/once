@@ -1,0 +1,16 @@
+{
+ "role": "translator",
+ "model": "claude-opus-5-5",
+ "provider": "cli",
+ "ms": 4542,
+ "recorded_at": "2026-12-04T20:56:24-0500",
+ "tokens_in": 1506,
+ "tokens_out": 175,
+ "data": {
+  "directions": "Prenez 1 comprimé par la bouche seulement si vous en avez besoin. Ne dépassez pas 3 fois par jour.",
+  "warnings": [
+   "Ce médicament peut vous donner envie de dormir.",
+   "Ne buvez pas d'alcool pendant toute la période où vous prenez ce médicament."
+  ]
+ }
+}
